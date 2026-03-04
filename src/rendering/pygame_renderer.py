@@ -5,20 +5,7 @@ This is Phase 1 specific - can be replaced with CanvasRenderer, RustRenderer, et
 
 import pygame
 from rendering.renderer import Renderer
-
-
-class PygameRenderer(Renderer):
-    """Pygame-based renderer implementation."""
-
-    # Color definitions (RGB tuples)
-    COLORS = {
-        "white": (255, 255, 255),
-        "black": (0, 0, 0),
-        "gray": (128, 128, 128),
-        "blue": (0, 0, 255),
-        "green": (0, 255, 0),
-        "red": (255, 0, 0),
-    }
+from constants import COLORS
 
     def __init__(self, width, height, title):
         """
@@ -37,7 +24,7 @@ class PygameRenderer(Renderer):
 
     def clear(self):
         """Clear the screen with black background."""
-        self.display.fill(self.COLORS["black"])
+        self.display.fill(COLORS["black"])
 
     def draw_rect(self, x, y, width, height, color):
         """
@@ -51,7 +38,7 @@ class PygameRenderer(Renderer):
             color: Color name (string) or RGB tuple
         """
         if isinstance(color, str):
-            color = self.COLORS.get(color, self.COLORS["white"])
+            color = COLORS.get(color, COLORS["white"])
         
         pygame.draw.rect(self.display, color, (x, y, width, height))
 
