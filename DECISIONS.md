@@ -1,0 +1,270 @@
+# Key Decisions & Rationale
+
+This document captures architectural and process decisions made during project planning.
+
+## Development Process
+
+### Phase-Based Development
+**Decision:** Implement game in 7 incremental phases
+
+**Rationale:**
+- Supports learning-focused approach (junior developer)
+- Each phase adds one major concept
+- Produces playable milestones for validation
+- Allows revisiting earlier phases without disrupting later work
+
+**Phases:**
+1. Core Canvas & Player (rendering, input)
+2. Physics & Hazards (gravity, collision)
+3. Rope & Ball-Rope Interaction (projectiles)
+4. Ball Splitting & Win Condition (complexity)
+5. Sound, Scores & Lives (game management)
+6. Difficulty Scaling (balance)
+7. Power-ups (polish, optional)
+
+---
+
+### Branch Strategy
+**Decision:** Cascading branches per phase
+
+**Structure:**
+```
+main
+ └─ phase-1
+     └─ phase-2
+         └─ phase-3
+             └─ ...
+```
+
+**Rationale:**
+- Each phase builds on previous (natural dependency)
+- Clear isolation of phase work
+- Changes to earlier phases trigger rebases of dependent branches
+- Merge to `main` after Phase 7 completion (full game playable)
+
+**Alternatives considered:**
+- Independent branches per phase → Rejected (too much duplicate work)
+- Merge each phase to main immediately → Rejected (main stays clean until complete)
+
+---
+
+### Commit Granularity
+**Decision:** Commit per logical task completion
+
+**Examples:**
+- ✅ "Add player movement boundaries"
+- ✅ "Implement ball-rope collision detection"
+- ❌ "Update player.js" (too vague)
+- ❌ "Fix typo" (unless critical bug)
+
+**Rationale:**
+- Git history tells story of development
+- Easy to understand what changed and why
+- Supports learning review (see progression)
+- Reasonable commit messages are auto-generated per rule
+
+**Alternatives considered:**
+- Commit on every file save → Rejected (noisy history, hard to understand)
+- Commit once per phase → Rejected (too coarse, loses detail)
+
+---
+
+## Code Architecture
+
+### File Organization
+**Decision:** Group by concern (not one file per class)
+
+**Structure:**
+```
+src/
+├─ entities/      (Ball.js, Player.js, Rope.js)
+├─ physics/       (Collision.js, Gravity.js)
+├─ rendering/     (Renderer.js, CanvasRenderer.js)
+├─ input/         (InputHandler.js)
+└─ Game.js
+```
+
+**Rationale:**
+- Encourages thinking about separation of concerns
+- Scales better as complexity grows
+- Easier to swap implementations (e.g., different renderers)
+- Can flatten later if folders have single files
+
+**Alternatives considered:**
+- One file per class → Rejected (doesn't scale, harder to navigate)
+- Start with monolith, refactor later → Rejected (builds bad habits, harder to refactor)
+
+---
+
+### Testing Strategy
+**Decision:** Unit tests for pure logic, manual playtesting for feel
+
+**Unit testable:**
+- Physics calculations (ball split, collision math)
+- Boundary checks
+- Score calculations
+- State transitions
+
+**Manually validated:**
+- Movement feel (too fast/slow?)
+- Visual smoothness
+- Game balance
+- Fun factor
+
+**Rationale:**
+- Games are experiential - "does it feel right?" requires humans
+- Pure logic benefits from automated tests (fast feedback)
+- Focus testing effort where it provides value
+
+**Alternatives considered:**
+- Test everything → Rejected (impossible to test "fun")
+- Test nothing → Rejected (misses easy bugs in logic)
+
+---
+
+## Technical Decisions
+
+### Platform Agnosticism
+**Decision:** Defer technology choice as late as possible (Rule 8)
+
+**Open decisions (deferred to Phase 1 implementation):**
+- Rendering: Canvas? Console? Native (SDL/Raylib)?
+- Language: JavaScript? TypeScript? Python? C#?
+- Coordinate system: Top-left or bottom-left origin?
+- Units: Pixels? Abstract units?
+
+**Rationale:**
+- Keeps options open during planning
+- Choose when we have context (after exploring requirements)
+- Ensures design doesn't assume specific tech
+- Supports multiple platform implementations
+
+**Design patterns enabling flexibility:**
+- Abstract `Renderer` interface
+- Dependency injection (entities receive renderer, don't create it)
+- Separation of game logic from platform code
+
+---
+
+### Entity System
+**Decision:** Object-oriented entities (not full ECS)
+
+**Pattern:**
+```javascript
+class Entity {
+    position, velocity, dimensions
+    update(deltaTime)
+    render(renderer)
+}
+```
+
+**Rationale:**
+- Simple enough for learning
+- Scales to Phase 4 complexity (multiple balls, ropes)
+- Easy to refactor to ECS if needed later
+- Meets Rule 10 (separate files)
+
+**Alternatives considered:**
+- Full ECS (Entity-Component-System) → Rejected (overkill for Phase 1-4)
+- Procedural (no classes) → Rejected (doesn't teach OOP, harder to scale)
+
+---
+
+### Game Loop Pattern
+**Decision:** Standard game loop (update before render)
+
+**Structure:**
+```
+loop(deltaTime):
+    handleInput()
+    update(deltaTime)
+    render()
+```
+
+**Rationale:**
+- Industry-standard pattern
+- Separates logic from presentation
+- Smooth animation via deltaTime
+- Easy to understand and debug
+
+---
+
+## Scope Management
+
+### Phase 1 Scope
+**In scope:**
+- Field rendering, player movement, boundary collision
+
+**Out of scope:**
+- Physics, balls, ropes, sound, score, levels
+
+**Rationale:**
+- Prove core loop works before adding complexity
+- Validate platform choice with minimal code
+- Build foundation for all later phases
+
+---
+
+### Optional Phase 7
+**Decision:** Power-ups marked as optional
+
+**Rationale:**
+- Not core gameplay (Phases 1-6 produce complete game)
+- Good stretch goal if time permits
+- Can be added post-release
+
+---
+
+## Process Decisions
+
+### Documentation
+**Decision:** Document all decisions with rationale and alternatives
+
+**Captured in:**
+- This file (high-level decisions)
+- OpenSpec artifacts (phase-specific details)
+- GAME_DESIGN.md (gameplay decisions)
+- Code comments (implementation choices)
+
+**Rationale:**
+- Learning-focused (understand *why*, not just *what*)
+- Future team members (or future you) understand context
+- Justifies decisions if questioned
+- Supports revisiting phases (know what was tried)
+
+---
+
+### Merge to Main
+**Decision:** Merge after Phase 7 completion (or earlier if justified)
+
+**Rationale:**
+- `main` represents "production-ready" code
+- Full game playable after Phase 7
+- Keeps main clean during development
+- Could merge earlier for deployment/sharing
+
+**Alternatives considered:**
+- Merge each phase immediately → Rejected (main has incomplete game)
+- Never merge (branches are truth) → Rejected (need stable main)
+
+---
+
+## Open Questions
+
+These decisions are intentionally deferred:
+
+1. **Technology stack** - Decide at Phase 1 start based on goals
+2. **Score calculation** - Decide at Phase 5 based on gameplay feel
+3. **Lives system details** - Decide at Phase 5 (3 lives? Per level? Total?)
+4. **Difficulty curve** - Decide at Phase 6 after playtesting Phases 1-5
+5. **Power-up drop rates** - Decide at Phase 7 if implemented
+
+---
+
+## Change Log
+
+- **2026-03-05:** Initial planning complete, Phase 1 proposal created
+  - Expanded from 5 to 7 phases (added Phase 5: Sound/Score/Lives)
+  - Defined cascading branch strategy
+  - Chose group-by-concern file organization
+  - Deferred all technology decisions to Phase 1 implementation
