@@ -1,105 +1,61 @@
 # Phase 1: Core Canvas & Player
 
-## What
+## Overview
 
-Implement the foundational rendering system and player controls for the Pang game. This phase establishes the game loop, static field rendering, and responsive player movement within boundaries.
+Establish the foundational game loop, field rendering, and player movement system. When complete, players can control a character that moves horizontally within a bounded field.
 
 ## Why
 
-**Learning objectives:**
+**Learning:**
 - Understand game loop architecture (update/render cycles)
-- Practice handling user input and state management
-- Build a working foundation for subsequent phases
+- Practice input handling and state management
+- Establish patterns for later phases
 
-**Project objectives:**
-- Create a playable (but minimal) experience to validate core mechanics
-- Establish patterns and structure that scales to later phases
-- Prove the platform-agnostic approach works
-
-## Success Criteria
-
-- [ ] Static field rendered (walls, ceiling, ground)
-- [ ] Player sprite/representation visible
-- [ ] Player responds to left/right input (keyboard)
-- [ ] Player cannot move beyond walls (collision boundaries)
-- [ ] Smooth frame rate (60 FPS or platform-appropriate)
-- [ ] Code organized by concern (entities/, rendering/, etc.)
+**Objectives:**
+- Create a minimal playable experience
+- Prove the platform-agnostic architecture approach
+- Build foundation for Phases 2-7
 
 ## Scope
 
-**In scope:**
-- Basic game loop (init, update, render)
-- Field rendering (static boundaries)
-- Player entity with position/velocity
-- Input handling (left/right movement)
-- Boundary collision detection
-- Minimal visual representation (shapes acceptable)
-
-**Out of scope:**
-- Physics beyond basic movement
-- Balls, ropes, or game mechanics
-- Sound, score, or HUD
-- Multiple levels or win/lose states
-- Advanced graphics or animations
+**In:** Core game loop, field boundaries, player movement, keyboard input, boundary collision
+**Out:** Physics, balls, ropes, sound, scoring, levels
 
 ## Context
 
-This is Phase 1 of a 7-phase incremental development plan:
+Phase 1 of 7-phase plan:
+1. Core Canvas & Player (this phase)
+2. Physics & Hazards
+3. Rope & Ball-Rope Interaction
+4. Ball Splitting & Win Condition
+5. Sound, Scores & Lives
+6. Difficulty Scaling
+7. Power-ups (optional)
 
-1. **Phase 1** (this): Core Canvas & Player
-2. Phase 2: Physics & Hazards
-3. Phase 3: Rope & Ball-Rope Interaction  
-4. Phase 4: Ball Splitting & Win Condition
-5. Phase 5: Sound, Scores & Lives
-6. Phase 6: Difficulty Scaling
-7. Phase 7: Power-ups (optional)
+Each phase has its own branch and incremental commits.
 
-Each phase builds on the previous, with separate branches and OpenSpec changes per phase.
+---
 
-## Key Architectural Decisions
+## Requirements
 
-### Branch Strategy
-- Each phase has its own branch (e.g., `phase-1`)
-- Phase N+1 branches from Phase N (cascading)
-- Changes to earlier phases trigger rebases of dependent branches
-- Merge to `main` after Phase 7 completion (or earlier if justified)
+See **spec.md** for complete specification including:
+- Functional requirements (FR-1 through FR-7)
+- Non-functional requirements (NFR-1 through NFR-3)
+- User interactions and edge cases
+- Data model and validation criteria
 
-### Code Organization
-- **Group by concern** (not one file per class)
-- Structure: `entities/`, `physics/`, `rendering/`, `input/`, etc.
-- May simplify/flatten later if folders have single files
+## Architecture
 
-### Commit Strategy
-- Commit per **logical task completion** (not per file save)
-- Commit messages describe what was accomplished
-- Example: "Add player movement boundaries" not "Update player.js"
+See **design.md** for:
+- System architecture and data flow
+- Component responsibilities
+- Platform-agnostic design approach
+- File and folder structure
 
-### Testing Approach
-- **Unit tests** for pure logic (collision math, state transitions)
-- **Manual playtesting** for feel and responsiveness
-- Focus testing on what's testable; accept manual validation for UX
+## Work
 
-### Platform Agnosticism
-- Defer technology decisions as late as possible (Rule 8)
-- Keep rendering/input abstractions separable
-- Allow for multiple platform implementations later
-
-## Non-goals
-
-- Optimizing performance beyond playable
-- Pixel-perfect graphics or art
-- Supporting mobile/touch input (keyboard only for Phase 1)
-- Configuration or settings UI
-
-## Risks & Unknowns
-
-- **Technology choice still open** - Will need to pick rendering approach before implementation
-- **"Basic rendering" undefined** - Canvas? Console? Terminal? (Resolve in design phase)
-- **Input responsiveness** - May need input buffering or smoothing (defer if not an issue)
-
-## Open Questions
-
-1. What rendering system should Phase 1 use? (Canvas, console, terminal, other?)
-2. Should player be represented as rectangle, sprite, or ASCII character?
-3. What's acceptable frame rate for our chosen platform?
-4. Do we need a config file for field dimensions, or hardcode for Phase 1?
+See **tasks.md** for:
+- 10 concrete implementation tasks
+- Task breakdown and dependencies
+- Acceptance criteria per task
+- Expected outputs and commits
