@@ -183,16 +183,94 @@ Each option has different tradeoffs:
 
 ---
 
-## Placeholder for Final Decision
+## Final Decision
 
-**CHOSEN:** [AWAITING YOUR DECISION]
+**CHOSEN:** Python + Pygame (with platform-agnostic architecture)
 
-**Rationale:** [To be filled in after decision]
+**Why Python:**
+- Beginner-friendly syntax (ideal for junior developer learning)
+- Rapid prototyping (quick feedback loop)
+- Pygame mature and well-documented
+- Easy to understand rendering logic
 
-**Alternatives Rejected:** [To be documented after decision]
+**Why Keep It Platform-Agnostic:**
+Python + Pygame satisfies Phase 1, but architecture allows:
+- **Web port (Phase X):** Rewrite Renderer for JavaScript + Canvas (same game logic)
+- **Rust port (Phase X):** Rewrite Renderer for Rust + game engine (same game logic)
+- **Native port (Phase X):** Rewrite Renderer for C++/SDL (same game logic)
 
-**Implementation Impact:**
-- Language: [TBD]
-- Build tool: [TBD]
-- Main library/framework: [TBD]
-- Entry point: [TBD]
+Game logic (Player, Ball, Physics, Collision) remains **implementation-independent**.
+
+**Key Architecture Pattern:**
+```python
+class Renderer:  # Abstract interface
+    def clear()
+    def drawRect(x, y, w, h, color)
+    def present()
+
+class PygameRenderer(Renderer):  # Phase 1 implementation
+    # Pygame-specific code
+
+# To port to web: create JavaScriptRenderer
+# To port to Rust: create RustRenderer
+# Game logic never changes
+```
+
+**Rationale:**
+1. **Junior developer learning:** Python is accessible, lets you focus on game loops not syntax
+2. **Platform agnosticism:** Abstract renderer pattern lets us swap implementations later
+3. **Fast iteration:** Pygame runs immediately (no compilation)
+4. **Scalability:** Works for Phases 1-7 on desktop
+5. **Future flexibility:** Clean separation means web/Rust ports are just renderer rewrites
+
+**Alternatives Rejected:**
+
+| Option | Why Rejected | What We Kept |
+|--------|-------------|---------------|
+| Canvas/JavaScript | Would be faster to web deploy, but Python is better for learning fundamentals | Abstract Renderer pattern lets us target JS later |
+| Console/ASCII | More portable, but limited for Phases 5-7 (graphics, sound) | Architecture stays abstract |
+| C++/Raylib | Professional, but too complex for junior dev learning | Design patterns suitable for C++ |
+| Rust | Great language, but steep learning curve + slower to implement | Architecture designed to port to Rust later |
+
+**Implementation Details:**
+- Language: **Python 3.9+**
+- Framework: **Pygame 2.x**
+- Build tool: **pip** (standard Python)
+- Entry point: `src/main.py`
+- Rendering: Abstract `Renderer` interface + `PygameRenderer` implementation
+- No platform-specific code in core logic
+
+**How Porting Works (Example: Phase X → Web)**
+```
+Phase 1 (Python):
+  game/
+    ├─ Game.js          # Game loop (language-independent logic)
+    ├─ entities/        # Player, Ball, etc. (pure logic)
+    ├─ physics/         # Collision, etc. (math, no rendering)
+    └─ rendering/
+       ├─ Renderer.py   # Abstract interface
+       └─ PygameRenderer.py  # Pygame implementation
+
+Phase X (JavaScript):
+  game/
+    ├─ game.js          # Same game loop (ported)
+    ├─ entities/        # Same entities (ported)
+    ├─ physics/         # Same physics (ported)
+    └─ rendering/
+       ├─ Renderer.js   # Same abstract interface
+       └─ CanvasRenderer.js  # Canvas implementation (NEW)
+```
+
+Game files copy/adapt. Renderer → Renderer swap.
+
+**Migration Path:**
+- Phase 1-7: Desktop (Python + Pygame)
+- Phase 7+: If web release desired, create CanvasRenderer, port logic to JS
+- Phase 7+: If Rust release desired, rewrite in Rust with same architecture
+
+**Setup Required:**
+1. Install Python 3.9+
+2. `pip install pygame`
+3. Done — no compilation, no Node build tools
+
+**Decision Made:** 2026-03-05

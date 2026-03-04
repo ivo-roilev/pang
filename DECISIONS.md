@@ -261,6 +261,50 @@ These decisions are intentionally deferred:
 
 ---
 
+## Technology Stack
+
+### Language & Framework
+**Decision:** Python 3.9+ with Pygame 2.x
+
+**Why Python:**
+- Beginner-friendly (junior developer focus)
+- Rapid iteration (no compilation)
+- Clear syntax (focus on game concepts, not language quirks)
+- Strong community for game dev
+- Ideal for learning game loops, physics, state management
+
+**Why Pygame:**
+- Mature and stable
+- Well-documented
+- Suitable for Phases 1-7
+- Cross-platform (Linux, macOS, Windows)
+
+**Rationale (per Rule 8 - Platform Agnosticism):**
+- Python chosen for Phase 1 speed and learning value
+- BUT architecture keeps game logic separate from rendering
+- Allows later porting to JavaScript (web), Rust, C++, etc.
+- **Only the Renderer implementation is Pygame-specific**
+- Game logic, physics, entities are platform-agnostic
+
+**Alternatives considered:**
+- JavaScript/Canvas → Better for web, but larger setup; deferred to potential "web port" phase
+- C++/Raylib → More professional, but too complex for junior dev learning
+- Console/ASCII → More portable, but limits Phases 5-7; worse for learning rendering
+- Rust → Great language, but steep learning curve + slower Phase 1 implementation
+
+**Setup Required:**
+```bash
+# Minimal dependencies
+pip install pygame
+```
+
+**Entry Point:**
+```
+src/main.py
+```
+
+---
+
 ## Change Log
 
 - **2026-03-05:** Initial planning complete, Phase 1 proposal created
@@ -268,3 +312,9 @@ These decisions are intentionally deferred:
   - Defined cascading branch strategy
   - Chose group-by-concern file organization
   - Deferred all technology decisions to Phase 1 implementation
+  
+- **2026-03-05 (revised):** Technology decision made
+  - Chose Python + Pygame for Phase 1
+  - Emphasized platform-agnostic architecture
+  - Documented porting strategy (web, Rust)
+  - Created TECHNOLOGY_DECISION.md with full rationale

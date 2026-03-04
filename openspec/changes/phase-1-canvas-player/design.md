@@ -188,6 +188,93 @@ Optional root files:
 
 ---
 
+## Platform Agnosticism Strategy
+
+**Goal:** Enable porting to web (JavaScript), Rust, or other platforms later without rewriting game logic.
+
+### Separation of Concerns
+
+**Game Logic Layer** (platform-independent):
+- `Game.js` - Game loop orchestration
+- `entities/` - Player, Ball, Rope (pure data + behavior)
+- `physics/` - Collision, gravity, math
+
+**These layers contain NO rendering code, NO Pygame imports, NO platform specifics.**
+
+**Rendering Layer** (platform-specific):
+- `rendering/Renderer.js` - Abstract interface (language-independent)
+- `rendering/PygameRenderer.js` - Pygame implementation (specific to Phase 1)
+
+**Input Layer** (partially abstracted):
+- `input/InputHandler.js` - Abstracted from platform
+- Implementation depends on Pygame for Phase 1
+
+### Porting to Web (Phase X)
+
+To release on web:
+
+1. Port game logic files (1:1 translation Python → JavaScript)
+2. Keep `Renderer` abstract interface (same method signatures)
+3. Create new `CanvasRenderer.js` (replaces `PygameRenderer`)
+4. No changes to game logic needed
+
+```javascript
+// Phase 1 (Python)
+renderer = PygameRenderer()
+
+// Phase X (JavaScript)
+renderer = new CanvasRenderer()  // Different implementation, same interface
+```
+
+### Porting to Rust (Phase X)
+
+Similar approach:
+
+1. Port game logic to Rust (reuse algorithm design)
+2. Keep `Renderer` trait (Rust concept of interface)
+3. Create `RustEngineRenderer` (Raylib, Bevy, Macroquad, etc.)
+
+```rust
+// Phase 1 (Python)
+let renderer = Box::new(PygameRenderer::new());
+
+// Phase X (Rust)
+let renderer = Box::new(RustEngineRenderer::new());  // Different impl, same trait
+```
+
+### What This Means for Implementation
+
+**During Phase 1:**
+- Organize code by abstraction layers
+- If tempted to put Pygame directly in game logic → DON'T
+- If rendering Pygame-specific → PUT IT IN `PygameRenderer`
+- Keep game logic "dumb" (doesn't know about graphics)
+
+**Example (DON'T do this):**
+```python
+# ❌ BAD - Pygame in game logic
+class Player:
+    def render(self):
+        pygame.draw.rect(surface, color, rect)  # NO! Pygame here
+```
+
+**Example (DO this):**
+```python
+# ✅ GOOD - Abstracted rendering
+class Player:
+    def render(self, renderer):
+        renderer.drawRect(self.x, self.y, self.w, self.h, self.color)
+        # Renderer handles how to actually draw (doesn't matter)
+```
+
+**Benefits of this approach:**
+- Phase 1 works great in Python
+- Phase X → Web just means rewriting Game/Player/Physics to JavaScript
+- Phase X → Rust just means rewriting Game/Player/Physics to Rust
+- No "Oh no, we're locked into Pygame"
+
+---
+
 ## Key Algorithms
 
 ### Player Movement
