@@ -1,0 +1,39 @@
+"""
+Abstract Renderer interface - defines contract for rendering implementations.
+This allows swapping between Pygame, Canvas, Rust, etc. without changing game logic.
+"""
+
+from abc import ABC, abstractmethod
+
+
+class Renderer(ABC):
+    """Abstract base class for rendering implementations."""
+
+    @abstractmethod
+    def clear(self):
+        """Clear the screen/canvas."""
+        pass
+
+    @abstractmethod
+    def draw_rect(self, x, y, width, height, color):
+        """
+        Draw a filled rectangle.
+        
+        Args:
+            x: X coordinate (top-left)
+            y: Y coordinate (top-left)
+            width: Rectangle width
+            height: Rectangle height
+            color: Color (format depends on implementation)
+        """
+        pass
+
+    @abstractmethod
+    def present(self):
+        """Present/display the rendered frame."""
+        pass
+
+    @abstractmethod
+    def should_quit(self):
+        """Check if the renderer window should close."""
+        pass
