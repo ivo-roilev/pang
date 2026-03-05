@@ -98,10 +98,11 @@ class Collision:
     @staticmethod
     def check_player_ball_collision(player, ball):
         """
-        Detect collision between player and ball.
+        Detect collision between player (rectangle) and ball (circle).
         
-        Uses AABB (Axis-Aligned Bounding Box) collision detection
-        to check if player rectangle overlaps with ball circle's bounds.
+        Uses circle-rectangle collision detection by finding the closest
+        point on the rectangle to the circle's center, then checking if
+        the distance is less than the circle's radius.
         
         Args:
             player: Player instance with position and dimensions
@@ -110,28 +111,25 @@ class Collision:
         Returns:
             bool: True if collision detected, False otherwise
         """
-        player_bounds = {
-            "left": player.position["x"],
-            "right": player.position["x"] + player.dimensions["width"],
-            "top": player.position["y"],
-            "bottom": player.position["y"] + player.dimensions["height"]
-        }
+        # Player rectangle bounds
+        player_left = player.position["x"]
+        player_right = player.position["x"] + player.dimensions["width"]
+        player_top = player.position["y"]
+        player_bottom = player.position["y"] + player.dimensions["height"]
         
-        ball_bounds = ball.get_bounds()
+        # Ball circle center
+        ball_x = ball.position["x"]
+        ball_y = ball.position["y"]
         
-        # AABB collision: no overlap if separated on any axis
-        # If player is completely to the right of ball
-        if player_bounds["left"] > ball_bounds["right"]:
-            return False
-        # If player is completely to the left of ball
-        if player_bounds["right"] < ball_bounds["left"]:
-            return False
-        # If player is completely below ball
-        if player_bounds["top"] > ball_bounds["bottom"]:
-            return False
-        # If player is completely above ball
-        if player_bounds["bottom"] < ball_bounds["top"]:
-            return False
+        # Find the closest point on the rectangle to the circle's center
+        # Clamp the circle's center to the rectangle's bounds
+        closest_x = max(player_left, min(ball_x, player_right))
+        closest_y = max(player_top, min(ball_y, player_bottom))
         
-        # No separation on any axis = collision detected
-        return True
+        # Calculate the distance between the circle's center and the closest point
+        distance_x = ball_x - closest_x
+        distance_y = ball_y - closest_y
+        
+        # If the distance is less than the circle's radius, there's a collision
+        distance_squared = distance_x * distance_x + distance_y * distance_y
+        return distance_squared < (ball.radius * ball.radius)

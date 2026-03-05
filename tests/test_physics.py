@@ -127,7 +127,7 @@ class TestWallCollision(unittest.TestCase):
 
 
 class TestPlayerBallCollision(unittest.TestCase):
-    """Test collision detection between player and ball."""
+    """Test collision detection between player (rectangle) and ball (circle)."""
     
     def setUp(self):
         """Set up test fixtures."""
@@ -148,29 +148,47 @@ class TestPlayerBallCollision(unittest.TestCase):
         self.assertFalse(collision)
     
     def test_collision_overlap(self):
-        """Test collision detected when player and ball overlap."""
-        # Position ball directly over player
+        """Test collision detected when ball center is inside player rectangle."""
+        # Position ball center directly inside player
         self.ball.position["x"] = self.player.position["x"] + self.player.dimensions["width"] // 2
-        self.ball.position["y"] = self.player.position["y"] - 10
+        self.ball.position["y"] = self.player.position["y"] + self.player.dimensions["height"] // 2
         collision = Collision.check_player_ball_collision(self.player, self.ball)
         self.assertTrue(collision)
     
     def test_collision_at_edge(self):
-        """Test collision is detected at touching surfaces."""
-        # Position ball just touching player's top-right corner
-        player_right = self.player.position["x"] + self.player.dimensions["width"]
+        """Test collision when circle overlaps player edge."""
+        # Position ball so it overlaps player's top edge slightly
         player_top = self.player.position["y"]
+        player_center_x = self.player.position["x"] + self.player.dimensions["width"] // 2
         
-        # Ball bounds just touching
-        self.ball.position["x"] = player_right - 1
-        self.ball.position["y"] = player_top - 1
+        # Ball overlapping the top edge slightly (circle center is just inside radius distance)
+        self.ball.position["x"] = player_center_x
+        self.ball.position["y"] = player_top - self.ball.radius + 1  # 1 pixel overlap
         collision = Collision.check_player_ball_collision(self.player, self.ball)
         self.assertTrue(collision)
     
     def test_no_collision_above_player(self):
         """Test no collision when ball is completely above player."""
         player_top = self.player.position["y"]
-        self.ball.position["y"] = player_top - 50
+        player_center_x = self.player.position["x"] + self.player.dimensions["width"] // 2
+        
+        # Ball completely above player (more than radius distance)
+        self.ball.position["x"] = player_center_x
+        self.ball.position["y"] = player_top - self.ball.radius - 5
+        collision = Collision.check_player_ball_collision(self.player, self.ball)
+        self.assertFalse(collision)
+    
+    def test_no_collision_corner_gap(self):
+        """Test no collision when ball is in corner gap (circle vs rectangle)."""
+        # Position ball in the diagonal corner area where AABB would collide but circle doesn't
+        player_right = self.player.position["x"] + self.player.dimensions["width"]
+        player_top = self.player.position["y"]
+        
+        # Ball center at corner, but circle doesn't touch rectangle
+        # Distance from corner to ball center must be > radius
+        distance = self.ball.radius + 2
+        self.ball.position["x"] = player_right + distance * 0.707  # ~45 degrees
+        self.ball.position["y"] = player_top - distance * 0.707
         collision = Collision.check_player_ball_collision(self.player, self.ball)
         self.assertFalse(collision)
 
