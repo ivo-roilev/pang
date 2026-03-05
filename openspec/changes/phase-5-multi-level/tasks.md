@@ -63,8 +63,9 @@
 
 ## 10. Documentation Updates
 
-- [ ] 10.1 Update README.md for Phase 5
-- [ ] 10.2 Refresh TECHNICAL_GLOSSARY.md with new terms
-- [ ] 10.3 Update GAME_DESIGN.md with final details
-- [ ] 10.4 Add inline code documentation
-- [ ] 10.5 Add todo item for Phase 6 to consider visual indicators for ball sizes
+- [x] 10.1 Update README.md for Phase 5
+- [x] 10.2 Refresh TECHNICAL_GLOSSARY.md with new terms
+- [x] 10.3 Update GAME_DESIGN.md with final details
+- [x] 10.4 Add inline code documentation
+- [x] 10.5 Add todo item for Phase 6 to consider visual indicators for ball sizes
+- [x] 10.6 Update OpenSpec countdown transitions spec for new welcoming messages

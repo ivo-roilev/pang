@@ -2,16 +2,35 @@
 
 ## ADDED Requirements
 
+### Requirement: Welcoming Message System
+The system SHALL display a welcoming message sequence when the game first starts, separate from level countdowns.
+
+#### Scenario: Initial welcome display
+- **WHEN** game first launches
+- **THEN** system displays "Welcome to Pang!" message for 1 second
+
+#### Scenario: Welcome to countdown transition
+- **WHEN** welcome message completes
+- **THEN** system transitions to "Ready! 5.4.3" countdown sequence
+
+#### Scenario: Welcome message timing
+- **WHEN** welcome messages are displayed
+- **THEN** each message displays for exactly 1 second
+
+#### Scenario: Welcome message positioning
+- **WHEN** welcome messages display
+- **THEN** text is centered using same positioning as GAME OVER message with cyan color
+
 ### Requirement: Level Countdown System
 The system SHALL implement a countdown timer system before each level starts to provide player preparation time.
 
 #### Scenario: Initial game countdown
 - **WHEN** game first starts
-- **THEN** system displays "Ready! 5.4.3.2.1" countdown sequence
+- **THEN** system displays "Welcome to Pang!" followed by "Ready! 5.4.3.2.1" countdown sequence
 
 #### Scenario: Level transition countdown
 - **WHEN** player completes a level
-- **THEN** system displays "You won level X! 5.4.3.2.1" countdown sequence
+- **THEN** system displays "You won level X! 2.1.Start" countdown sequence
 
 #### Scenario: Countdown timing
 - **WHEN** countdown is active
