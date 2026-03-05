@@ -91,7 +91,7 @@ You are working on **Pang**, an incremental game development project following s
 ```
 📋 OpenSpec Proposal: Rope & Ball-Rope Interaction (SUBMITTED)
    ✅ proposal.md - Motivation and architectural overview
-   ✅ design.md - 7 design decisions (rope movement, collision algorithm, etc.)
+   ✅ design.md - 8 design decisions (rope movement, collision algorithm, rendering layer, etc.)
    ✅ specs/phase-3/spec.md - 5 requirements with 13 test scenarios
    ✅ tasks.md - 8 implementation tasks with acceptance criteria
 

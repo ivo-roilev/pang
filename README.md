@@ -28,11 +28,11 @@ An incremental game development project following learning principles and spec-d
 - ✅ **⚠️ WARNING:** Touching the red ball ends the game!
 
 ### Upcoming Phases
-- Phase 3: Weapon System (player can shoot to destroy balls)
-- Phase 4: Collision & Destruction (ball destruction mechanics)
-- Phase 5: Multi-level & Variants (level progression)
-- Phase 6: Polish & Juice (visual effects, animations)
-- Phase 7: Scoring & Progression (scoring system, difficulty)
+- Phase 3: Rope & Ball-Rope Interaction (player shoots rope upward to destroy balls)
+- Phase 4: Ball Splitting & Win Condition (balls split into smaller balls on rope collision)
+- Phase 5: Sound, Scores & Lives (game management and progression)
+- Phase 6: Difficulty Scaling (level progression with increased challenge)
+- Phase 7: Power-ups (optional advanced features)
 
 ---
 
