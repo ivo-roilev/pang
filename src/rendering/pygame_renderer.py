@@ -25,6 +25,41 @@ class PygameRenderer(Renderer):
         self.display = pygame.display.set_mode((width, height))
         pygame.display.set_caption(title)
         self.clock = pygame.time.Clock()
+        
+        # Performance: cache fonts by size to avoid re-creating every frame
+        self._font_cache = {}
+        # Performance: cache resolved color tuples to avoid dict lookups every draw call
+        self._color_cache = {}
+    
+    def _resolve_color(self, color):
+        """
+        Resolve a color name string to an RGB tuple, with caching.
+        
+        Args:
+            color: Color name (string) or RGB tuple
+        
+        Returns:
+            tuple: RGB color tuple
+        """
+        if isinstance(color, str):
+            if color not in self._color_cache:
+                self._color_cache[color] = COLORS.get(color, COLORS["white"])
+            return self._color_cache[color]
+        return color
+    
+    def _get_font(self, size):
+        """
+        Get a cached font for the given size.
+        
+        Args:
+            size: Font size in pixels
+        
+        Returns:
+            pygame.font.Font: Cached font instance
+        """
+        if size not in self._font_cache:
+            self._font_cache[size] = pygame.font.Font(None, size)
+        return self._font_cache[size]
 
     def clear(self):
         """Clear the screen with black background."""
@@ -41,9 +76,7 @@ class PygameRenderer(Renderer):
             height: Rectangle height
             color: Color name (string) or RGB tuple
         """
-        if isinstance(color, str):
-            color = COLORS.get(color, COLORS["white"])
-        
+        color = self._resolve_color(color)
         pygame.draw.rect(self.display, color, (x, y, width, height))
     
     def draw_circle(self, x, y, radius, color):
@@ -56,9 +89,7 @@ class PygameRenderer(Renderer):
             radius: Circle radius
             color: Color name (string) or RGB tuple
         """
-        if isinstance(color, str):
-            color = COLORS.get(color, COLORS["white"])
-        
+        color = self._resolve_color(color)
         pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius))
     
     def draw_line(self, x1, y1, x2, y2, color, width=1):
@@ -73,9 +104,7 @@ class PygameRenderer(Renderer):
             color: Color name (string) or RGB tuple
             width: Line width in pixels
         """
-        if isinstance(color, str):
-            color = COLORS.get(color, COLORS["white"])
-        
+        color = self._resolve_color(color)
         pygame.draw.line(self.display, color, (int(x1), int(y1)), (int(x2), int(y2)), int(width))
 
     def draw_text(self, text, x, y, color="white", size=36):
@@ -89,10 +118,8 @@ class PygameRenderer(Renderer):
             color: Color name (string) or RGB tuple
             size: Font size in pixels
         """
-        if isinstance(color, str):
-            color = COLORS.get(color, COLORS["white"])
-        
-        font = pygame.font.Font(None, size)
+        color = self._resolve_color(color)
+        font = self._get_font(size)
         text_surface = font.render(text, True, color)
         text_rect = text_surface.get_rect(center=(x, y))
         self.display.blit(text_surface, text_rect)

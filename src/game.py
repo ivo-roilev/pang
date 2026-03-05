@@ -38,6 +38,11 @@ class Game:
         self.countdown_start_time = 0
         self.current_message_index = 0
         self.level_complete_start_time = 0
+        
+        # Performance monitoring (toggle with F3)
+        self.show_debug_overlay = False
+        self._frame_times = []  # Rolling window of recent frame times
+        self._max_frame_samples = 60  # Track last 60 frames for average
 
     def init(self):
         """Initialize game systems."""
@@ -147,6 +152,9 @@ class Game:
             self.update(delta_time)
             self.render()
             
+            # Track frame time for performance monitoring
+            self._track_frame_time(delta_time)
+            
             # Cap at target FPS
             clock.tick(CONFIG["TARGET_FPS"])
         
@@ -157,6 +165,10 @@ class Game:
         if self.state == "playing":
             # Only update input and player during playing state
             self.input_handler.update()
+
+            # Toggle debug overlay with F3
+            if self.input_handler.is_debug_toggle_pressed():
+                self.show_debug_overlay = not self.show_debug_overlay
 
             # Task 5: fire rope on key press (not while key is held).
             if self.input_handler.is_shoot_pressed():
@@ -238,6 +250,10 @@ class Game:
                 color="red",
                 size=48
             )
+        
+        # Performance monitoring overlay (F3 to toggle)
+        if self.show_debug_overlay:
+            self.render_debug_overlay()
         
         self.renderer.present()
     
@@ -362,3 +378,44 @@ class Game:
             color="yellow",
             size=36
         )
+    
+    def _track_frame_time(self, delta_time):
+        """
+        Record frame time for the performance overlay.
+        
+        Maintains a rolling window of the last N frame times so we can
+        compute a stable average FPS without large fluctuations.
+        
+        Args:
+            delta_time: Time elapsed this frame (seconds)
+        """
+        self._frame_times.append(delta_time)
+        if len(self._frame_times) > self._max_frame_samples:
+            self._frame_times.pop(0)
+    
+    def render_debug_overlay(self):
+        """
+        Render performance monitoring overlay (top-left corner).
+        
+        Shows FPS, frame time in ms, and current ball count.
+        Toggled on/off with F3.
+        """
+        if not self._frame_times:
+            return
+        
+        avg_dt = sum(self._frame_times) / len(self._frame_times)
+        fps = 1.0 / avg_dt if avg_dt > 0 else 0
+        frame_ms = avg_dt * 1000
+        ball_count = self.ball_manager.get_ball_count()
+        level = self.level_manager.get_current_level()
+        
+        # Draw semi-transparent background area would need Surface alpha;
+        # keep it simple — just draw text with a small offset for readability.
+        x, y = 70, 20
+        line_height = 18
+        size = 22
+        
+        self.renderer.draw_text(f"FPS: {fps:.0f}", x, y, color="green", size=size)
+        self.renderer.draw_text(f"Frame: {frame_ms:.1f}ms", x, y + line_height, color="green", size=size)
+        self.renderer.draw_text(f"Balls: {ball_count}", x, y + line_height * 2, color="green", size=size)
+        self.renderer.draw_text(f"Level: {level}", x, y + line_height * 3, color="green", size=size)

@@ -58,10 +58,10 @@
 
 ## 9. Performance Optimization
 
-- [ ] 9.1 Optimize rendering for multiple ball sizes
-- [ ] 9.2 Profile collision detection with many balls
-- [ ] 9.3 Implement object pooling if needed
-- [ ] 9.4 Add performance monitoring
+- [x] 9.1 Optimize rendering for multiple ball sizes
+- [x] 9.2 Profile collision detection with many balls
+- [ ] ~~9.3 Implement object pooling if needed~~ (on hold)
+- [x] 9.4 Add performance monitoring
 
 ## 10. Documentation Updates
 

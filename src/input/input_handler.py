@@ -20,6 +20,7 @@ class InputHandler:
     - Left movement: Left Arrow or 'A' key
     - Right movement: Right Arrow or 'D' key
     - Shoot: Spacebar (edge-triggered on key press)
+    - Debug overlay: F3 (edge-triggered toggle)
     """
     
     def __init__(self):
@@ -27,6 +28,8 @@ class InputHandler:
         self.keys = []  # Will hold the key state array from pygame
         self._shoot_was_pressed = False
         self._shoot_just_pressed = False
+        self._debug_was_pressed = False
+        self._debug_just_pressed = False
     
     def update(self):
         """
@@ -40,6 +43,10 @@ class InputHandler:
         current_shoot_pressed = bool(self.keys and self.keys[pygame.K_SPACE])
         self._shoot_just_pressed = current_shoot_pressed and not self._shoot_was_pressed
         self._shoot_was_pressed = current_shoot_pressed
+
+        current_debug_pressed = bool(self.keys and self.keys[pygame.K_F3])
+        self._debug_just_pressed = current_debug_pressed and not self._debug_was_pressed
+        self._debug_was_pressed = current_debug_pressed
     
     def is_left_pressed(self):
         """
@@ -74,3 +81,14 @@ class InputHandler:
             bool: True if spacebar was just pressed this frame, False otherwise
         """
         return self._shoot_just_pressed
+
+    def is_debug_toggle_pressed(self):
+        """
+        Check if debug overlay toggle (F3) was triggered this frame.
+
+        Returns True only on the key-down edge, not while held.
+
+        Returns:
+            bool: True if F3 was just pressed this frame, False otherwise
+        """
+        return self._debug_just_pressed
