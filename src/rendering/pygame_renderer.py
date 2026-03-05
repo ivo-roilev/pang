@@ -46,6 +46,21 @@ class PygameRenderer(Renderer):
         
         pygame.draw.rect(self.display, color, (x, y, width, height))
     
+    def draw_circle(self, x, y, radius, color):
+        """
+        Draw a filled circle.
+        
+        Args:
+            x: X coordinate (center)
+            y: Y coordinate (center)
+            radius: Circle radius
+            color: Color name (string) or RGB tuple
+        """
+        if isinstance(color, str):
+            color = COLORS.get(color, COLORS["white"])
+        
+        pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius))
+    
     def draw_text(self, text, x, y, color="white", size=36):
         """
         Draw text on screen.

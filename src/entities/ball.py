@@ -45,18 +45,15 @@ class Ball:
     
     def render(self, renderer):
         """
-        Render the ball as a red circle (rectangle approximation).
+        Render the ball as a red circle.
         
         Args:
             renderer: Renderer instance to draw with
         """
-        # Draw ball as a rectangle (circle would require draw_circle)
-        # Position is at ball center, so offset by radius
-        renderer.draw_rect(
-            self.position["x"] - self.radius,
-            self.position["y"] - self.radius,
-            self.radius * 2,
-            self.radius * 2,
+        renderer.draw_circle(
+            self.position["x"],
+            self.position["y"],
+            self.radius,
             "red"
         )
     

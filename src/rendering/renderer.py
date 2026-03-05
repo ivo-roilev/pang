@@ -29,6 +29,19 @@ class Renderer(ABC):
         pass
 
     @abstractmethod
+    def draw_circle(self, x, y, radius, color):
+        """
+        Draw a filled circle.
+        
+        Args:
+            x: X coordinate (center)
+            y: Y coordinate (center)
+            radius: Circle radius
+            color: Color (format depends on implementation)
+        """
+        pass
+
+    @abstractmethod
     def present(self):
         """Present/display the rendered frame."""
         pass
