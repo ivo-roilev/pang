@@ -200,11 +200,13 @@
 - Velocity reset on collision
 
 **Acceptance Criteria:**
-- [ ] Player stops at left wall
-- [ ] Player stops at right wall
-- [ ] No overlap or gap at boundaries
-- [ ] Player can move away from wall normally
-- [ ] Collision math correct (verify with unit test)
+- [x] Player stops at left wall
+- [x] Player stops at right wall
+- [x] No overlap or gap at boundaries
+- [x] Player can move away from wall normally
+- [x] Collision math correct (verify with unit test)
+
+**Status:** ✅ COMPLETED
 
 **Spec Reference:** FR-5, FR-6 (Boundary Collision)
 

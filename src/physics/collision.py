@@ -1,20 +1,41 @@
 """
 Collision detection and response.
 
-NOTE: This is a minimal stub for testing Tasks 1-4.
-Task 8 will implement the full Collision class.
+Handles all collision detection and resolution for game entities,
+ensuring proper physical interactions (e.g., player can't exit field).
 """
 
 
 class Collision:
-    """Handles collision detection and resolution (stub version)."""
+    """Handles collision detection and resolution for game entities."""
     
     @staticmethod
     def check_player_boundaries(player, field):
-        """Keep player within field boundaries (stub - does nothing for now).
+        """
+        Keep player within field boundaries.
+        
+        Prevents player from moving past walls by clamping position
+        and resetting velocity when a collision is detected.
         
         Args:
-            player: Player instance
-            field: Field instance
+            player: Player instance with position, dimensions, and velocity
+            field: Field instance with boundary getter methods
         """
-        pass
+        left_bound = field.get_left_boundary()
+        right_bound = field.get_right_boundary()
+        
+        # Check left boundary collision
+        if player.position["x"] < left_bound:
+            # Clamp position to boundary (no overlap)
+            player.position["x"] = left_bound
+            # Reset velocity so player doesn't continue pushing against wall
+            player.velocity["x"] = 0
+        
+        # Check right boundary collision
+        # Player's right edge = position + width
+        player_right = player.position["x"] + player.dimensions["width"]
+        if player_right > right_bound:
+            # Clamp position so right edge aligns with boundary
+            player.position["x"] = right_bound - player.dimensions["width"]
+            # Reset velocity so player doesn't continue pushing against wall
+            player.velocity["x"] = 0
