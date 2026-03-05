@@ -10,21 +10,26 @@ The system SHALL create a power-up entity at the position of a destroyed ball wh
 
 #### Scenario: Power-up falls with gravity
 - **WHEN** a power-up entity exists in the game world
-- **THEN** it SHALL move downward each frame using gravity acceleration
-- **AND** it SHALL stop at the ground boundary (no penetration)
+- **THEN** it SHALL move downward each frame using gravity acceleration (CONFIG `POWER_UP_GRAVITY`)
+- **AND** it SHALL stop at the ground boundary (velocity set to 0, no bounce, no penetration)
 
 #### Scenario: Power-up despawns after timeout
-- **WHEN** a power-up has existed for 10 seconds without being collected
+- **WHEN** a power-up has existed for 10 seconds (CONFIG `POWER_UP_LIFETIME`) without being collected
 - **THEN** it SHALL be removed from the game world
 
 #### Scenario: No power-up spawns when chance fails
 - **WHEN** a ball is destroyed AND the spawn chance roll fails
 - **THEN** no power-up entity is created
 
+#### Scenario: Multiple power-ups can exist simultaneously
+- **WHEN** multiple balls are destroyed in quick succession and spawn chance succeeds for each
+- **THEN** multiple power-up entities can exist on the field at the same time
+- **AND** each power-up falls and despawns independently
+
 ---
 
 ### Requirement: Player collects power-ups on contact
-The player SHALL collect a power-up when the player's collision bounds overlap with the power-up's collision bounds. Collection SHALL immediately activate the power-up's effect and remove the power-up entity from the game world.
+The player SHALL collect a power-up when the player's collision bounds overlap with the power-up's collision bounds. Collection uses AABB (rectangle-rectangle) collision detection since both player and power-up are rectangular. Collection SHALL immediately activate the power-up's effect and remove the power-up entity from the game world.
 
 #### Scenario: Player walks into power-up
 - **WHEN** player collision bounds overlap with a power-up entity
@@ -40,7 +45,7 @@ The player SHALL collect a power-up when the player's collision bounds overlap w
 ---
 
 ### Requirement: Power-ups have distinct visual appearance per type
-Each power-up type SHALL have a unique color and shape to allow players to identify the type before collection. Power-ups SHALL be rendered at 20×20 pixels.
+Each power-up type SHALL have a unique color and shape to allow players to identify the type before collection. Power-ups SHALL be rendered at 20×20 pixels (CONFIG `POWER_UP_SIZE`). Power-ups SHALL render between the field and the player in the layer order (field → power-ups → player → ropes → particles → UI → text).
 
 #### Scenario: Different power-up types are visually distinguishable
 - **WHEN** multiple power-up types are present on screen
@@ -75,11 +80,11 @@ The PowerUp entity SHALL have the following attributes: `x`, `y` (position), `ty
 ---
 
 ### Requirement: Power-ups have bobbing animation while falling
-Power-up entities SHALL display a gentle floating/bobbing motion (sinusoidal vertical oscillation) overlaid on their gravity-based falling movement. This makes power-ups visually distinct from other game elements and signals interactivity.
+Power-up entities SHALL display a gentle floating/bobbing motion (sinusoidal vertical oscillation) overlaid on their gravity-based falling movement. The oscillation uses CONFIG `POWER_UP_BOB_AMPLITUDE` (3px) and `POWER_UP_BOB_FREQUENCY` (2.0 Hz). This makes power-ups visually distinct from other game elements and signals interactivity.
 
 #### Scenario: Power-up bobs while falling
 - **WHEN** a power-up is falling under gravity
-- **THEN** its rendered position SHALL oscillate vertically with a small sinusoidal offset
+- **THEN** its rendered position SHALL oscillate vertically using `offset_y = amplitude * sin(time * frequency * 2π)`
 - **AND** the oscillation SHALL not affect collision detection (only visual)
 
 #### Scenario: Bobbing stops on ground
