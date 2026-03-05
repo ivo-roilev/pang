@@ -50,11 +50,11 @@
 - Rope extent increases each frame
 
 **Acceptance Criteria:**
-- [ ] Rope extends upward by ROPE_SPEED × delta_time each frame
-- [ ] Rope movement is frame-independent (uses delta_time)
-- [ ] Rope starts at player center x-position
-- [ ] Rope extent grows from 0 to ceiling height
-- [ ] Movement speed feels responsive (playtesting)
+- [x] Rope extends upward by ROPE_SPEED × delta_time each frame
+- [x] Rope movement is frame-independent (uses delta_time)
+- [x] Rope starts at player center x-position
+- [x] Rope extent grows from 0 to ceiling height
+- [x] Movement speed feels responsive (playtesting)
 
 **Spec Reference:** Requirement: "Rope extends until reaching ceiling"
 

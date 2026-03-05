@@ -31,14 +31,19 @@ class Rope:
     
     def update(self, delta_time):
         """
-        Update rope state (placeholder for Task 1, movement in Task 2).
+        Update rope state - extend upward at constant speed.
+        
+        The rope extends by ROPE_SPEED × delta_time each frame,
+        providing frame-independent movement.
         
         Args:
             delta_time: Time elapsed since last frame (seconds)
         """
-        # Task 1: Rope renders but doesn't move yet
-        # Task 2 will implement movement with ROPE_SPEED
-        pass
+        if not self.active:
+            return
+        
+        # Extend rope upward by ROPE_SPEED × delta_time
+        self.extent += CONFIG["ROPE_SPEED"] * delta_time
     
     def render(self, renderer):
         """
