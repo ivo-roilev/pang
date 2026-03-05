@@ -7,6 +7,10 @@ import pygame
 from rendering.renderer import Renderer
 from constants import COLORS
 
+
+class PygameRenderer(Renderer):
+    """Pygame-based renderer implementation."""
+    
     def __init__(self, width, height, title):
         """
         Initialize Pygame renderer.
