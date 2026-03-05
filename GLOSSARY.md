@@ -1,465 +1,64 @@
-# Pang Game Development - Glossary
+# Pang Game - Glossary
 
-## Purpose
-This glossary maintains consistent terminology across all project documentation, code, and specifications. When introducing new terms or synonyms during implementation, update this document to prevent future ambiguity and terminology drift.
-
-**Maintenance Requirement:** Add glossary entry to every task checklist for Phase 3 onwards.
-
----
-
-## Project Structure Terms (From Initial Request)
-
-### Phase
-A major milestone of the game that adds one big feature. The project has 7 phases planned. [Stage, Iteration, Sprint]
-
-### Branch
-A separate copy of code for one phase only. Each phase gets its own branch that builds on the previous one. [Feature branch, Development line, Code version]
-
-### Commit
-A saved checkpoint in git with a descriptive message. Done whenever a task completes. [Snapshot, Save point, Checkpoint]
-
-### OpenSpec
-A method for documenting projects with design, proposal, specification, and tasks. Used to organize all planning documents. [Process, Workflow, Framework]
-
-### Decision Documentation
-Written explanation of why something was chosen, what alternatives existed, and why they were rejected. Stored in DECISIONS.md. [Decision log, Rationale, Justification]
-
-### Platform-Agnostic Design
-Code that works on multiple platforms (Windows, Mac, Linux). Achieved by separating game logic from platform-specific parts (rendering, input). [Cross-platform, Platform-independent, Portable]
-
-### Separate Concerns
-Grouping related code together and keeping unrelated code apart. Example: physics code separate from rendering code. [Separation of concerns, Modularity, Organization]
-
-### Junior Developer Learning Focus
-The project prioritizes learning over speed. Means: ask questions before deciding, explain options, add extra comments, go slow, review frequently. [Teaching approach, Educational focus, Mentoring style]
-
----
-
-## Game Domain Terms
-
-### Entity
-**Definition:** Any game object with position, state, and behavior (e.g., player, ball, field).  
-**Context:** OOP architectural pattern for game objects.  
-**Synonyms:** Game object, Actor (less common)  
-**Example:** "The Ball entity has position, velocity, and radius."  
-**See Also:** [Game Object Pattern](#), [Component Pattern](#)
+## Game Terms (Player-Focused)
 
 ### Player
-**Definition:** The controllable character that the user manipulates via keyboard input.  
-**Context:** Player character position on ground, moves left/right only.  
-**Properties:** Position (x, y), dimensions (width, height), velocity (x, y)  
-**Synonyms:** Character (less specific), Avatar (game design term)  
-**Example:** "Player stops at left wall due to boundary collision."  
-**Related Terms:** [[Field]], [[Input Handler]]
+The character you control in the game. Moves left and right on the ground. Game ends if the player touches the ball.
 
 ### Ball
-**Definition:** A spherical hazard entity that moves due to gravity and bounces off boundaries.  
-**Context:** Acts as game-over trigger if touched by player.  
-**Properties:** Position (x, y), velocity (x, y), radius  
-**Synonyms:** Hazard, Projectile (incorrect—ball is not fired), Sphere (3D terminology, avoid)  
-**Example:** "The ball bounces off the ground with velocity reversal."  
-**Related Terms:** [[Hazard]], [[Physics]], [[Collision]]
-
-### Hazard
-**Definition:** Any entity or mechanism that causes the player to lose/end the game.  
-**Context:** Phase 2 hazard is the ball. Phase 3+ may include ropes, hooks, falling blocks, etc.  
-**Synonyms:** Danger, Threat, Obstacle (less accurate—obstacles block movement, hazards end game)  
-**Example:** "Ball is the Phase 2 hazard; rope will be Phase 3 hazard."  
-**Related Terms:** [[Ball]], [[Game Over]]
+A spherical hazard that falls from the top and bounces around the field. Touching it ends the game. The ball bounces off walls and the ground, but not the ceiling.
 
 ### Field
-**Definition:** The static game boundary container with walls, ceiling, and ground.  
-**Context:** Rectangular play area that constrains all entity movement.  
-**Properties:** Width, height, wall_thickness  
-**Synonyms:** Game Field, Level, Arena (vague), Game Board (Pong terminology, avoid)  
-**Example:** "Field boundaries prevent players from moving outside play area."  
-**Related Terms:** [[Boundaries]], [[Wall]], [[Ceiling]], [[Ground]]
-
----
-
-## Boundary Terms
-
-### Boundary
-**Definition:** An invisible or visible limit of the game field.  
-**Context:** Generic term for any edge or limit.  
-**Synonyms:** Edge, Limit, Border  
-**Example:** "Check if ball position exceeds any boundary."  
-**Specific Types:** [[Wall]], [[Ceiling]], [[Ground]]
-
-### Wall (Left/Right)
-**Definition:** The vertical boundaries on the left and right sides of the field.  
-**Context:** Solid surfaces that bounce ball and stop player.  
-**Properties:** x-position (left_boundary or right_boundary), spans full height  
-**Synonyms:** Side wall, Vertical wall, Side boundary  
-**Example:** "Ball bounces off left wall with velocity.x reversed."  
-**Related Terms:** [[Field]], [[Collision]], [[Bounce]]
-
-### Ceiling
-**Definition:** The top boundary of the field. Acts as a hard limit—ball never truly bounces, but gravity prevents reaching it.  
-**Context:** Unlike walls/ground, ceiling does NOT create elastic bounces.  
-**Properties:** y-position (ceiling_y), spans full width  
-**Behavior:** Ball position clamped if it tries to exceed; gravity pulls downward  
-**Synonyms:** Top boundary, Roof (informal), Hard limit (behavioral description)  
-**Example:** "Gravity pulls ball down before reaching ceiling."  
-**Related Terms:** [[Gravity]], [[Hard Limit]], [[Boundary]]. **NOT** [[Bounce]]
+The play area where the game happens. Rectangular space bounded by walls on all sides.
 
 ### Ground
-**Definition:** The bottom boundary of the field. Solid surface that bounces ball upward.  
-**Context:** The floor where player stands and where ball bounces.  
-**Properties:** y-position (ground_y), spans full width  
-**Behavior:** Ball elastic bounce reverses velocity.y; player stands here  
-**Synonyms:** Floor, Bottom boundary, Base  
-**Example:** "Ball bounces off ground and rises due to velocity reversal."  
-**Related Terms:** [[Field]], [[Bounce]], [[Collision]]
+The bottom boundary where the player stands. The ball bounces off the ground and moves back up.
 
-### Hard Limit (vs. Elastic Boundary)
-**Definition:** A boundary that stops motion without bounce (e.g., ceiling). Contrasts with elastic boundaries (walls, ground) that reverse velocity.  
-**Context:** Physics terminology; ceiling is a hard limit, walls/ground are elastic.  
-**Synonyms:** Clamped boundary, Non-bouncing limit  
-**Example:** "Ceiling is a hard limit; ball never bounces off it."  
-**Related Terms:** [[Ceiling]], [[Bounce]], [[Elastic Collision]]
+### Walls
+The left and right boundaries of the field. The ball bounces off walls and changes direction.
 
----
-
-## Physics Terms
+### Ceiling
+The top boundary. The ball never actually touches it—gravity stops it before reaching the top.
 
 ### Gravity
-**Definition:** Constant downward acceleration applied to ball each frame.  
-**Context:** Physics constant, measured in pixels/second².  
-**Current Value:** 400 pixels/s² (Phase 2)  
-**Formula:** `velocity.y += GRAVITY * delta_time`  
-**Synonyms:** Gravitational acceleration, Downward acceleration, G-force (less accurate)  
-**Example:** "Gravity increases ball velocity downward each frame."  
-**Related Terms:** [[Velocity]], [[Acceleration]], [[Physics]]
+An invisible force that pulls the ball downward. Makes the ball fall continuously.
 
-### Velocity
-**Definition:** Rate of change of position (pixels per second), represented as 2D vector (x, y).  
-**Context:** Updated each frame by forces (gravity) and collisions (bounces).  
-**Properties:** Separate x and y components  
-**Synonyms:** Speed (imprecise—speed is scalar), Direction (incomplete)  
-**Example:** "Ball velocity.x reverses on wall collision; velocity.y increased by gravity."  
-**Related Terms:** [[Position]], [[Delta Time]], [[Acceleration]]
+### Bounce
+When the ball hits a wall or the ground, it bounces back in the opposite direction. Like a rubber ball bouncing.
 
-### Position
-**Definition:** Current x, y coordinates of an entity's center.  
-**Context:** Updated by velocity each frame; clamped to boundaries on collision.  
-**Synonyms:** Location, Coordinates (formal)  
-**Example:** "Ball position updates from velocity before collision checking."  
-**Related Terms:** [[Velocity]], [[Bounds]], [[Collision]]
-
-### Delta Time
-**Definition:** Time elapsed since last frame, measured in seconds (typically 1/60 or ~0.0167s at 60 FPS).  
-**Context:** Used to make physics frame-rate independent.  
-**Formula:** `position += velocity * delta_time`  
-**Synonyms:** Time step, Frame time, dt, Elapsed time  
-**Example:** "Ball position updated by velocity × delta_time each frame."  
-**Related Terms:** [[Velocity]], [[Frame Rate]], [[Physics]]
-
-### Bounce / Elastic Collision
-**Definition:** Collision response where velocity component perpendicular to surface is reversed.  
-**Context:** Applied to ball with walls and ground. NOT applied to ceiling.  
-**Mechanism:** 
-  - Wall collision: `velocity.x *= -1`  
-  - Ground collision: `velocity.y *= -1`  
-**Synonyms:** Elastic response, Velocity reversal, Rebound  
-**Example:** "Ball bounces off ground with velocity.y reversed."  
-**Related Terms:** [[Damping]], [[Collision]], [[Ceiling]]
-
-### Damping / Bounce Damping
-**Definition:** Coefficient (0-1) that reduces energy on each bounce to simulate realistic energy loss.  
-**Context:** Optional for Phase 2, makes bounces gradually lower.  
-**Current Value:** 0.95 (Phase 2)  
-**Formula:** `velocity *= BOUNCE_DAMPING` (applied with velocity reversal)  
-**Synonyms:** Energy loss, Friction coefficient, Restitution (physics term)  
-**Example:** "Bounce damping of 0.95 means each bounce retains 95% of energy."  
-**Related Terms:** [[Bounce]], [[Velocity]], [[Config]]
-
-### Acceleration
-**Definition:** Rate of change of velocity (change in velocity per second).  
-**Context:** Gravity is the main acceleration in Phase 2.  
-**Formula:** `velocity += acceleration * delta_time`  
-**Synonyms:** Force (in physics context, less precise)  
-**Example:** "Gravity is a constant downward acceleration."  
-**Related Terms:** [[Gravity]], [[Velocity]], [[Physics]]
-
----
-
-## Collision Terms
-
-### Collision Detection
-**Definition:** Process of determining if two entities occupy overlapping space.  
-**Context:** Checked every frame to determine game interactions.  
-**Two Approaches in Project:**
-  - **AABB (Axis-Aligned Bounding Box):** For ball-to-walls (simple, fast)  
-  - **Circle-Rectangle collision:** For player-to-ball (accurate, prevents false positives)  
-**Synonyms:** Hit detection, Overlap detection  
-**Example:** "Circle-rectangle collision detection checks if ball touches player."  
-**Related Terms:** [[Collision Response]], [[Bounds]], [[AABB]], [[Circle-Rectangle Collision]]
-
-### Collision Response
-**Definition:** Action taken when collision is detected (e.g., reverse velocity, end game, clamp position).  
-**Context:** Applied after collision detection; varies by entity pair.  
-**Examples:**
-  - Ball-to-wall: Velocity reversal + position clamping  
-  - Ball-to-player: Game over  
-  - Player-to-wall: Position clamping only  
-**Synonyms:** Collision resolution, Collision handling  
-**Example:** "Collision response for ball-to-ground is velocity.y reversal and position clamp."  
-**Related Terms:** [[Collision Detection]], [[Bounce]], [[Game Over]]
-
-### AABB (Axis-Aligned Bounding Box)
-**Definition:** Collision detection method using rectangular bounds aligned to x/y axes.  
-**Context:** Fast but less accurate; used for ball-to-wall collision.  
-**Implementation:** Compare boundary coordinates (left, right, top, bottom).  
-**Pros:** Simple, fast, predictable  
-**Cons:** False positives for circular objects in corners  
-**Synonyms:** Box collision, Rectangle collision, Rectangular bounds  
-**Example:** "Ball AABB collision with walls is checked using get_bounds()."  
-**Related Terms:** [[Bounds]], [[Collision Detection]], [[Circle-Rectangle Collision]]
-
-### Circle-Rectangle Collision
-**Definition:** Collision detection between a circle (ball) and rectangle (player) using closest-point algorithm.  
-**Context:** Accurate method for ball-to-player collision; prevents false positives.  
-**Algorithm:** 
-  1. Find closest point on rectangle to circle center  
-  2. Calculate distance from center to closest point  
-  3. Collision if distance < radius  
-**Why Not AABB:** AABB would trigger false positives when ball is near player corners.  
-**Synonyms:** Circle-box collision, Accurate collision, Closest-point collision  
-**Example:** "Player-ball collision uses circle-rectangle algorithm to avoid corner false positives."  
-**Related Terms:** [[AABB]], [[Collision Detection]], [[Bounds]]
-
-### Bounds / Bounding Box
-**Definition:** Geometric representation (AABB) of an entity used for collision detection.  
-**Context:** Simplified shape enclosing entity; stored as left, right, top, bottom coordinates.  
-**Method:** `entity.get_bounds()` returns dict or object with boundary coordinates.  
-**Synonyms:** Bounding box, Hitbox (game dev term), Collision box  
-**Example:** "Ball bounds are checked against field boundaries each frame."  
-**Related Terms:** [[AABB]], [[Collision Detection]], [[Position]]
-
-### Penetration / Clamp
-**Definition:** When entity position exceeds boundary; resolved by repositioning entity back inside boundary.  
-**Context:** Prevents visual overlap with walls; ensures collision response accuracy.  
-**Mechanism:** 
-  ```
-  if position < boundary:
-    position = boundary  # Clamp to boundary
-  ```
-**Synonyms:** Intersection (physics term), Overlap (collision context)  
-**Example:** "On wall collision, ball position is clamped to prevent penetration."  
-**Related Terms:** [[Collision Response]], [[Boundary]], [[Position]]
-
----
-
-## Game State Terms
+### Hazard
+Anything in the game that ends your progress. In Phase 2, the ball is the hazard. In other phases, there will be more hazards (ropes, obstacles, etc.).
 
 ### Game Over
-**Definition:** Terminal game state entered when player touches ball hazard.  
-**Context:** Stops all physics updates and input processing.  
-**Triggered By:** `Collision.check_player_ball_collision()` returns true  
-**Visual Feedback:** "GAME OVER" text displayed; game loop continues rendering but not updating  
-**Synonyms:** Lose state, End state, Defeat  
-**Example:** "Player touched ball → game over triggered → GAME OVER text displayed."  
-**Related Terms:** [[Playing]], [[State Machine]], [[Hazard]]
+The state when the player loses because they touched a hazard. Game stops updating but you can see the final position.
 
-### Playing
-**Definition:** Active game state where ball moves, player can move, and collisions are checked.  
-**Context:** Normal gameplay state; all updates occur.  
-**Behavior:** Gravity applied, physics updated, input processed, collisions checked  
-**Synonyms:** Active state, Running state  
-**Example:** "While playing, ball falls due to gravity and bounces."  
-**Related Terms:** [[Game Over]], [[State Machine]]
-
-### State Machine
-**Definition:** System managing which game state is active and transitions between states.  
-**Context:** Controls game behavior: PLAYING → (collision) → GAME_OVER.  
-**Synonyms:** State system, FSM (Finite State Machine)  
-**Example:** "State machine transitions to GAME_OVER when player collides with ball."  
-**Related Terms:** [[Playing]], [[Game Over]]
+### Collision
+When two things touch. If the player touches the ball, that's a collision that causes game over.
 
 ---
 
-## Rendering/System Terms
+## Future Game Terms (Planned for Later Phases)
 
-### Renderer
-**Definition:** Abstract interface for drawing game entities; implemented differently per platform.  
-**Context:** Separates game logic from rendering details (Pygame, etc.).  
-**Methods:** `draw_rect()`, `draw_circle()`, `draw_text()`  
-**Synonyms:** Graphics engine, Display system  
-**Example:** "Renderer.draw_circle() draws ball as red circle."  
-**Related Terms:** [[PygameRenderer]], [[Render Context]]
+### Rope (Phase 3)
+A weapon the player uses to shoot at the ball. You aim and fire the rope to split the ball or destroy it.
 
-### PygameRenderer
-**Definition:** Concrete implementation of Renderer interface using Pygame library.  
-**Context:** Phase 1-2 implementation; allows swapping renderers for other platforms.  
-**Synonyms:** Pygame implementation, Platform implementation  
-**Example:** "PygameRenderer implements draw_circle() using pygame.draw.circle()."  
-**Related Terms:** [[Renderer]], [[Platform Abstraction]]
+### Splitting / Ball Splits (Phase 4)
+When a ball breaks into smaller balls. Two medium balls split into four smaller balls, and so on.
 
-### Update Phase
-**Definition:** First half of game loop: logic updates (physics, collisions, input).  
-**Context:** Happens before rendering; determines new state.  
-**Order:** Input → Physics → Collision → State update  
-**Synonyms:** Logic phase, Simulation phase  
-**Example:** "During update phase, gravity applied to ball, then collisions checked."  
-**Related Terms:** [[Render Phase]], [[Game Loop]], [[Delta Time]]
+### Lives (Phase 5)
+How many times you can touch a hazard before the game is completely lost. Each touch costs one life.
 
-### Render Phase
-**Definition:** Second half of game loop: drawing all entities to screen.  
-**Context:** Happens after update phase; shows current state.  
-**Order:** Draw field → Draw player → Draw ball → Draw UI (e.g., game over text)  
-**Synonyms:** Drawing phase, Display phase  
-**Example:** "During render phase, all entities are drawn with their updated positions."  
-**Related Terms:** [[Update Phase]], [[Game Loop]]
+### Score (Phase 5)
+Points you earn for destroying hazards and winning levels. Higher scores are better.
 
-### Game Loop
-**Definition:** Main repeating cycle: input → update → render → repeat (typically 60 times per second).  
-**Context:** Core of real-time game engine.  
-**Structure:**
-  ```
-  while game_running:
-    update_phase()
-    render_phase()
-  ```
-**Frame Rate:** Target 60 FPS (60 loops/second, ~16.67ms per frame)  
-**Synonyms:** Main loop, Event loop  
-**Example:** "Game loop runs 60 times per second, updating then rendering."  
-**Related Terms:** [[Update Phase]], [[Render Phase]], [[Delta Time]]
+### Sound Effects (Phase 5)
+Audio for game events: bounces, rope firing, ball splitting, game over, winning.
 
-### Frame Rate / FPS
-**Definition:** Number of complete game loops executed per second (frames per second).  
-**Context:** Target 60 FPS for smooth gameplay.  
-**Calculation:** `1 / delta_time ≈ frame_rate`  
-**Synonyms:** Refresh rate, Loop frequency  
-**Example:** "Game maintains 60 FPS for smooth collision detection."  
-**Related Terms:** [[Delta Time]], [[Game Loop]]
+### Power-Up (Phase 7)
+Temporary bonus that gives the player special abilities. Examples: move faster, temporary shield, slow down ball, etc.
 
 ---
 
-## Architecture/Code Terms
+## Reference
 
-### Config / Configuration
-**Definition:** Dictionary/file storing all game constants (gravity, sizes, speeds, damping).  
-**Context:** Centralized values to avoid hardcoding; enables easy tweaking.  
-**Example Config Keys:** `GRAVITY`, `BALL_RADIUS`, `PLAYER_WIDTH`, `BOUNCE_DAMPING`  
-**Location:** `src/config.py`  
-**Synonyms:** Configuration file, Settings, Constants (less specific)  
-**Example:** "GRAVITY constant defined in config.py, imported everywhere needed."  
-**Related Terms:** [[Constants]], [[Import]]
-
-### Constants / Constant Values
-**Definition:** Fixed values that don't change during runtime (colors, math values).  
-**Context:** Distinguish from config (gameplay tweaks) vs. constants (code structure).  
-**Example Constants:** Color definitions (RGB tuples)  
-**Location:** `src/constants.py`  
-**Synonyms:** Hardcoded values (when undesirable), Fixed values  
-**Example:** "Color constants imported from constants.py, not hardcoded in rendering."  
-**Related Terms:** [[Config]], [[Magic Numbers]]
-
-### Import / Module Import
-**Definition:** Loading external code (classes, functions) from other Python files.  
-**Context:** Used to compose modules; follows separation-of-concerns principle.  
-**Syntax:** `from physics.collision import Collision`  
-**Synonyms:** Require (JS term), Include (C term)  
-**Example:** "Collision class imported from physics.collision module."  
-**Related Terms:** [[Module]], [[Package]]
-
-### Method / Member Function
-**Definition:** Function defined within a class; operates on class instances or class itself.  
-**Context:** Object-oriented programming concept.  
-**Types:** Instance methods, Static methods (@staticmethod), Class methods (@classmethod)  
-**Synonyms:** Member function, Function (less precise), Behavior  
-**Example:** "Collision.check_player_boundaries() is a static method."  
-**Related Terms:** [[Class]], [[Function]]
-
-### Docstring
-**Definition:** Documentation text in code explaining what a function/class does, its parameters, and return value.  
-**Context:** Required for all public classes/methods in this project (learning focus).  
-**Format:** Triple-quoted string immediately after function/class definition.  
-**Synonyms:** Documentation comment, Doc comment, Inline documentation  
-**Example:** 
-```python
-def check_player_boundaries(player, field):
-    """Keep player within field boundaries."""
-```  
-**Related Terms:** [[Comment]], [[Code Quality]]
-
----
-
-## Common Synonyms Table
-
-| Preferred Term | Synonyms | Context | Avoid? |
-|---|---|---|---|
-| **Ball** | Hazard, Sphere | Ball is specific entity; hazard is generic. Sphere is 3D term. | Avoid "sphere" in 2D context |
-| **Field** | Game board, Arena, Level | Field is neutral. "Game board" implies Pong. | Avoid "board" |
-| **Boundary** | Edge, Limit, Border | Generic umbrella term | None |
-| **Wall** | Side wall, Vertical wall | Specific to left/right | None |
-| **Ceiling** | Top boundary, Roof, Hard limit | Hard limit describes behavior | Use "hard limit" for physics context |
-| **Ground** | Floor, Bottom boundary, Base | Generic | None |
-| **Gravity** | Downward acceleration | Gravity is physics term | Don't say "pull force" |
-| **Bounce** | Elastic response, Rebound, Velocity reversal | Bounce = casual; velocity reversal = technical | None |
-| **Damping** | Energy loss, Friction coefficient, Restitution | Damping = common; restitution = physics term | None |
-| **Collision** | Hit detection, Overlap detection | Generic | None |
-| **AABB** | Box collision, Rectangle bounds | Acronym OK in code context | None |
-| **Circle-Rectangle** | Circle-box collision, Closest-point collision | Be specific | Avoid generic "collision" |
-| **Entity** | Game object, Actor, Sprite | Entity = generic; Actor/Sprite = design terms | None |
-| **Velocity** | Speed | Speed is scalar; velocity is vector | Don't use "speed" for (x,y) pairs |
-| **Position** | Location, Coordinates | Generic | None |
-| **Delta Time** | Time step, Frame time, dt, Elapsed time | All acceptable | None |
-| **Game Over** | Lose state, End state, Defeat | Game Over = canonical | None |
-| **Playing** | Active state, Running state | Playing = most common | None |
-| **State Machine** | FSM, State system | FSM = formal; state system = casual | None |
-| **Renderer** | Graphics engine, Display system | Renderer = abstraction term | None |
-| **Update Phase** | Logic phase, Simulation phase | Update = most common in game loops | None |
-| **Render Phase** | Drawing phase, Display phase | Render = standard term | None |
-| **Game Loop** | Main loop, Event loop | Game loop = canonical | None |
-| **FPS** | Frame rate, Refresh rate | FPS = common; frame rate = formal | None |
-| **Config** | Settings, Constants file | Config = tweakable; constants = fixed | Distinguish from constants.py |
-| **Methods** | Functions, Behaviors | Method = OOP term; function = generic | In OOP context, say "method" |
-
----
-
-## Phrase Guidelines
-
-### Correct Phrasing Examples
-
-**Gravity & Physics:**
-- ✅ "Gravity pulls ball downward"
-- ✅ "Ball accelerates due to gravity"
-- ❌ "Gravity pushes ball down" (incorrect direction metaphor)
-- ❌ "Gravity is a force" (simplistic)
-
-**Collisions:**
-- ✅ "Ball bounces off ground"
-- ✅ "Collision detected between player and ball"
-- ✅ "Circle-rectangle collision prevents false positives"
-- ❌ "Ball hits a wall" (vague—doesn't distinguish bounce vs. game over)
-- ❌ "Collision checking" (imprecise—collision detection vs. collision response)
-
-**Boundaries:**
-- ✅ "Ball never reaches ceiling (gravity prevents it)"
-- ✅ "Ceiling is a hard limit"
-- ✅ "Ball bounces off ground"
-- ❌ "Ceiling bounds the ball" (unclear—hard limit vs. bounce)
-- ❌ "Ball blows off ceiling" (invalid phrasing)
-
-**State:**
-- ✅ "Game transitions to GAME_OVER when player touches ball"
-- ✅ "While PLAYING, physics updates occur"
-- ❌ "Game ends when..." (vague—could be win or lose)
-
----
-
-## Update Instructions
-
-When implementing new features or phases:
-
-1. **Identify New Terms:** List all new game concepts (e.g., "rope," "cannon," "power-up")
-2. **Define Clearly:** Write definition, context, and example usage (2-3 sentences)
-3. **Document Synonyms:** Include alternatives used in docs (to catch inconsistencies)
-4. **Add to Glossary:** Insert alphabetically in appropriate section
-5. **Update Tasks.md:** Add "Update GLOSSARY.md" checkbox to Phase task validation
-
-**Last Updated:** Phase 2 Complete  
-**By:** Initial project setup and Phase 1-2 retrospective  
-**Next Update:** During Phase 3 planning
+For **technical and developer terms**, see [TECHNICAL_GLOSSARY.md](TECHNICAL_GLOSSARY.md).

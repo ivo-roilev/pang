@@ -146,35 +146,31 @@ When implementing, if you make a **new decision**, add it to DECISIONS.md with:
 
 **Why:** Prevents terminology drift across phases and documentation.
 
+**Glossaries:**
+- [GLOSSARY.md](GLOSSARY.md) - Player-focused game terms (Ball, Rope, Hazard, etc.)
+- [TECHNICAL_GLOSSARY.md](TECHNICAL_GLOSSARY.md) - Developer-focused technical terms (Entity, Collision, Physics, etc.)
+
 **When to Update:**
-- Introducing any new game concept or entity (e.g., "rope," "power-up")
-- Finding synonyms being used inconsistently (document in "Synonyms" column)
-- Clarifying ambiguous terminology
+- Introducing any new game concept or entity (e.g., "rope," "power-up") → Update GLOSSARY.md
+- Introducing new technical concepts (e.g., new architecture pattern) → Update TECHNICAL_GLOSSARY.md
+- Finding synonyms being used inconsistently → Document in both glossaries
 
 **How to Update:**
-1. Add new term to [GLOSSARY.md](GLOSSARY.md) in appropriate section
-2. Include: Definition, context, current synonyms, and usage example
-3. Note any phase-specific terminology
+1. Add new term to appropriate glossary (game term vs. technical term)
+2. Write simple, clear explanation (2-3 sentences)
+3. List common synonyms or related terms
+4. Note any phase-specific terminology
 
 **Quality Check Before Committing:**
-- [ ] All new terms from this phase's tasks documented?
-- [ ] Synonyms match actual usage in docs/code?
-- [ ] Examples clear and match implementation?
-- [ ] Added to correct section (Physics, Collision, State, Architecture, etc.)?
-
-**Example Entry:**
-```markdown
-### Term Name
-**Definition:** Clear 1-2 sentence definition.  
-**Context:** When/how this term is used.  
-**Synonyms:** Alternative names used in documentation.  
-**Example:** Usage example in a sentence.  
-**Related Terms:** [[Link]] to related entries
-```
+- [ ] All new game terms documented in GLOSSARY.md?
+- [ ] All new technical terms documented in TECHNICAL_GLOSSARY.md?
+- [ ] Explanations are clear and match actual usage?
+- [ ] Added to correct section of correct glossary?
 
 **Reference in Every Phase Task Checklist:**
 Each phase's tasks.md validation section should include:
-> - [ ] All new terminology documented in GLOSSARY.md
+> - [ ] All new game terms added to GLOSSARY.md
+> - [ ] All new technical terms added to TECHNICAL_GLOSSARY.md
 
 ## Communication Style
 

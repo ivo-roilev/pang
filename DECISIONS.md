@@ -25,22 +25,24 @@ This document captures architectural and process decisions made during project p
 ---
 
 ### Terminology Consistency
-**Decision:** Maintain GLOSSARY.md as living artifact; update on every phase
+**Decision:** Maintain dual glossaries as living artifacts; update on every phase
 
 **Rationale:**
 - Prevents terminology drift across 7 phases
-- Catches inconsistencies between design docs and code
+- Separates player-focused game terms (GLOSSARY.md) from developer-focused technical terms (TECHNICAL_GLOSSARY.md)
+- Catches inconsistencies between design docs, code, and game concepts
 - Clarifies synonyms used in different phases
-- Helps junior developer learn consistent technical language
-- Reduces confusion/contradictions in future phases
+- Helps junior developer learn consistent language (both as player and developer)
 
 **Process:**
-- GLOSSARY.md entry for every new concept/entity added
-- Synonym column captures how term is referred to across docs
-- Phase task checklists include "Update GLOSSARY.md" validation
-- Pre-commit check: Are new terms documented?
+- GLOSSARY.md: Game concepts (Ball, Rope, Hazard, etc.) explained for players
+- TECHNICAL_GLOSSARY.md: Technical concepts (Entity, Collision, Physics, etc.) explained for developers
+- Phase task checklists include "Update both glossaries" validation
+- Pre-commit check: Are new terms documented in the appropriate glossary?
 
-**Reference:** [GLOSSARY.md](GLOSSARY.md)
+**References:** 
+- [GLOSSARY.md](GLOSSARY.md) (Game terms)
+- [TECHNICAL_GLOSSARY.md](TECHNICAL_GLOSSARY.md) (Technical terms)
 
 ---
 
