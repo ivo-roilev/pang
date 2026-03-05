@@ -1,10 +1,10 @@
-# Pang Game - Phase 3: Rope & Ball-Rope Interaction
+# Pang Game - Phase 4: Ball Splitting & Win Condition
 
 An incremental game development project following learning principles and spec-driven development.
 
 ## Current Status
 
-**Phase:** 3 of 7 (Rope & Ball-Rope Interaction)  
+**Phase:** 4 of 7 (Ball Splitting & Win Condition)  
 **Status:** ✅ Complete
 
 ### Phase 1 Features (Completed)
@@ -36,8 +36,16 @@ An incremental game development project following learning principles and spec-d
 - ✅ Player can move while rope is active
 - ✅ Rope rendering as line from ground anchor upward
 
-### Upcoming Phases
-- Phase 4: Ball Splitting & Win Condition (balls split into smaller balls on rope collision)
+### Phase 4 Features (Completed)
+- ✅ Ball splitting mechanics (balls split into 2 smaller balls on rope collision)
+- ✅ Size-based splitting logic (smallest balls disappear without splitting)
+- ✅ Multiple ball management (BallManager handles all active balls)
+- ✅ Win condition detection (level complete when all balls eliminated)
+- ✅ Visual feedback ("LEVEL COMPLETE!" message)
+- ✅ New ball velocity (same initial upward velocity, opposite horizontal directions)
+- ✅ Gravity affects vertical velocity over time as expected
+
+### Upcoming Phes
 - Phase 5: Multi-level & Variants (different level configurations and progression)
 - Phase 6: Polish & Juice (visual effects, animations, and enhanced feedback)
 - Phase 7: Scoring & Progression (lives, scoring, sound, and game management)
@@ -77,12 +85,14 @@ The game window will open showing an 800x600 field with the player character and
 ### Controls:
 - **Left Arrow** or **A** - Move player left
 - **Right Arrow** or **D** - Move player right
+- **Spacebar** - Shoot rope upward
 - **Close Window** or **Alt+F4** - Exit game
 
 ### Objective:
-- Move the player (blue rectangle) to avoid the red ball
-- The ball falls due to gravity and bounces off walls and ground
-- The ball will never reach the ceiling (gravity prevents it)
+- Shoot ropes to split balls into smaller balls
+- Small balls (≤5px radius) disappear when hit
+- Eliminate all balls to complete the level
+- Avoid touching any ball (game over)
 - **If the ball touches the player, the game ends**
 
 ---
@@ -127,12 +137,17 @@ Game parameters can be tuned in `src/config.py`:
 - `PLAYER_HEIGHT`: Player height (default: 60)
 - `PLAYER_SPEED`: Movement speed in pixels per second (default: 300)
 
-**Physics (Phase 2):**
+**Physics (Phase 2+):**
 - `GRAVITY`: Gravitational acceleration (default: 400 px/s²)
 - `BALL_RADIUS`: Ball size in pixels (default: 15)
 - `BALL_SPEED_X`: Initial horizontal velocity (default: 200 px/s)
 - `BALL_SPEED_Y`: Initial vertical velocity (default: 0 px/s - starts at rest, gravity takes over)
 - `BOUNCE_DAMPING`: Energy retention on bounce (default: 0.95 - 5% energy loss per collision)
+
+**Phase 4 - Ball Splitting:**
+- `MIN_BALL_RADIUS`: Minimum ball size before disappearing (default: 5px)
+- `SPLIT_UPWARD_VELOCITY`: Initial upward velocity for new balls (default: -150 px/s)
+- `SPLIT_HORIZONTAL_VELOCITY`: Horizontal velocity for new balls (default: 100 px/s)
 
 ### Physics System
 
@@ -229,5 +244,5 @@ See **INITIAL_REQUEST.md** for complete rules.
 ---
 
 **Last Updated:** March 5, 2026  
-**Branch:** phase-3  
-**Next:** Phase 4 (Ball Splitting & Win Condition)
+**Branch:** phase-4  
+**Next:** Phase 5 (Multi-level & Variants)

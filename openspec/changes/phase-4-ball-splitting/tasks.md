@@ -31,7 +31,7 @@
 - [x] split() method implemented with size check
 - [x] Large balls split into two smaller balls
 - [x] Minimum size balls disappear without splitting
-- [x] New balls have correct velocities (opposite X, same Y)
+- [ ] New balls have correct velocities (same initial upward, opposite horizontal directions)
 
 **Spec Reference:** FR-1, FR-2 (Ball Splitting Mechanics, Size-Based Splitting Logic)
 

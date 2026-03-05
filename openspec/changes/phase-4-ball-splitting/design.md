@@ -117,26 +117,32 @@
 
 ---
 
-### 4. New Ball Velocity: Inherited vs. Calculated
-**Decision:** New balls inherit parent velocity with opposite X directions.
+### 4. New Ball Velocity: Inherited vs. Constant Initial
+**Decision:** New balls have constant initial velocities (same upward, opposite horizontal).
 
 **Why:**
-- Physically plausible (conservation of momentum)
-- Predictable gameplay (players can anticipate ball behavior)
-- Simple implementation (velocity copying + X reversal)
-- Creates strategic gameplay (hit from specific angles)
+- Prevents ceiling hits even after multiple consecutive splits
+- Predictable gameplay (players know exactly how balls will behave initially)
+- Simple implementation (fixed velocity assignment)
+- Creates strategic gameplay (balls always move away from collision point)
+- Gravity naturally affects vertical velocity over time as expected
 
 **Velocity Assignment:**
-- Left new ball: velocity.x = -abs(parent.velocity.x), velocity.y = parent.velocity.y
-- Right new ball: velocity.x = abs(parent.velocity.x), velocity.y = parent.velocity.y
-- Both get upward boost to ensure they move away from collision point
+- Both new balls: velocity.y = -SPLIT_UPWARD_VELOCITY (same initial upward velocity)
+- Left new ball: velocity.x = -SPLIT_HORIZONTAL_VELOCITY
+- Right new ball: velocity.x = +SPLIT_HORIZONTAL_VELOCITY
+- Velocities are constant regardless of parent ball movement
+- Initial velocities calibrated to prevent ceiling hits
+- Gravity affects vertical velocity over time as normal physics
 
 **Alternatives Considered:**
+- Inherited velocity: Unpredictable, could hit ceiling after multiple splits
 - Random velocities: Unpredictable, less strategic
 - Same direction as parent: Balls clump together, less interesting
-- Zero velocity (drop straight down): Less dynamic gameplay
+- Zero horizontal velocity: Less dynamic gameplay
+- Pure vertical only: Less interesting ball patterns
 
-**Trade-off:** Inherited velocity creates predictable but strategic ball patterns.
+**Trade-off:** Constant initial velocities create predictable but strategic ball patterns and prevents ceiling collision issues while maintaining realistic physics with gravity.
 
 ---
 

@@ -16,7 +16,7 @@ The game currently has rope mechanics that allow players to destroy balls, but t
 
 ### New Capabilities
 
-- `ball-splitting`: When a rope hits a ball, the ball splits into two smaller balls with half the diameter. The original ball disappears. New balls move in opposite horizontal directions and upward.
+- `ball-splitting`: When a rope hits a ball, the ball splits into two smaller balls with half the diameter. The original ball disappears. New balls have the same initial upward velocity and opposite horizontal directions (gravity affects vertical over time), with initial velocity calibrated to prevent ceiling hits even after multiple consecutive splits.
 - `size-based-splitting`: Balls below minimum size disappear when hit (no further splitting). Prevents infinite micro-balls and maintains performance.
 - `win-condition-detection`: Game detects when all balls are eliminated and triggers level complete state.
 - `ball-count-tracking`: Real-time tracking of active balls in playfield for win condition logic.

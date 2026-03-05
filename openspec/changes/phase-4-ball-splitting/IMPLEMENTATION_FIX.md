@@ -39,6 +39,13 @@ The game was ending when hitting the first ball instead of splitting because the
 - Win condition triggers when all balls eliminated
 - Shows "LEVEL COMPLETE!" message
 
+**Updated Ball Velocity (Corrected):**
+- New balls have same initial upward velocity and opposite horizontal directions
+- Initial velocities prevent ceiling hits even after multiple consecutive splits
+- Gravity affects vertical velocity over time as expected
+- Parent ball velocity is forgotten (not inherited)
+- First ball has horizontal direction toward center/further wall
+
 ## Task Status
 
 Tasks completed during this fix:
@@ -51,9 +58,17 @@ Tasks completed during this fix:
 
 The game now properly demonstrates ball splitting mechanics:
 1. Start with 15px radius ball
-2. Hit with rope → splits into two 7px balls
-3. Hit 7px balls → each splits into two 3px balls  
+2. Hit with rope → splits into two 7px balls with same upward velocity, opposite horizontal directions
+3. Hit 7px balls → each splits into two 3px balls with same upward velocity, opposite horizontal directions
 4. Hit 3px balls → they disappear (minimum size = 5px)
 5. When all balls gone → "LEVEL COMPLETE!" message
+
+**Velocity Behavior:**
+- All new balls start with same initial upward velocity
+- All new balls have same horizontal speed but opposite directions
+- Gravity naturally affects vertical velocity over time
+- Multiple consecutive splits won't cause ceiling hits
+- Predictable and strategic gameplay pattern
+- Parent ball velocity is completely forgotten
 
 This aligns with the Phase 4 specification and design decisions.

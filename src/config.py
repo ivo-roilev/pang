@@ -20,6 +20,7 @@ CONFIG = {
     
     # Phase 4 - Ball Splitting
     "MIN_BALL_RADIUS": 5,  # pixels - minimum size before balls disappear instead of splitting
+    "SPLIT_UPWARD_VELOCITY": -150,  # pixels/s - upward velocity for new balls (prevents ceiling hits)
     
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)

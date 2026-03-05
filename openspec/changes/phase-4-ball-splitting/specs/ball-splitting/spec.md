@@ -15,19 +15,21 @@ When a rope collides with a ball whose radius is greater than the minimum allowe
 - Exactly two child balls are created
 - Each child ball radius is half of the original radius
 - Child balls spawn at the original ball position
-- Child balls move horizontally in opposite directions
+- Child balls have same initial upward velocity and opposite horizontal directions (gravity affects vertical over time)
 
 #### Scenario: Large ball splits into two children
 - **GIVEN** a ball with radius greater than minimum radius
 - **WHEN** rope collision is detected
 - **THEN** the original ball is removed
 - **AND** two child balls are created at the collision position
-- **AND** one child has negative horizontal velocity and one has positive horizontal velocity
+- **AND** both child balls have same initial upward velocity but opposite horizontal directions
 
 #### Scenario: Split preserves upward motion behavior
 - **GIVEN** a splittable ball is hit by rope
 - **WHEN** child balls are spawned
-- **THEN** both child balls receive an initial upward velocity component consistent with current physics rules
+- **THEN** both child balls have the same initial upward velocity
+- **AND** the initial velocity is insufficient to hit the ceiling even after multiple consecutive splits
+- **AND** gravity will affect vertical velocity over time as expected
 
 ---
 
