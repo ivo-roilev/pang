@@ -29,6 +29,11 @@ The UI SHALL display a horizontal bar below the active power-up icon showing the
 - **THEN** the bar width decreases proportionally each frame
 - **AND** the bar reaches zero width when the effect expires
 
+#### Scenario: Timer bar pulses red near expiration
+- **WHEN** a time-based power-up has 1.5 seconds or less remaining
+- **THEN** the duration bar and power-up icon SHALL pulse with a red tint
+- **AND** the icon SHALL flicker 3 times over the remaining 1.5 seconds
+
 #### Scenario: Shot-based effects show no timer bar
 - **WHEN** a piercing rope or anchor rope effect is active
 - **THEN** no duration timer bar is displayed (effect is not time-based)

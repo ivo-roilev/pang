@@ -67,6 +67,11 @@ The power-up manager SHALL enforce that at most one power-up effect is active. C
 - **THEN** the current effect is cleanly removed (state restored)
 - **AND** the new effect is activated with its full duration
 
+#### Scenario: Player can strategically avoid unwanted power-ups
+- **WHEN** a power-up is falling and the player does not move into it
+- **THEN** the power-up continues falling and eventually despawns
+- **AND** the player retains their current active effect (if any)
+
 ---
 
 ### Requirement: Active effect expires after duration

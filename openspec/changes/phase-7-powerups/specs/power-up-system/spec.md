@@ -47,6 +47,10 @@ Each power-up type SHALL have a unique color and shape to allow players to ident
 - **THEN** each type has a distinct color and geometric shape
 - **AND** players can differentiate types at a glance
 
+#### Scenario: Shape-to-type mapping is consistent
+- **WHEN** power-ups are rendered
+- **THEN** the shape assignments SHALL be: star = Multi-Rope, circle = Speed Boost, shield = Shield, triangle = Piercing Rope, anchor = Anchor Rope, clock = Slow Time, snowflake = Freeze
+
 #### Scenario: Power-up size is consistent
 - **WHEN** any power-up entity is rendered
 - **THEN** it SHALL be displayed at 20×20 pixels regardless of type

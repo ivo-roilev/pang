@@ -126,3 +126,20 @@ The effects system SHALL provide a `remove_all_effects(player, balls)` method th
 - **THEN** player speed multiplier returns to 1.0, invincibility is removed, rope limit returns to 1
 - **AND** all ball speed multipliers return to 1.0, frozen balls resume movement
 - **AND** all power-up visual effects on entities are cleared
+
+---
+
+### Requirement: Effects system exposes typed apply/remove methods
+The effects module SHALL expose individual apply methods per effect type, each accepting the target entities and duration. This allows the manager to activate specific effects by name. Each apply method SHALL have a corresponding removal path via `remove_all_effects`.
+
+#### Scenario: Effect methods have correct signatures
+- **WHEN** the effects module is used by the power-up manager
+- **THEN** the following methods SHALL be available:
+- **AND** `apply_multi_rope(player, duration)` — enables 2–3 rope shooting
+- **AND** `apply_speed_boost(player, duration)` — increases movement speed by 50%
+- **AND** `apply_shield(player, duration)` — grants invincibility with visual aura
+- **AND** `apply_piercing_rope(player)` — enables rope to pass through multiple balls (shot-based)
+- **AND** `apply_anchor_rope(player)` — enables ceiling-attached rope (shot-based)
+- **AND** `apply_slow_time(balls, duration)` — reduces ball speed to 25%
+- **AND** `apply_freeze(balls, duration)` — stops all ball movement with ice visual
+- **AND** `remove_all_effects(player, balls)` — clears all active modifications
