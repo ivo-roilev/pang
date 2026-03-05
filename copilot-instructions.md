@@ -46,10 +46,11 @@ You are working on **Pang**, an incremental game development project following s
 
 ### Current Status
 
-**Branch:** `phase-2`  
+**Branch:** `phase-3`  
 **Phase 1 Status:** ✅ Complete (all 10 tasks)
 **Phase 2 Status:** ✅ Complete (all 9 tasks)
-**Next Phase:** Phase 3 (Weapon System)
+**Phase 3 Status:** 📋 Proposal Complete - Ready for Implementation
+**Current Phase:** Phase 3 (Rope & Ball-Rope Interaction)
 
 ### Completed Phases
 
@@ -83,6 +84,26 @@ You are working on **Pang**, an incremental game development project following s
 ✅ Task 7: Game Over State & Mechanics
 ✅ Task 8: Game Over Visual Feedback
 ✅ Task 9: Testing & Documentation
+```
+
+### Phase 3 Progress
+
+```
+📋 OpenSpec Proposal: Rope & Ball-Rope Interaction (SUBMITTED)
+   ✅ proposal.md - Motivation and architectural overview
+   ✅ design.md - 7 design decisions (rope movement, collision algorithm, etc.)
+   ✅ specs/phase-3/spec.md - 5 requirements with 13 test scenarios
+   ✅ tasks.md - 8 implementation tasks with acceptance criteria
+
+⏳ Implementation (Ready to begin)
+   - [ ] Task 1: Rope Entity & Initialization
+   - [ ] Task 2: Rope Movement & Updating
+   - [ ] Task 3: Rope-Ceiling Collision Detection
+   - [ ] Task 4: Game State - Rope Active/Inactive Tracking
+   - [ ] Task 5: Rope Shooting Mechanics & Input Handling
+   - [ ] Task 6: Rope-Ball Collision Detection (head + side)
+   - [ ] Task 7: Game Loop Integration
+   - [ ] Task 8: Testing & Documentation
 ```
 
 ### Code Structure (Phase 1 + 2)
@@ -182,6 +203,6 @@ Each phase's tasks.md validation section should include:
 
 ---
 
-**Last Updated:** 2025-01-20  
-**Phase:** 2 (Physics & Hazards)  
-**Status:** ✅ Complete - Phase 3 ready to start
+**Last Updated:** 2026-03-05  
+**Phase:** 3 (Rope & Ball-Rope Interaction)  
+**Status:** 📋 OpenSpec artifacts submitted - Ready for implementation
