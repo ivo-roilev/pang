@@ -151,7 +151,8 @@ class TestRopeBallCollision(unittest.TestCase):
         ground_y = field.get_ground_y()
         
         # Position ball and rope so head touches ball
-        ball = Ball(x=400, y=300, radius=20)
+        # radius=20 corresponds to size_level 3 (5 * 2^2 = 20)
+        ball = Ball(x=400, y=300, size_level=3)
         rope = Rope(x=400, ground_y=ground_y, initial_extent=ground_y - 300)
         
         # Check collision
@@ -165,7 +166,7 @@ class TestRopeBallCollision(unittest.TestCase):
         ground_y = field.get_ground_y()
         
         # Position ball so it overlaps rope shaft (not head)
-        ball = Ball(x=400, y=400, radius=20)  # Ball center at rope x-position
+        ball = Ball(x=400, y=400, size_level=3)  # Ball center at rope x-position
         rope = Rope(x=400, ground_y=ground_y, initial_extent=300)  # Rope extends well above ball
         
         # Check collision
@@ -179,7 +180,8 @@ class TestRopeBallCollision(unittest.TestCase):
         ground_y = field.get_ground_y()
         
         # Position ball far from rope
-        ball = Ball(x=100, y=300, radius=20)
+        # radius=20 corresponds to size_level 3
+        ball = Ball(x=100, y=300, size_level=3)
         rope = Rope(x=400, ground_y=ground_y, initial_extent=ground_y - 300)
         
         # Check collision
@@ -194,7 +196,8 @@ class TestRopeBallCollision(unittest.TestCase):
         
         # Position rope head exactly at ball radius distance
         ball_radius = 20
-        ball = Ball(x=400, y=300, radius=ball_radius)
+        # radius=20 corresponds to size_level 3
+        ball = Ball(x=400, y=300, size_level=3)
         rope = Rope(x=400, ground_y=ground_y, initial_extent=ground_y - 300 - ball_radius + 1)
         
         # Check collision (should just barely collide)
@@ -242,6 +245,13 @@ class TestRopeIntegration(unittest.TestCase):
         game = Game()
         game.init()
         
+        # Advance past welcome screen to playing state
+        game.start_level_countdown()
+        # Fast-forward through countdown
+        import time
+        game.countdown_start_time = time.time() - 5
+        game.update(0.1)
+        
         # Shoot rope
         game.shoot()
         
@@ -264,6 +274,13 @@ class TestRopeIntegration(unittest.TestCase):
         game = Game()
         game.init()
         
+        # Advance past welcome screen to playing state
+        game.start_level_countdown()
+        # Fast-forward through countdown
+        import time
+        game.countdown_start_time = time.time() - 5
+        game.update(0.1)
+        
         self.assertEqual(game.state, "playing")
         
         # Remove all balls via ball_manager
@@ -273,7 +290,7 @@ class TestRopeIntegration(unittest.TestCase):
         # Update game (should detect no balls and trigger level_win)
         game.update(0.016)
         
-        self.assertEqual(game.state, "level_win")
+        self.assertEqual(game.state, "level_complete_pause")
 
 
 if __name__ == "__main__":

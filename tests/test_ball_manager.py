@@ -22,7 +22,7 @@ class TestBallManager(unittest.TestCase):
     
     def test_add_ball_increases_count(self):
         """Test adding balls increases count correctly."""
-        ball = Ball(100, 100, 20)
+        ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         initial_count = self.manager.get_ball_count()
         
         self.manager.add_ball(ball)
@@ -32,7 +32,7 @@ class TestBallManager(unittest.TestCase):
     
     def test_remove_ball_decreases_count(self):
         """Test removing balls decreases count correctly."""
-        ball = Ball(100, 100, 20)
+        ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         self.manager.add_ball(ball)
         initial_count = self.manager.get_ball_count()
         
@@ -40,9 +40,9 @@ class TestBallManager(unittest.TestCase):
         
         self.assertEqual(self.manager.get_ball_count(), initial_count - 1, "Ball count should decrease by 1")
     
-    def test_remove_nonexistent_ball_no_error(self):
-        """Test removing non-existent ball doesn't cause error."""
-        ball = Ball(100, 100, 20)
+    def test_remove_nonexistent_ball(self):
+        """Test removing a ball that doesn't exist in manager."""
+        ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         # Don't add the ball, just try to remove it
         try:
             self.manager.remove_ball(ball)
@@ -52,7 +52,7 @@ class TestBallManager(unittest.TestCase):
     
     def test_split_large_ball_creates_two_balls(self):
         """Test splitting a large ball creates two smaller balls."""
-        large_ball = Ball(100, 100, 20)
+        large_ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         self.manager.add_ball(large_ball)
         initial_count = self.manager.get_ball_count()
         
@@ -68,7 +68,7 @@ class TestBallManager(unittest.TestCase):
     
     def test_split_minimum_size_ball_removes_it(self):
         """Test splitting minimum size ball removes it without creating new ones."""
-        small_ball = Ball(100, 100, CONFIG["MIN_BALL_RADIUS"])
+        small_ball = Ball(100, 100, 1)  # size_level 1 = minimum size
         self.manager.add_ball(small_ball)
         initial_count = self.manager.get_ball_count()
         

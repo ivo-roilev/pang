@@ -77,7 +77,7 @@ class TestIntegration(unittest.TestCase):
     def test_splitting_through_manager_maintains_count(self):
         """Test that splitting through manager maintains correct ball count."""
         # Start with one large ball
-        large_ball = Ball(100, 100, 20)
+        large_ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         self.manager.add_ball(large_ball)
         self.assertEqual(self.manager.get_ball_count(), 1, "Should start with 1 ball")
         
@@ -95,7 +95,7 @@ class TestIntegration(unittest.TestCase):
     def test_cascade_splitting_scenario(self):
         """Test scenario where balls split multiple times."""
         # Start with very large ball
-        very_large_ball = Ball(100, 100, 40)  # Will split multiple times
+        very_large_ball = Ball(100, 100, 4)  # size_level 4 = radius 40 (will split multiple times)
         self.manager.add_ball(very_large_ball)
         
         # First split: 1 -> 2 balls
@@ -116,7 +116,7 @@ class TestIntegration(unittest.TestCase):
         """Test win condition when all small balls are eliminated."""
         # Add minimum size balls
         for i in range(3):
-            small_ball = Ball(100 + i * 50, 100, CONFIG["MIN_BALL_RADIUS"])
+            small_ball = Ball(100 + i * 50, 100, 1)  # size_level 1 = minimum size
             self.manager.add_ball(small_ball)
         
         self.assertEqual(self.manager.get_ball_count(), 3, "Should start with 3 small balls")
@@ -135,9 +135,9 @@ class TestIntegration(unittest.TestCase):
         """Test boundary collision handling with multiple balls."""
         # Create balls at different positions
         balls = [
-            Ball(50, 100, 20),   # Near left wall
-            Ball(750, 100, 15),  # Near right wall
-            Ball(400, 500, 10)   # Near ground
+            Ball(50, 100, 3),   # size_level 3 = radius 20 (near left wall)
+            Ball(750, 100, 3),  # size_level 3 = radius 15 (near right wall)
+            Ball(400, 500, 2)   # size_level 2 = radius 10 (near ground)
         ]
         
         for ball in balls:

@@ -65,9 +65,9 @@ class TestWinCondition(unittest.TestCase):
     
     def test_win_after_splitting_small_balls(self):
         """Test win condition after splitting all small balls."""
-        # Add minimum size balls
+        # Add 4 small balls (minimum size)
         for i in range(4):
-            small_ball = Ball(100 + i * 40, 100, CONFIG["MIN_BALL_RADIUS"])
+            small_ball = Ball(100 + i * 40, 100, 1)  # size_level 1 = minimum size
             self.manager.add_ball(small_ball)
         
         self.assertFalse(self.manager.check_win_condition(), "Should not win with small balls")
@@ -86,7 +86,7 @@ class TestWinCondition(unittest.TestCase):
         """Test that splitting large balls doesn't trigger win condition."""
         # Add large balls
         for i in range(2):
-            large_ball = Ball(100 + i * 100, 100, 25)
+            large_ball = Ball(100 + i * 100, 100, 4)  # size_level 4 = radius 40 (closest to 25)
             self.manager.add_ball(large_ball)
         
         self.assertFalse(self.manager.check_win_condition(), "Should not win with large balls")
@@ -103,9 +103,9 @@ class TestWinCondition(unittest.TestCase):
     def test_mixed_scenario_win_condition(self):
         """Test win condition with mixed ball sizes."""
         # Add mix of large and small balls
-        large_ball = Ball(100, 100, 25)
-        small_ball = Ball(200, 100, CONFIG["MIN_BALL_RADIUS"])
-        medium_ball = Ball(300, 100, 15)
+        large_ball = Ball(100, 100, 4)  # size_level 4 = radius 40 (closest to 25)
+        small_ball = Ball(200, 100, 1)  # size_level 1 = minimum size
+        medium_ball = Ball(300, 100, 3)  # size_level 3 = radius 20 (closest to 15)
         
         self.manager.add_ball(large_ball)
         self.manager.add_ball(small_ball)
@@ -174,7 +174,7 @@ class TestWinCondition(unittest.TestCase):
             self.assertTrue(self.manager.check_win_condition(), f"Win condition should persist on check {i+1}")
         
         # Add a ball (should stop winning)
-        ball = Ball(100, 100, 20)
+        ball = Ball(100, 100, 3)  # size_level 3 = radius 20
         self.manager.add_ball(ball)
         self.assertFalse(self.manager.check_win_condition(), "Should not win after adding ball")
         
@@ -191,7 +191,7 @@ class TestWinCondition(unittest.TestCase):
             
             # Add exact number of balls
             for i in range(count):
-                ball = Ball(100 + i * 20, 100, 10)
+                ball = Ball(100 + i * 20, 100, 2)  # size_level 2 = radius 10
                 self.manager.add_ball(ball)
             
             self.assertEqual(self.manager.get_ball_count(), count, f"Should have {count} balls")

@@ -23,14 +23,16 @@ class TestBallPhysics(unittest.TestCase):
     
     def setUp(self):
         """Set up test fixtures."""
-        self.ball = Ball(x=100, y=50, radius=15)
+        # radius=15 corresponds to size_level 3 (5 * 2^2 = 20, closest to 15)
+        # We'll use size_level 2 (radius=10) as it's closer to test expectations
+        self.ball = Ball(x=100, y=50, size_level=2)
         self.field = Field(800, 600, 20)
     
     def test_ball_initialization(self):
         """Test ball is initialized with correct position and velocity."""
         self.assertEqual(self.ball.position["x"], 100)
         self.assertEqual(self.ball.position["y"], 50)
-        self.assertEqual(self.ball.radius, 15)
+        self.assertEqual(self.ball.radius, 10)  # size_level 2 = 5 * 2^1 = 10
         self.assertEqual(self.ball.velocity["x"], CONFIG["BALL_SPEED_X"])
         self.assertEqual(self.ball.velocity["y"], CONFIG["BALL_SPEED_Y"])
     
@@ -60,10 +62,10 @@ class TestBallPhysics(unittest.TestCase):
     def test_ball_bounds_calculation(self):
         """Test ball bounds are calculated correctly."""
         bounds = self.ball.get_bounds()
-        self.assertEqual(bounds["left"], 100 - 15)
-        self.assertEqual(bounds["right"], 100 + 15)
-        self.assertEqual(bounds["top"], 50 - 15)
-        self.assertEqual(bounds["bottom"], 50 + 15)
+        self.assertEqual(bounds["left"], 100 - 10)  # size_level 2 radius = 10
+        self.assertEqual(bounds["right"], 100 + 10)
+        self.assertEqual(bounds["top"], 50 - 10)
+        self.assertEqual(bounds["bottom"], 50 + 10)
 
 
 class TestWallCollision(unittest.TestCase):
@@ -71,7 +73,7 @@ class TestWallCollision(unittest.TestCase):
     
     def setUp(self):
         """Set up test fixtures."""
-        self.ball = Ball(x=400, y=300, radius=15)
+        self.ball = Ball(x=400, y=300, size_level=2)
         self.field = Field(800, 600, 20)
     
     def test_left_wall_collision(self):
@@ -137,7 +139,7 @@ class TestPlayerBallCollision(unittest.TestCase):
             width=CONFIG["PLAYER_WIDTH"],
             height=CONFIG["PLAYER_HEIGHT"]
         )
-        self.ball = Ball(x=200, y=520, radius=15)
+        self.ball = Ball(x=200, y=520, size_level=2)
     
     def test_no_collision_separated(self):
         """Test no collision when player and ball are separated."""
