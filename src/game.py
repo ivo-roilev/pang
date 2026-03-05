@@ -177,11 +177,13 @@ class Game:
         self.renderer.clear()
         self.field.render(self.renderer)
         self.ball.render(self.renderer)
-        self.player.render(self.renderer)
         
-        # Phase 3: Render rope (on top of ball and player)
+        # Phase 3: Render rope before player so player can occlude it while overlapping.
         if self.is_rope_active():
             self.rope.render(self.renderer)
+
+        # Render player after rope so player appears on top.
+        self.player.render(self.renderer)
         
         # Show game over message if in game over state
         if self.state == "game_over":

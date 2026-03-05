@@ -122,16 +122,16 @@ The rope entity SHALL render in a visually distinct way, clearly separate from t
 - **WHEN** rope is active and extending upward
 - **THEN** rope is clearly visible
 - **AND** rope appears to grow from player position toward ceiling each frame
-- **AND** rope remains visible even if player moves in front of it
+- **AND** rope can be partially occluded while player overlaps its x-position
 
 #### Scenario: Rope stops rendering after removal
 - **WHEN** rope reaches ceiling or hits ball
 - **THEN** rope is no longer rendered in the next frame
 
-#### Scenario: Rope never obscured by player or ball
-- **WHEN** player or ball moves in front of the rope trajectory
-- **THEN** rope remains clearly visible (rendered on top layer)
-- **AND** player receives unobstructed visual feedback on rope status
+#### Scenario: Rope is fully visible after player moves away
+- **WHEN** player no longer overlaps the rope trajectory
+- **THEN** the rope is fully visible again along its full current extent
+- **AND** render order keeps player as top visual layer while overlapping
 
 ---
 
@@ -149,8 +149,8 @@ The main game loop SHALL include the rope entity in the update and render phases
 - **WHEN** game loop runs each frame
 - **THEN** rope position is updated (if active)
 - **AND** rope is rendered at new position
-- **AND** rope rendering occurs after all other entities (field, ball, player)
-- **AND** rope appears as the topmost visual layer
+- **AND** rope rendering occurs after field/ball and before player
+- **AND** player appears as the topmost visual layer
 
 ---
 

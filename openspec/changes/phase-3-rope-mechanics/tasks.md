@@ -30,7 +30,7 @@
 - [x] Rope class created with position (ground anchor), extent (initial = player height), and active state
 - [x] Rope has update() and render() methods (update does nothing yet)
 - [x] Rope renders at game start (anchored at ground, initial extent = player height, extending upward)
-- [x] Rope renders on top layer (never hidden by player or ball)
+- [x] Player renders on top of rope; rope becomes fully visible when no longer overlapped
 - [x] Rope doesn't interfere with existing player/ball gameplay
 - [x] All methods have docstrings
 
@@ -181,8 +181,8 @@
 **Acceptance Criteria:**
 - [ ] Rope update called before collision checks
 - [ ] Rope collision checks called (both ceiling and ball)
-- [ ] Rope render called in correct order (last, after field/ball/player)
-- [ ] Rope rendering layer ensures rope always visible (never hidden)
+- [ ] Rope render called in correct order (after field/ball, before player)
+- [ ] Player can occlude rope while overlapping; rope fully visible when not overlapped
 - [ ] Game loop runs at consistent 60 FPS with rope active
 - [ ] All interactions (shooting, ceiling, ball collision) work end-to-end
 
