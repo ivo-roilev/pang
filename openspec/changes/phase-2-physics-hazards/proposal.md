@@ -20,11 +20,12 @@ Developers learning incremental game architecture. Game designers understanding 
 
 ## Key Outcomes
 
-- ✅ Ball entity with position, velocity, gravity
-- ✅ Ball bounces off walls and ground (elastic collisions)
+- ✅ Ball entity with position, velocity, gravity (rendered as red circle)
+- ✅ Ball bounces off walls and ground (elastic collisions with damping)
 - ✅ Ball never escapes above ceiling (gravity limits height)
-- ✅ Player dies on ball contact (game over state)
-- ✅ Visual feedback for game over (ball freezes, player changes color, etc.)
+- ✅ Player dies on ball contact (circle-rectangle collision detection)
+- ✅ Visual feedback for game over ("GAME OVER" text display)
+- ✅ Accurate collision detection matching visual representation
 
 ## Out of Scope
 

@@ -33,7 +33,7 @@ Game Loop
 
 **Methods:**
 - `update(delta_time)` - Apply velocity and gravity
-- `render(renderer)` - Draw as circle/rectangle
+- `render(renderer)` - Draw as red circle using draw_circle()
 - `get_bounds()` - Return AABB for collision
 
 ### Physics System
@@ -73,7 +73,7 @@ GAME_OVER → (user closes window or presses restart) → PLAYING
 - Response: Clamp position to boundary, reverse velocity component, apply damping
 
 **Player-Ball Collision:**
-- Detect: AABB overlap or circle-rect intersection
+- Detect: Circle-rectangle collision (finds closest point on player rectangle to ball center)
 - Response: Set game state to "game_over", stop all movement
 
 ## File Organization
@@ -160,7 +160,7 @@ Phase 2 unit tests should cover:
 
 ## Previous Decisions Reused
 
-- **Renderer abstraction** - Ball renders via `renderer.draw_circle()` or `draw_rect()`
+- **Renderer abstraction** - Ball renders via `renderer.draw_circle()` for accurate circular representation
 - **Entity pattern** - Ball follows same update/render pattern as Player
 - **Config over hardcoding** - All values in config.py
 - **Separation of concerns** - Physics logic in collision.py, not in entities

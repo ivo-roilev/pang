@@ -16,12 +16,12 @@ An incremental game development project following learning principles and spec-d
 - ✅ 60 FPS game loop with frame-independent movement
 
 ### Phase 2 Features
-- ✅ Ball physics hazard entity (red rectangle)
+- ✅ Ball physics hazard entity (red circle)
 - ✅ Gravity effect (400 px/s² downward acceleration)
 - ✅ Ball bouncing off walls with energy damping
 - ✅ Ceiling boundary limit (ball never reaches ceiling - gravity pulls it down first)
 - ✅ Ground collision with upward bounce
-- ✅ Player-ball collision detection (AABB method)
+- ✅ Player-ball collision detection (circle-rectangle collision)
 - ✅ Game over state machine (playing vs. game over)
 - ✅ Game over visual feedback ("GAME OVER" text)
 - ✅ Physics pauses when game ends (no input processing)
@@ -140,9 +140,10 @@ Game parameters can be tuned in `src/config.py`:
 - All wall collisions apply 95% damping (0.95x of previous speed)
 
 **Collision Detection:**
-- AABB (Axis-Aligned Bounding Box) method for all collisions
-- Ball bounds calculated from center position ± radius
-- Player is a rectangle defined by position and dimensions
+- **Ball-to-walls:** AABB (Axis-Aligned Bounding Box) for boundary checks
+- **Ball-to-player:** Circle-rectangle collision (finds closest point on rectangle to circle center)
+- Ball renders as a true circle using `draw_circle()` for accurate visual representation
+- Collision detection matches visual appearance - no false positives in corner gaps
 
 
 Colors can be customized in `src/constants.py`.

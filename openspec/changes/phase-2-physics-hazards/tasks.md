@@ -27,11 +27,11 @@
 - Ball renders (but doesn't move yet)
 
 **Acceptance Criteria:**
-- [ ] Ball class created with position, velocity, radius
-- [ ] Ball added to Game.init()
-- [ ] Ball renders at center position
-- [ ] Ball doesn't interfere with existing gameplay
-- [ ] Code has docstrings
+- [x] Ball class created with position, velocity, radius
+- [x] Ball added to Game.init()
+- [x] Ball renders at center position as a red circle
+- [x] Ball doesn't interfere with existing gameplay
+- [x] Code has docstrings
 
 **Spec Reference:** FR-1 (Ball Entity)
 
@@ -142,10 +142,11 @@
 - Returns bool (collision occurred)
 
 **Acceptance Criteria:**
-- [ ] Collision detected when player overlaps ball
-- [ ] Collision detected from any angle
-- [ ] No collisions reported when separated
-- [ ] Collision works with both player sizes
+- [x] Collision detected when player overlaps ball (circle-rectangle method)
+- [x] Collision detected from any angle
+- [x] No collisions reported when separated
+- [x] No false positives in corner gaps (accurate circle collision)
+- [x] Collision works with all player-ball configurations
 
 **Spec Reference:** FR-7 (Player-Ball Collision)
 
