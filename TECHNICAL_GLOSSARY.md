@@ -305,10 +305,86 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 
 ### State Machine
 **Definition:** System managing which game state is active and transitions between states.  
-**Context:** Controls game behavior: PLAYING → (collision) → GAME_OVER.  
+**Context:** Controls game behavior: PLAYING → (collision) → GAME_OVER, PLAYING → (win) → LEVEL_WIN.  
 **Synonyms:** State system, FSM (Finite State Machine)  
 **Example:** "State machine transitions to GAME_OVER when player collides with ball."  
-**Related Terms:** [[Playing]], [[Game Over]]
+**Related Terms:** [[Playing]], [[Game Over]], [[Level Win]]
+
+### Level Win (Phase 4+)
+**Definition:** Game state triggered when all balls are eliminated from playfield.  
+**Context:** Success condition opposite of game over; allows level progression.  
+**Behavior:** Input disabled, success message shown, transition to next level or game complete.  
+**Synonyms:** Victory state, Level complete, Success state  
+**Example:** "Level win state displays 'LEVEL COMPLETE!' and prepares next level."  
+**Related Terms:** [[Game Over]], [[State Machine]], [[Win Condition]]
+
+### Win Condition (Phase 4+)
+**Definition:** Criteria for achieving level victory (no balls remaining).  
+**Context:** Checked each frame during gameplay; triggers level win state when met.  
+**Implementation:** BallManager.check_win_condition() returns True when ball count is 0.  
+**Synonyms:** Victory condition, Success criteria, Level completion  
+**Example:** "Win condition satisfied when BallManager reports zero active balls."  
+**Related Terms:** [[Level Win]], [[BallManager]], [[State Machine]]
+
+---
+
+## Level Management Terms (Phase 5+)
+
+### Level Manager (Phase 5+)
+**Definition:** Component responsible for tracking current level, generating level configurations, and managing progression.  
+**Context:** Creates appropriate ball patterns for each level following size-based progression, handles level transitions, and tracks game completion.  
+**Implementation:** Generates ball configurations based on size combinations (Level 1: 1 medium, Level 2: 1 medium + 1 small, Level 3: 1 large, etc.).  
+**Synonyms:** Level system, Progression manager, Stage controller  
+**Example:** "Level manager creates Level 3 configuration with 1 large ball based on size-based progression."  
+**Related Terms:** [[Level Progression]], [[Ball Configuration]], [[Countdown System]]
+
+### Level Progression (Phase 5+)
+**Definition:** Systematic advancement through increasingly difficult levels using size-based progression.  
+**Context:** Levels progress through ball size combinations: Level 1: 1 medium, Level 2: 1 medium + 1 small, Level 3: 1 large, etc.  
+**Algorithm:** Each level adds complexity through different ball size combinations and positioning.  
+**Synonyms:** Stage progression, Difficulty scaling, Level advancement  
+**Example:** "Level progression creates Level 3 with 1 large ball instead of multiple smaller balls from previous levels."  
+**Related Terms:** [[Level Manager]], [[Ball Configuration]], [[Level Win]]
+
+### Ball Configuration (Phase 5+)
+**Definition:** Specification of ball properties for a given level (count, size, positions, velocities).  
+**Context:** Multi-tier system: Each ball size splits into 2 smaller balls, creating cascading complexity.  
+**Properties:** Ball count per level, multiple size categories, initial positions, opposite horizontal directions.  
+**Synonyms:** Ball setup, Level configuration, Ball pattern  
+**Example:** "Ball configuration for Level 4: 1 large ball + 1 small ball positioned across the field width."  
+**Related Terms:** [[Level Manager]], [[Ball Size Hierarchy]], [[Opposite Direction Movement]]
+
+### Ball Size Hierarchy (Phase 5+)
+**Definition:** Multi-tier ball size system where each ball splits into 2 smaller balls when hit.  
+**Context:** Creates cascading splitting behavior (e.g., XL → L → M → S → XS), with smallest balls disappearing.  
+**Implementation:** Each size tier has specific radius and splits into 2 balls of next smaller tier.  
+**Synonyms:** Ball tiers, Size categories, Splitting hierarchy  
+**Example:** "Ball size hierarchy allows XL balls to split into L, which split into M, which split into S, which split into XS."  
+**Related Terms:** [[Ball Splitting]], [[Ball Configuration]], [[Minimum Ball Size]]
+
+### Ball Size Tier (Phase 5+)
+**Definition:** Specific size category in the multi-tier ball hierarchy (e.g., Extra Large, Large, Medium, Small, Extra Small).  
+**Context:** Each tier has defined radius and splitting behavior; tiers create progressive difficulty.  
+**Properties:** Radius value, splits into 2 balls of next smaller tier, visual distinction.  
+**Synonyms:** Ball category, Size level, Tier level  
+**Example:** "Medium size tier balls have radius 15 and split into 2 Small tier balls with radius 10."  
+**Related Terms:** [[Ball Size Hierarchy]], [[Ball Splitting]], [[Minimum Ball Size]]
+
+### Opposite Direction Movement (Phase 5+)
+**Definition:** Movement pattern where consecutive balls travel in opposite horizontal directions.  
+**Context:** Prevents ball clustering, creates dynamic spread patterns, enhances gameplay variety.  
+**Implementation:** Ball 1 moves left, Ball 2 moves right, Ball 3 moves left, etc.  
+**Synonyms:** Alternating directions, Spread pattern, Divergent movement  
+**Example:** "Opposite direction movement ensures balls spread across the field naturally."  
+**Related Terms:** [[Ball Configuration]], [[Ball Velocity]], [[Horizontal Movement]]
+
+### Countdown System (Phase 5+)
+**Definition:** Timed transition system between levels using countdown display and start signal.  
+**Context:** Provides player preparation time, creates rhythmic pacing, ensures smooth level transitions.  
+**Sequence:** "Ready! 5.4.3.2.1" → "Start" → (1 second pause) → Game begins.  
+**Synonyms:** Level countdown, Transition timer, Start countdown  
+**Example:** "Countdown system shows 'You won level 3! 5.4.3.2.1' before Level 4 starts."  
+**Related Terms:** [[Level Manager]], [[Level Progression]], [[State Machine]]
 
 ---
 
@@ -493,6 +569,6 @@ When implementing new features or phases:
 4. **Add to Glossary:** Insert alphabetically in appropriate section
 5. **Update Tasks.md:** Add "Update GLOSSARY.md" checkbox to Phase task validation
 
-**Last Updated:** Phase 2 Complete  
-**By:** Initial project setup and Phase 1-2 retrospective  
-**Next Update:** During Phase 3 planning
+**Last Updated:** Phase 4 Complete  
+**By:** Initial project setup and Phase 1-4 retrospective  
+**Next Update:** During Phase 5 planning

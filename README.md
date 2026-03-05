@@ -1,11 +1,11 @@
-# Pang Game - Phase 4: Ball Splitting & Win Condition
+# Pang Game - Phase 5: Multi-level & Variants
 
 An incremental game development project following learning principles and spec-driven development.
 
 ## Current Status
 
-**Phase:** 4 of 7 (Ball Splitting & Win Condition)  
-**Status:** ✅ Complete
+**Phase:** 5 of 7 (Multi-level & Variants)  
+**Status:** 🔄 Planning Phase
 
 ### Phase 1 Features (Completed)
 - ✅ Static game field with boundaries (walls, ceiling, ground)
@@ -45,8 +45,8 @@ An incremental game development project following learning principles and spec-d
 - ✅ New ball velocity (same initial upward velocity, opposite horizontal directions)
 - ✅ Gravity affects vertical velocity over time as expected
 
-### Upcoming Phes
-- Phase 5: Multi-level & Variants (different level configurations and progression)
+### Upcoming Phases
+- Phase 5: Multi-level & Variants (progressive level system with countdown transitions) 🔄 Planning
 - Phase 6: Polish & Juice (visual effects, animations, and enhanced feedback)
 - Phase 7: Scoring & Progression (lives, scoring, sound, and game management)
 
@@ -244,5 +244,5 @@ See **INITIAL_REQUEST.md** for complete rules.
 ---
 
 **Last Updated:** March 5, 2026  
-**Branch:** phase-4  
-**Next:** Phase 5 (Multi-level & Variants)
+**Branch:** phase-5  
+**Next:** Phase 5 Implementation (Multi-level & Variants)
