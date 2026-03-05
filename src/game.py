@@ -104,14 +104,10 @@ class Game:
         self.rope = None
         self.rope_active = False
 
-    def handle_rope_ball_collision(self):
-        """Handle rope-ball collision by splitting the ball."""
-        # Find which ball was hit
-        hit_ball = Collision.check_rope_ball_splitting_collision(self.rope, self.ball_manager)
-        
-        if hit_ball:
-            # Split the ball through BallManager
-            self.ball_manager.split_ball(hit_ball)
+    def handle_rope_ball_collision_with_ball(self, hit_ball):
+        """Handle rope-ball collision by splitting the specific ball."""
+        # Split the ball through BallManager
+        self.ball_manager.split_ball(hit_ball)
         
         # Always remove the rope after collision
         self.remove_rope()
@@ -170,31 +166,36 @@ class Game:
                 if Collision.check_rope_ceiling(self.rope, self.field):
                     self.remove_rope()
             
-            # Update ball physics
-            if self.ball is not None:
-                self.ball.update(delta_time)
-                Collision.apply_gravity(self.ball, delta_time)
-                Collision.check_ball_boundaries(self.ball, self.field)
+            # Update all balls through BallManager
+            self.ball_manager.update_all(delta_time)
+            
+            # Apply physics and check boundaries for all balls
+            for ball in self.ball_manager.get_all_balls():
+                Collision.apply_gravity(ball, delta_time)
+                Collision.check_ball_boundaries(ball, self.field)
 
-            # Task 6: rope-ball collision (head first, then side).
-            if self.is_rope_active() and self.ball is not None:
-                if Collision.check_rope_ball_collision(self.rope, self.ball):
-                    self.handle_rope_ball_collision()
+            # Check for rope-ball collisions with splitting
+            if self.is_rope_active():
+                hit_ball = Collision.check_rope_ball_splitting_collision(self.rope, self.ball_manager)
+                if hit_ball:
+                    self.handle_rope_ball_collision_with_ball(hit_ball)
             
-            # Check for player-ball collision (game over condition - loss)
-            if self.ball is not None and Collision.check_player_ball_collision(self.player, self.ball):
-                self.state = "game_over"
+            # Check for player-ball collisions (game over condition - loss)
+            for ball in self.ball_manager.get_all_balls():
+                if Collision.check_player_ball_collision(self.player, ball):
+                    self.state = "game_over"
+                    break
             
-            # Check if ball is destroyed (game over condition - win)
-            if self.ball is None:
-                self.state = "game_over"
+            # Check win condition (all balls eliminated)
+            if self.ball_manager.check_win_condition():
+                self.state = "level_win"
 
     def render(self):
         """Render game state."""
         self.renderer.clear()
         self.field.render(self.renderer)
-        if self.ball is not None:
-            self.ball.render(self.renderer)
+        # Render all balls through BallManager
+        self.ball_manager.render_all(self.renderer)
         
         # Phase 3: Render rope before player so player can occlude it while overlapping.
         if self.is_rope_active():
@@ -210,6 +211,16 @@ class Game:
                 CONFIG["FIELD_WIDTH"] // 2,
                 CONFIG["FIELD_HEIGHT"] // 2,
                 color="red",
+                size=48
+            )
+        
+        # Show level complete message if in level_win state
+        if self.state == "level_win":
+            self.renderer.draw_text(
+                "LEVEL COMPLETE!",
+                CONFIG["FIELD_WIDTH"] // 2,
+                CONFIG["FIELD_HEIGHT"] // 2,
+                color="green",
                 size=48
             )
         
