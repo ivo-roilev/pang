@@ -1,245 +1,121 @@
-# Specification: Phase 4 - Ball Splitting & Win Condition
-
-## Overview
-
-Phase 4 implements ball splitting mechanics and win conditions, transforming the game from endless survival to goal-oriented progression. When complete, players can eliminate all balls to complete levels and progress through increasingly challenging configurations.
-
----
+# Specification: Phase 4 - Ball Splitting & Win Condition (Delta Format)
 
 ## ADDED Requirements
 
-### FR-1: Ball Splitting Mechanics
+This section defines new capabilities introduced in Phase 4.
 
-**Requirement:** Balls split into smaller balls when hit by rope
+---
 
-**Details:**
-- When rope collides with ball, original ball disappears
-- Two new balls created with half the diameter of original ball
-- New balls move in opposite horizontal directions
-- Both new balls inherit upward velocity component
-- Splitting only occurs for balls above minimum size threshold
+### Requirement: Balls split when rope hits non-minimum balls
+
+When a rope collides with a ball whose radius is greater than the minimum allowed radius, the game SHALL remove the original ball and spawn exactly two child balls.
 
 **Acceptance Criteria:**
-- Ball splits exactly in half when size > minimum threshold
-- New balls appear at collision point with opposite X velocities
-- Original ball is removed from playfield
-- Splitting animation is immediate (no delay)
+- Original ball is removed on rope collision
+- Exactly two child balls are created
+- Each child ball radius is half of the original radius
+- Child balls spawn at the original ball position
+- Child balls move horizontally in opposite directions
 
-#### Scenario: Ball splits into two smaller balls
-When a rope hits a large ball, the original ball disappears and two new balls appear at the collision point. The new balls have half the diameter and move in opposite horizontal directions while maintaining upward momentum.
+#### Scenario: Large ball splits into two children
+- **GIVEN** a ball with radius greater than minimum radius
+- **WHEN** rope collision is detected
+- **THEN** the original ball is removed
+- **AND** two child balls are created at the collision position
+- **AND** one child has negative horizontal velocity and one has positive horizontal velocity
 
-#### Scenario: Minimum size ball disappears
-When a rope hits a ball at minimum size, the ball disappears without splitting. No new balls are created.
+#### Scenario: Split preserves upward motion behavior
+- **GIVEN** a splittable ball is hit by rope
+- **WHEN** child balls are spawned
+- **THEN** both child balls receive an initial upward velocity component consistent with current physics rules
 
 ---
 
-### FR-2: Size-Based Splitting Logic
+### Requirement: Minimum-size balls are destroyed without further split
 
-**Requirement:** Implement minimum ball size to prevent infinite splitting
-
-**Details:**
-- Define MIN_BALL_RADIUS constant (e.g., 5 pixels)
-- Balls with radius <= MIN_BALL_RADIUS disappear when hit
-- Prevents creation of infinitely small balls
-- Maintains performance and playability
+The game SHALL enforce a minimum ball radius threshold to prevent infinite splitting.
 
 **Acceptance Criteria:**
-- Minimum size balls disappear without splitting
-- Larger balls split normally
-- No balls smaller than minimum size can be created
-- Performance remains stable with multiple splits
+- A ball at or below minimum radius is removed when hit by rope
+- No child balls are created for minimum-size balls
+- No ball smaller than minimum radius is ever spawned
 
-#### Scenario: Large ball splits normally
-When a rope hits a ball with radius 15 pixels (greater than minimum 5), the ball splits into two balls with radius 7.5 pixels each.
-
-#### Scenario: Small ball disappears
-When a rope hits a ball with radius 5 pixels (at minimum), the ball disappears without creating new balls.
+#### Scenario: Minimum-size ball disappears
+- **GIVEN** a ball at minimum radius
+- **WHEN** rope collision is detected
+- **THEN** the ball is removed
+- **AND** no new balls are created
 
 ---
 
-### FR-3: Win Condition Detection
+### Requirement: Multiple balls are updated, rendered, and collidable
 
-**Requirement:** Game detects when all balls are eliminated and advances to next level
-
-**Details:**
-- Track active ball count in playfield
-- When ball count reaches zero, trigger level complete state
-- Show "LEVEL COMPLETE!" message
-- Automatically advance to next level after brief delay
-- Level progression increases difficulty
+The game SHALL support multiple active balls simultaneously and process them each frame.
 
 **Acceptance Criteria:**
-- Level completes immediately when last ball is eliminated
-- Visual feedback shows level completion
-- Next level loads with appropriate configuration
-- Player cannot interact during brief transition period
+- All active balls are updated every frame
+- All active balls are rendered every frame
+- Rope collision checks include every active ball
+- A collision with one ball affects only that ball (and spawned children), not unrelated balls
 
-#### Scenario: Level completion detection
-When the last ball in playfield is eliminated by rope, the game immediately displays "LEVEL COMPLETE!" and advances to the next level configuration.
-
-#### Scenario: Multiple balls elimination
-When multiple balls are eliminated in quick succession, the game waits until all balls are gone before triggering level completion.
+#### Scenario: Rope collides with one ball among many
+- **GIVEN** three active balls in the field
+- **WHEN** rope collides with one ball
+- **THEN** only the collided ball is removed/split
+- **AND** the other balls continue normal motion
 
 ---
 
-### FR-4: Multiple Ball Management
+### Requirement: Level completes when last ball is removed
 
-**Requirement:** System handles multiple balls simultaneously in playfield
-
-**Details:**
-- BallManager tracks all active balls
-- Update and render all balls each frame
-- Handle collision detection for all balls
-- Maintain performance with 10+ simultaneous balls
-- Proper cleanup when balls are eliminated
+The game SHALL detect completion when no balls remain and trigger level-win behavior.
 
 **Acceptance Criteria:**
-- All balls move and render correctly
-- Rope collision works with any ball
-- Performance maintains 60 FPS with maximum ball count
-- Memory usage remains stable during extended play
+- Win condition is checked after ball removal/splitting resolution
+- Level complete state is entered when active ball count reaches zero
+- Player cannot perform normal gameplay actions during transition
+- A clear level completion message is shown
 
-#### Scenario: Multiple active balls
-When several balls are in playfield, all continue normal physics movement. Rope can hit any ball, causing that specific ball to split while others continue unaffected.
+#### Scenario: Last ball removed triggers level complete
+- **GIVEN** one remaining ball in play
+- **WHEN** rope removes that ball and no children are spawned
+- **THEN** game state transitions to level complete
+- **AND** completion feedback is displayed
 
-#### Scenario: Performance under load
-Game maintains smooth 60 FPS even with 10+ balls of various sizes bouncing and splitting simultaneously.
+#### Scenario: Not complete while balls remain
+- **GIVEN** at least one active ball remains
+- **WHEN** another ball is removed or split
+- **THEN** game remains in active gameplay state
 
 ---
 
-### FR-5: Level Progression System
+### Requirement: Level progression loads next level configuration
 
-**Requirement:** Implement configuration-based level progression
-
-**Details:**
-- Predefined level configurations (ball count, sizes, speeds)
-- Level 1: 1 medium ball, slow speed
-- Higher levels: More balls, varied sizes, increased speeds
-- Automatic advancement when level is won
-- Difficulty scaling through level design
+After a level is completed, the game SHALL load the next predefined level configuration.
 
 **Acceptance Criteria:**
-- Each level has distinct challenge characteristics
-- Progress from level N to N+1 when completed
-- Level configurations are loaded correctly
-- Difficulty increases appropriately through progression
+- Transition from Level N to Level N+1 occurs automatically
+- Next level ball setup is loaded from data/config, not hardcoded in update loop logic
+- Higher levels increase challenge via count, speed, or size composition
 
-#### Scenario: Level 1 completion
-Player completes Level 1 (1 medium ball) and advances to Level 2 with 2 medium balls at higher speed.
-
-#### Scenario: Higher level challenge
-Level 5 features 4 balls of varying sizes with increased speeds, providing significantly greater challenge than Level 1.
-
----
-
-## Non-Functional Requirements
-
-### NFR-1: Performance with Multiple Balls
-
-**Requirement:** Maintain 60 FPS with maximum ball count
-
-**Target:** 60 FPS with up to 15 simultaneous balls
-
-**Acceptable:** Minimum 30 FPS under maximum load
-
-**Constraints:**
-- Efficient collision detection for multiple balls
-- Optimized rendering for many entities
-- Memory usage scales linearly with ball count
+#### Scenario: Advance from Level 1 to Level 2
+- **GIVEN** Level 1 is complete
+- **WHEN** transition delay finishes
+- **THEN** Level 2 configuration is loaded
+- **AND** gameplay resumes with Level 2 ball setup
 
 ---
 
-### NFR-2: State Management Consistency
+## Phase Boundaries
 
-**Requirement:** Clean state transitions between game phases
+Phase 4 includes:
+- Ball splitting
+- Minimum-size destruction behavior
+- Multi-ball runtime handling
+- Win/level completion and progression
 
-**States:** PLAYING → LEVEL_WIN → LEVEL_TRANSITION → PLAYING
-
-**Acceptance Criteria:**
-- No state transitions skip or revert unexpectedly
-- Proper cleanup between levels
-- Input handling respects state transitions
-- Visual feedback matches current state
-
----
-
-## Data Model
-
-### Ball
-
-Ball {
-    position: { x, y }
-    velocity: { x, y }
-    radius: number
-    size_category: "large" | "medium" | "small" | "minimum"
-    
-    split(): Ball[] | null
-    update(deltaTime): void
-    render(renderer): void
-}
-
-### BallManager
-
-BallManager {
-    balls: Ball[]
-    ball_count: number
-    
-    add_ball(ball): void
-    remove_ball(ball): void
-    split_ball(ball): Ball[]
-    update_all(deltaTime): void
-    check_win_condition(): boolean
-}
-
-### Level Configuration
-
-LevelConfig {
-    level_number: number
-    ball_configs: { radius, velocity_x, velocity_y, count }[]
-    background_color: color
-    difficulty_multiplier: number
-}
-
----
-
-## Validation Criteria
-
-Phase 4 is complete when:
-
-**Visual & Gameplay:**
-- [x] Balls split correctly when hit by rope
-- [x] Small balls disappear without splitting
-- [x] Win condition triggers when all balls eliminated
-- [x] Level progression works correctly
-- [x] Multiple balls render and move smoothly
-
-**Code Quality:**
-- [x] BallManager encapsulates multi-ball logic
-- [x] Ball splitting logic is size-based and correct
-- [x] Game state machine handles new states properly
-- [x] Level configurations are data-driven
-
-**Performance:**
-- [x] 60 FPS maintained with maximum ball count
-- [x] Memory usage stable during extended play
-- [x] No performance degradation during splitting
-
-**Testing:**
-- [x] Unit tests for splitting logic
-- [x] Integration tests for multi-ball scenarios
-- [x] Win condition detection tests
-- [x] Performance tests with 10+ balls
-
----
-
-## Out of Scope
-
-Phase 4 explicitly does NOT include:
-
-- Sound effects or audio feedback
-- Scoring system or points tracking
-- Lives system or game over beyond level failure
-- Power-ups or special abilities
-- Complex level generation algorithms
-- Save/load game functionality
-- Visual effects beyond basic feedback
+Phase 4 does not include:
+- Scoring system
+- Audio feedback
+- Power-ups
+- Save/load systems
