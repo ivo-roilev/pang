@@ -98,7 +98,13 @@ class Game:
             Collision.check_player_boundaries(self.player, self.field)
             
             # Phase 3: Update rope (before collision checks)
-            self.rope.update(delta_time)
+            if self.rope is not None:
+                self.rope.update(delta_time)
+
+                # Remove rope immediately after it reaches the ceiling.
+                if Collision.check_rope_ceiling(self.rope, self.field):
+                    self.rope.deactivate()
+                    self.rope = None
             
             # Update ball physics
             self.ball.update(delta_time)
@@ -117,7 +123,8 @@ class Game:
         self.player.render(self.renderer)
         
         # Phase 3: Render rope (on top of ball and player)
-        self.rope.render(self.renderer)
+        if self.rope is not None:
+            self.rope.render(self.renderer)
         
         # Show game over message if in game over state
         if self.state == "game_over":

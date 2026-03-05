@@ -54,7 +54,7 @@
 - [x] Rope extends upward by ROPE_SPEED × delta_time each frame
 - [x] Rope movement is frame-independent (uses delta_time)
 - [x] Rope starts at player center x-position
-- [x] Rope extent grows from 0 to ceiling height
+- [x] Rope extent grows from initial player height to ceiling height
 - [x] Movement speed feels responsive (playtesting)
 
 **Spec Reference:** Requirement: "Rope extends until reaching ceiling"
@@ -74,11 +74,11 @@
 - Stop rope extension at ceiling
 
 **Acceptance Criteria:**
-- [ ] Rope position clamped to ceiling (no penetration)
-- [ ] Rope removed immediately when reaching ceiling
-- [ ] Rope is not rendered after removal
-- [ ] Player can detect rope is gone and fire another
-- [ ] No gaps or glitches at ceiling boundary
+- [x] Rope position clamped to ceiling (no penetration)
+- [x] Rope removed immediately when reaching ceiling
+- [x] Rope is not rendered after removal
+- [x] Player can detect rope is gone and fire another
+- [x] No gaps or glitches at ceiling boundary
 
 **Spec Reference:** Requirement: "Rope extends until reaching ceiling"
 

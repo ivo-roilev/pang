@@ -133,3 +133,31 @@ class Collision:
         # If the distance is less than the circle's radius, there's a collision
         distance_squared = distance_x * distance_x + distance_y * distance_y
         return distance_squared < (ball.radius * ball.radius)
+
+    @staticmethod
+    def check_rope_ceiling(rope, field):
+        """
+        Detect and resolve rope-ceiling collision.
+
+        Clamps rope head to ceiling (no penetration) and returns True when
+        the rope has reached the ceiling boundary.
+
+        Args:
+            rope: Rope instance with anchor position and extent
+            field: Field instance with ceiling boundary getter
+
+        Returns:
+            bool: True if rope reached the ceiling this frame, False otherwise
+        """
+        if rope is None or not rope.active:
+            return False
+
+        ceiling_y = field.get_ceiling_y()
+        rope_head_y = rope.position["y"] - rope.extent
+
+        # Rope head crossed ceiling: clamp extent so head sits exactly on ceiling.
+        if rope_head_y <= ceiling_y:
+            rope.extent = rope.position["y"] - ceiling_y
+            return True
+
+        return False
