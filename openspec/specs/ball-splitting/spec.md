@@ -3,7 +3,6 @@
 ## Purpose
 
 Phase 4 adds ball splitting mechanics and win condition. When complete, balls split into smaller balls when hit by rope, and the level completes when all balls are destroyed.
-
 ## Requirements
 
 This section defines new capabilities introduced in Phase 4.
@@ -11,23 +10,42 @@ This section defines new capabilities introduced in Phase 4.
 ---
 
 ### Requirement: Balls split when rope hits non-minimum balls
-
-When a rope collides with a ball whose radius is greater than the minimum allowed radius, the game SHALL remove the original ball and spawn exactly two child balls.
+When a rope collides with a ball whose size tier is greater than the minimum allowed tier, the game SHALL remove the original ball and spawn exactly two child balls of the next smaller size tier.
 
 **Acceptance Criteria:**
 - Original ball is removed on rope collision
 - Exactly two child balls are created
-- Each child ball radius is half of the original radius
+- Each child ball size tier is one level smaller than the original
 - Child balls spawn at the original ball position
 - Child balls have same initial upward velocity and opposite horizontal directions (gravity affects vertical over time)
 - **Initial ball also follows same velocity pattern** (upward + horizontal toward center/further wall)
 
-#### Scenario: Large ball splits into two children
-- **GIVEN** a ball with radius greater than minimum radius
+#### Scenario: Extra Large ball splits into Large children
+- **GIVEN** an Extra Large ball
 - **WHEN** rope collision is detected
 - **THEN** the original ball is removed
-- **AND** two child balls are created at the collision position
-- **AND** both child balls have same initial upward velocity but opposite horizontal directions
+- **AND** two Large balls are created at the collision position
+- **AND** both Large balls have same initial upward velocity but opposite horizontal directions
+
+#### Scenario: Large ball splits into Medium children
+- **GIVEN** a Large ball
+- **WHEN** rope collision is detected
+- **THEN** the original ball is removed
+- **AND** two Medium balls are created at the collision position
+- **AND** both Medium balls have same initial upward velocity but opposite horizontal directions
+
+#### Scenario: Medium ball splits into Small children
+- **GIVEN** a Medium ball
+- **WHEN** rope collision is detected
+- **THEN** the original ball is removed
+- **AND** two Small balls are created at the collision position
+- **AND** both Small balls have same initial upward velocity but opposite horizontal directions
+
+#### Scenario: Small ball disappears
+- **GIVEN** a Small ball
+- **WHEN** rope collision is detected
+- **THEN** the ball is removed
+- **AND** no new balls are created
 
 #### Scenario: Split preserves upward motion behavior
 - **GIVEN** a splittable ball is hit by rope
@@ -45,16 +63,15 @@ When a rope collides with a ball whose radius is greater than the minimum allowe
 ---
 
 ### Requirement: Minimum-size balls are destroyed without further split
-
-The game SHALL enforce a minimum ball radius threshold to prevent infinite splitting.
+The game SHALL enforce a minimum ball size tier threshold to prevent infinite splitting.
 
 **Acceptance Criteria:**
-- A ball at or below minimum radius is removed when hit by rope
-- No child balls are created for minimum-size balls
-- No ball smaller than minimum radius is ever spawned
+- A ball at minimum size tier (Extra Small) is removed when hit by rope
+- No child balls are created for minimum-size tier balls
+- No ball smaller than minimum size tier is ever spawned
 
-#### Scenario: Minimum-size ball disappears
-- **GIVEN** a ball at minimum radius
+#### Scenario: Extra Small ball disappears
+- **GIVEN** an Extra Small ball
 - **WHEN** rope collision is detected
 - **THEN** the ball is removed
 - **AND** no new balls are created
@@ -80,27 +97,20 @@ The game SHALL support multiple active balls simultaneously and process them eac
 ---
 
 ### Requirement: Level completes when last ball is removed
-
-The game SHALL detect completion when no balls remain and trigger level-win behavior.
+The game SHALL detect completion when no balls remain and trigger level progression behavior.
 
 **Acceptance Criteria:**
 - Win condition is checked after ball removal/splitting resolution
-- Level complete state is entered when active ball count reaches zero
+- Level progression sequence is initiated when active ball count reaches zero
 - Player cannot perform normal gameplay actions during transition
-- A clear level completion message is shown
+- A clear level completion message is shown before countdown
 
-#### Scenario: Last ball removed triggers level complete
+#### Scenario: Last ball removed triggers level progression
 - **GIVEN** one remaining ball in play
 - **WHEN** rope removes that ball and no children are spawned
-- **THEN** game state transitions to level complete
-- **AND** completion feedback is displayed
-
-#### Scenario: Not complete while balls remain
-- **GIVEN** at least one active ball remains
-- **WHEN** another ball is removed or split
-- **THEN** game remains in active gameplay state
-
----
+- **THEN** active ball count reaches zero
+- **AND** level completion message displays
+- **AND** countdown sequence begins for next level
 
 ## Phase Boundaries
 
