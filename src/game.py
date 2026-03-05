@@ -24,6 +24,7 @@ class Game:
         self.player = None
         self.ball = None
         self.rope = None  # Phase 3: Rope entity
+        self.rope_active = False  # Phase 3: Track whether rope is currently active
         self.state = "playing"  # "playing" or "game_over"
         self.last_time = 0
         self.running = True
@@ -58,13 +59,55 @@ class Game:
             radius=CONFIG["BALL_RADIUS"]
         )
         
-        # Phase 3: Initialize rope at ground level with initial extent = player height
-        # Rope is anchored at ground; initial length equals player height (from ground to player head)
+        # Phase 3: Initialize rope at player center x-position.
+        # Task 4 enforces one-rope-at-a-time through this state-aware creator.
+        player_center_x = self.player.position["x"] + CONFIG["PLAYER_WIDTH"] // 2
+        self.create_rope(player_center_x)
+
+    def is_rope_active(self):
+        """
+        Check whether a rope is currently active in the game.
+
+        Returns:
+            bool: True when exactly one active rope exists, False otherwise
+        """
+        return self.rope_active and self.rope is not None and self.rope.active
+
+    def can_shoot_rope(self):
+        """Return True when player is allowed to create a new rope."""
+        return not self.is_rope_active()
+
+    def create_rope(self, x_position):
+        """
+        Create a rope if no rope is currently active.
+
+        Args:
+            x_position: Rope anchor x-position (typically player center)
+
+        Returns:
+            bool: True if rope was created, False if blocked by active rope state
+        """
+        if not self.can_shoot_rope():
+            return False
+
         self.rope = Rope(
-            x=self.player.position["x"] + CONFIG["PLAYER_WIDTH"] // 2,
+            x=x_position,
             ground_y=self.field.get_ground_y(),
             initial_extent=CONFIG["PLAYER_HEIGHT"]
         )
+        self.rope_active = True
+        return True
+
+    def remove_rope(self):
+        """Remove the active rope and reset state so player can shoot again."""
+        if self.rope is not None:
+            self.rope.deactivate()
+        self.rope = None
+        self.rope_active = False
+
+    def handle_rope_ball_collision(self):
+        """Handle rope removal flow for rope-ball collision (used by Task 6)."""
+        self.remove_rope()
 
     def start(self):
         """Start the game loop."""
@@ -98,13 +141,12 @@ class Game:
             Collision.check_player_boundaries(self.player, self.field)
             
             # Phase 3: Update rope (before collision checks)
-            if self.rope is not None:
+            if self.is_rope_active():
                 self.rope.update(delta_time)
 
                 # Remove rope immediately after it reaches the ceiling.
                 if Collision.check_rope_ceiling(self.rope, self.field):
-                    self.rope.deactivate()
-                    self.rope = None
+                    self.remove_rope()
             
             # Update ball physics
             self.ball.update(delta_time)
@@ -123,7 +165,7 @@ class Game:
         self.player.render(self.renderer)
         
         # Phase 3: Render rope (on top of ball and player)
-        if self.rope is not None:
+        if self.is_rope_active():
             self.rope.render(self.renderer)
         
         # Show game over message if in game over state

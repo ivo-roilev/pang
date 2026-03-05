@@ -97,11 +97,11 @@
 - Input handler feedback to show if shooting is allowed
 
 **Acceptance Criteria:**
-- [ ] Game tracks if rope is active (bool or instance check)
-- [ ] Rope removal sets state to "can shoot again"
-- [ ] State is checked before creating new rope
-- [ ] State updates correctly on ceiling/ball collision
-- [ ] One rope max at any time
+- [x] Game tracks if rope is active (bool or instance check)
+- [x] Rope removal sets state to "can shoot again"
+- [x] State is checked before creating new rope
+- [x] State updates correctly on ceiling/ball collision
+- [x] One rope max at any time
 
 **Spec Reference:** Requirement: "Game state prevents shooting while rope active"
 
