@@ -167,11 +167,30 @@
 
 ---
 
+### 8. Rendering Layer: Rope Visibility Order
+**Decision:** Rope is rendered last (after player, ball, field) to always appear on top.
+
+**Why:**
+- Visual clarity: Rope must be visible even when player moves in front of it
+- Player feedback: Player needs to see rope at all times; it's the primary gameplay object
+- Rendering sequence in game loop: `field` → `ball` → `player` → `rope` (last = topmost)
+- Prevents visual occlusion: Player never obscures rope; maintains clarity of rope trajectory
+
+**Alternatives Considered:**
+- Render rope before player: Rope would be hidden when player moves in front; poor gameplay feel
+- Conditional Z-ordering based on overlap: Adds complexity; unnecessary for single rope design
+- Separate rope layer manager: Overkill; simple render order sufficient
+
+**Trade-off:** Rope always visible on top means simple rendering; no Z-ordering system needed.
+
+---
+
 ## Risks / Trade-offs
 
 | Risk | Mitigation |
 |------|-----------|
 | **Rope line doesn't feel responsive** | Configure speed high enough (800+ px/s); playtest and adjust. Sprite/animation in Phase 5 will improve feel. |
+| **Rope hidden by player during playback** | Render rope last (after player) so rope always appears on top. Game loop ensures render order: field → ball → player → rope. |
 | **Rope-ball collision occurs "off-screen"** | Rope only travels to ceiling; ball is constrained to field. Edge cases unlikely. Test boundary conditions. |
 | **Player shoots rope continuously by holding spacebar** | InputHandler should track key pressed vs. key released. Shoot only on "press" event, not "held". |
 | **Rope clipping through ball** | Use AABB collision check each frame; clamping position if needed. Test with ball moving fast. |
