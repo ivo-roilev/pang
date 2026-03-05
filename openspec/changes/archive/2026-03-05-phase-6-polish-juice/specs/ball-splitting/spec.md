@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: Ball destruction triggers visual feedback
 When a ball is destroyed (removed from play by rope collision), the system SHALL spawn a particle burst at the ball's position using the ball's size-based color. This applies to both smallest balls that disappear and larger balls that split — the original ball always produces a pop effect. The split mechanic itself (creating two smaller balls) remains unchanged.

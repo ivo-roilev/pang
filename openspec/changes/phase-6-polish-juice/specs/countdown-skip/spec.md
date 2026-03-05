@@ -72,17 +72,6 @@ The space-key skip functionality SHALL be implemented in three countdown state u
 
 ---
 
-## MODIFIED Requirements
-
-### Requirement: Timer management in countdown transitions
-Existing countdown behavior SHALL remain unmodified: messages auto-advance after 1 second of elapsed time. Space-key skip adds the timer reset mechanism to create a clean slate for each skipped message. The auto-advance functionality MUST work with or without space-key input.
-
-#### Scenario: Auto-advance still works without space press
-- **WHEN** player presses no keys during countdown
-- **THEN** game SHALL auto-advance messages every 1 second as previously designed
-
----
-
 ## Acceptance Criteria
 
 - [ ] Space key advances one countdown message per press (verified by manual testing)
