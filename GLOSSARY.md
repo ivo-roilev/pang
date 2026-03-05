@@ -56,6 +56,21 @@ Explosive particle effects that burst across the screen during level completion 
 ### Juice (Phase 6)
 Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
+### Power-Up (Phase 7)
+Temporary ability enhancement that drops from destroyed balls and grants strategic advantages when collected. Examples include multi-rope shooting, speed boost, shield, and special rope types. Each power-up lasts 5 seconds with visual warnings before expiration.
+
+### Power-Up Types (Phase 7)
+- **Multi-Rope**: Shoot 2-3 ropes simultaneously (unlocked at level 3)
+- **Speed Boost**: 50% increased movement speed (unlocked at level 5)
+- **Shield**: Temporary invincibility to ball collisions (unlocked at level 7)
+- **Piercing Rope**: Rope passes through multiple balls (unlocked at level 9)
+- **Anchor Rope**: Rope attaches to ceiling until ball hit (unlocked at level 11)
+- **Slow Time**: All balls move at 25% speed (unlocked at level 13)
+- **Freeze**: All balls stop completely (unlocked at level 15)
+
+### Rarity (Phase 7)
+Power-up spawn frequency classification - common (40%), uncommon (15%), rare (4%), ultra-rare (0.1%). Higher levels have more balls destroyed, creating more spawn opportunities.
+
 ### Message Skip / Countdown Skip (Phase 6)
 Player ability to advance through countdown sequences (welcome intro, level ready, level complete celebration) by pressing the space key. Each press advances exactly one message and resets the timer, allowing players to skip delays without waiting. Skips are **one-way only** — you cannot go back to previous messages. Rapid successive presses skip multiple messages in sequence.
 

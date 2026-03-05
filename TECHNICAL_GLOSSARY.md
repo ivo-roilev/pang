@@ -500,7 +500,7 @@ The project prioritizes learning over speed. Means: ask questions before decidin
   ```
 **Usage:** Timer reset on skip means first frame after skip has minimal elapsed time (~0ms), so calculated_index would be lower than current. Check prevents this regression.  
 **Synonyms:** Monotonic progression, One-way state tracking, Non-regressive update  
-**Example:** "forward-only check ensures skip advances message, then stays there until auto-advance after 1 second."  
+**Example:** "Forward-only check ensures skip advances message, then stays there until auto-advance after 1 second."  
 **Related Terms:** [[Message Skip]], [[Timer Management]], [[State Update]]
 
 ### Timer Reset (Phase 6+)
