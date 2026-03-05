@@ -8,11 +8,13 @@ The player has the option to 'shoot' at the balls. The player shoots a rope that
 
 At first level, the game starts with a single, medium-sized ball that moves slowly. Every level up, the game becomes harder, having more, bigger and/or different sized balls.
 
-## Power-ups (Phase 7)
+## Power-ups (Future Expansion)
 
-The game has some extras that we may implement at a later phase (Phase 7) where when a ball is hit with the rope, may drop one of two bonus chests:
-a) second rope. When the player picks that chest, the user may fire two normal ropes simultaenously.
-b) hooked rope. The player can fire only one rope, but when the rope hits the ceiling, it does not disappear but remain there until a ball hits it.
+The game could be extended with power-ups where when a ball is hit with the rope, it may drop one of two bonus chests:
+a) second rope. When the player picks that chest, the user may fire two normal ropes simultaneously.
+b) hooked rope. The player can fire only one rope, but when the rope hits the ceiling, it does not disappear but remains there until a ball hits it.
+
+This would be implemented after Phase 7 as additional content.
 
 ---
 
@@ -69,38 +71,43 @@ b) hooked rope. The player can fire only one rope, but when the rope hits the ce
 
 ---
 
-### Phase 5: Sound, Scores & Lives
+### Phase 5: Multi-level & Variants
+**Learning:** Content design, level progression
+
+- Multiple level layouts and configurations
+- Varied ball patterns per level
+- Level progression system
+- Different starting conditions
+- Level selection/continuation
+
+**Not included:** Visual polish, scoring system
+
+---
+
+### Phase 6: Polish & Juice
+**Learning:** Visual enhancement, game feel
+
+- Visual effects (particles, animations)
+- Smooth transitions and feedback
+- Enhanced visual indicators
+- Screen shake on impacts
+- Improved visual hierarchy
+
+**Not included:** Scoring or progression systems
+
+---
+
+### Phase 7: Scoring & Progression
 **Learning:** Game management, persistence
 
-- Sound effects (hit, split, death)
 - Score system (points per action)
 - Lives system (e.g., 3 lives)
+- Sound effects (hit, split, death)
 - Game Over when lives = 0
 - Display HUD (score, level, lives)
+- High score persistence
 
-**Not included:** Difficulty scaling
-
----
-
-### Phase 6: Difficulty Scaling
-**Learning:** Game balance, progression
-
-- Level 1: 1 medium ball, slow speed
-- Level 2+: More balls, varied sizes
-- Faster speeds as difficulty rises
-- Full game loop playable
-
-**Not included:** Power-ups
-
----
-
-### Phase 7: Power-ups (Optional)
-**Learning:** Advanced state, item drops
-
-- Random chest drop on ball hit
-- Dual rope power (fire 2 at once)
-- Hooked rope (stays on ceiling)
-- Visual indicator of active bonus
+**Not included:** Power-ups (future expansion)
 
 ---
 

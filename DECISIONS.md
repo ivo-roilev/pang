@@ -327,6 +327,36 @@ src/main.py
 
 ---
 
+## Phase Structure Evolution
+
+**Decision:** Updated Phase 5-7 structure to reflect newer development decisions
+
+**Original Structure (Phase 1-2 Planning):**
+- Phase 5: Sound, Scores & Lives
+- Phase 6: Difficulty Scaling  
+- Phase 7: Power-ups (Optional)
+
+**Evolved Structure (After Phase 3 Completion):**
+- Phase 5: Multi-level & Variants
+- Phase 6: Polish & Juice
+- Phase 7: Scoring & Progression
+
+**Why the Change:**
+1. **Better Complexity Progression:** Multi-level content before visual polish creates more logical flow
+2. **Content Depth First:** Adding level variants before scoring provides more gameplay variety
+3. **Polish After Core Mechanics:** Visual enhancements make more sense when all game systems are complete
+4. **Scoring as Final System:** Complex game management (lives, scoring, persistence) fits better as final core feature
+
+**Impact:**
+- All documentation updated to reflect new structure
+- Phase 4 planning now has clearer roadmap
+- Power-ups moved to future expansion category
+- Better alignment with actual development progression
+
+**Date:** March 5, 2026
+
+---
+
 ## Change Log
 
 - **2026-03-05:** Initial planning complete, Phase 1 proposal created
@@ -340,3 +370,10 @@ src/main.py
   - Emphasized platform-agnostic architecture
   - Documented porting strategy (web, Rust)
   - Created TECHNOLOGY_DECISION.md with full rationale
+  
+- **2026-03-05 (phase structure update):** Updated Phase 5-7 structure based on newer decisions
+  - Phase 5: Multi-level & Variants (content depth first)
+  - Phase 6: Polish & Juice (visual enhancements after core mechanics)
+  - Phase 7: Scoring & Progression (complex game management as final feature)
+  - Moved power-ups to future expansion category
+  - Updated all documentation to reflect unified structure

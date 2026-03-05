@@ -1,10 +1,10 @@
-# Pang Game - Phase 2: Physics & Hazards
+# Pang Game - Phase 3: Rope & Ball-Rope Interaction
 
 An incremental game development project following learning principles and spec-driven development.
 
 ## Current Status
 
-**Phase:** 2 of 7 (Physics & Hazards)  
+**Phase:** 3 of 7 (Rope & Ball-Rope Interaction)  
 **Status:** ✅ Complete
 
 ### Phase 1 Features (Completed)
@@ -15,7 +15,7 @@ An incremental game development project following learning principles and spec-d
 - ✅ Boundary collision detection (player cannot exit field)
 - ✅ 60 FPS game loop with frame-independent movement
 
-### Phase 2 Features
+### Phase 2 Features (Completed)
 - ✅ Ball physics hazard entity (red circle)
 - ✅ Gravity effect (400 px/s² downward acceleration)
 - ✅ Ball bouncing off walls with energy damping
@@ -27,12 +27,20 @@ An incremental game development project following learning principles and spec-d
 - ✅ Physics pauses when game ends (no input processing)
 - ✅ **⚠️ WARNING:** Touching the red ball ends the game!
 
+### Phase 3 Features (Completed)
+- ✅ Rope shooting mechanism (spacebar to fire rope upward)
+- ✅ Rope entity with constant upward velocity
+- ✅ Rope-ceiling collision detection (rope disappears at ceiling)
+- ✅ Rope-ball collision detection (both rope and ball disappear)
+- ✅ One rope at a time state management
+- ✅ Player can move while rope is active
+- ✅ Rope rendering as line from ground anchor upward
+
 ### Upcoming Phases
-- Phase 3: Rope & Ball-Rope Interaction (player shoots rope upward to destroy balls)
 - Phase 4: Ball Splitting & Win Condition (balls split into smaller balls on rope collision)
-- Phase 5: Sound, Scores & Lives (game management and progression)
-- Phase 6: Difficulty Scaling (level progression with increased challenge)
-- Phase 7: Power-ups (optional advanced features)
+- Phase 5: Multi-level & Variants (different level configurations and progression)
+- Phase 6: Polish & Juice (visual effects, animations, and enhanced feedback)
+- Phase 7: Scoring & Progression (lives, scoring, sound, and game management)
 
 ---
 
@@ -221,5 +229,5 @@ See **INITIAL_REQUEST.md** for complete rules.
 ---
 
 **Last Updated:** March 5, 2026  
-**Branch:** phase-1  
-**Next:** Phase 2 (Balloons)
+**Branch:** phase-3  
+**Next:** Phase 4 (Ball Splitting & Win Condition)
