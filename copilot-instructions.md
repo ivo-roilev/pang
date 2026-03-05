@@ -65,7 +65,7 @@ You are working on **Pang**, an incremental game development project following s
 - Wall collisions with bouncing and damping
 - Ceiling boundary (gravity-bound, no penetration)
 - Ground collision with upward bounce
-- Player-ball collision detection (AABB)
+- Player-ball collision detection (circle-rectangle)
 - Game over state machine
 - Visual game over feedback
 - 17 unit tests for physics system

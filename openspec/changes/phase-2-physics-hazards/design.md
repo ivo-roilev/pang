@@ -116,13 +116,42 @@ velocity_y *= damping  # Loss of energy
 When ball reaches ceiling boundary:
 ```
 # Gravity naturally pulls it down - no bounce needed
-# Just clamp position to prevent escaping
+# Position is clamped to prevent escaping the ceiling (hard boundary)
 if ball.y - radius < ceiling_y:
     ball.y = ceiling_y + radius
 # Gravity continues pulling downward next frame
 ```
 
-### AABB Collision (Simple Approach)
+**Note:** Both design-level terminology ("hard limit with clamping") and physics-level 
+terminology ("gravity-bound behavior prevents reaching ceiling") describe the same mechanism. 
+In practice, the ball's upward momentum is exhausted by gravity before reaching the ceiling, 
+but code clamping serves as a safety measure.
+
+### Circle-Rectangle Collision (Chosen Approach)
+
+Uses circle-rectangle collision detection by finding the closest point on the player 
+rectangle to the ball center, then checking if the distance is less than the ball radius:
+
+```python
+# Find closest point on rectangle to circle center
+closest_x = max(player_left, min(ball_x, player_right))
+closest_y = max(player_top, min(ball_y, player_bottom))
+
+# Calculate distance and check collision
+distance_squared = (ball_x - closest_x)² + (ball_y - closest_y)²
+collision = distance_squared < (ball_radius)²
+```
+
+**Why not AABB?** Axis-aligned bounding box collision would incorrectly trigger when the 
+ball is near (but not touching) the player's corners, due to the ball being circular. 
+Circle-rectangle collision is more accurate and prevents false positives.
+
+---
+
+### AABB Alternative (Reference Only)
+
+*Note: The following is reference material showing a simpler but less accurate approach 
+that was NOT chosen for Phase 2. Phase 2 uses circle-rectangle collision for better accuracy.*
 
 ```
 player_box = (player.x, player.y, player.width, player.height)
