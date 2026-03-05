@@ -1,7 +1,12 @@
-# countdown-skip Specification
+# Capability: Countdown Skip
 
 ## Purpose
-TBD - created by archiving change phase-6-polish-juice. Update Purpose after archive.
+Allow player to advance through countdown sequences instantly by pressing space key, reducing wait time during level transitions and introductions
+
+**Affected States:** `initial_welcome`, `level_countdown`, `level_complete_pause`
+
+---
+
 ## Requirements
 ### Requirement: Space key advances countdown messages
 During countdown transition sequences, the player SHALL be able to press the space key to advance to the next message instantly. Each space press SHALL advance exactly one message and reset the associated timer, giving that message a fresh 1-second window before auto-advancing. Skips are one-way only — pressing space cannot go back to previous messages.
@@ -66,4 +71,15 @@ The space-key skip functionality SHALL be implemented in three countdown state u
 - **THEN** message index advances, timer resets, and celebration countdown (5, 4, 3, etc.) displays
 
 ---
+
+## Acceptance Criteria
+
+- [ ] Space key advances one countdown message per press (verified by manual testing)
+- [ ] Each press resets timer; new message displays for ~1 second before auto-advance
+- [ ] Multiple rapid presses skip multiple messages (e.g., 3 presses = skip 3 messages)
+- [ ] Forward-only bounds check prevents backward movement on frame calculations
+- [ ] All three countdown states (`initial_welcome`, `level_countdown`, `level_complete_pause`) support skip
+- [ ] Space key uses existing `input_handler.is_shoot_pressed()` without new input setup
+- [ ] Game compiles without errors
+- [ ] All existing tests still pass with updated countdown logic
 
