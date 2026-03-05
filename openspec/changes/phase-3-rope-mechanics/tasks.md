@@ -121,12 +121,12 @@
 - Game.shoot() method to spawn rope
 
 **Acceptance Criteria:**
-- [ ] Spacebar triggers rope firing
-- [ ] Rope firing only works when no rope active
-- [ ] Rope spawns at player center position
-- [ ] Rope firing is responsive (no lag)
-- [ ] Input detection is on key press (not hold)
-- [ ] Multiple presses of spacebar while rope active = no effect
+- [x] Spacebar triggers rope firing
+- [x] Rope firing only works when no rope active
+- [x] Rope spawns at player center position
+- [x] Rope firing is responsive (no lag)
+- [x] Input detection is on key press (not hold)
+- [x] Multiple presses of spacebar while rope active = no effect
 
 **Spec Reference:** Requirement: "Player can shoot rope upward"
 

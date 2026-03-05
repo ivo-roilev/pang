@@ -109,6 +109,16 @@ class Game:
         """Handle rope removal flow for rope-ball collision (used by Task 6)."""
         self.remove_rope()
 
+    def shoot(self):
+        """
+        Attempt to fire a rope from the player's center position.
+
+        Returns:
+            bool: True if rope was created, False if blocked by active-rope state
+        """
+        player_center_x = self.player.position["x"] + self.player.dimensions["width"] // 2
+        return self.create_rope(player_center_x)
+
     def start(self):
         """Start the game loop."""
         clock = pygame.time.Clock()
@@ -137,6 +147,11 @@ class Game:
         if self.state == "playing":
             # Only update input and player during playing state
             self.input_handler.update()
+
+            # Task 5: fire rope on key press (not while key is held).
+            if self.input_handler.is_shoot_pressed():
+                self.shoot()
+
             self.player.update(delta_time, self.input_handler)
             Collision.check_player_boundaries(self.player, self.field)
             

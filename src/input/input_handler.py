@@ -19,11 +19,14 @@ class InputHandler:
     Supported controls:
     - Left movement: Left Arrow or 'A' key
     - Right movement: Right Arrow or 'D' key
+    - Shoot: Spacebar (edge-triggered on key press)
     """
     
     def __init__(self):
         """Initialize input handler."""
         self.keys = []  # Will hold the key state array from pygame
+        self._shoot_was_pressed = False
+        self._shoot_just_pressed = False
     
     def update(self):
         """
@@ -33,6 +36,10 @@ class InputHandler:
         of the game loop's update phase.
         """
         self.keys = pygame.key.get_pressed()
+
+        current_shoot_pressed = bool(self.keys and self.keys[pygame.K_SPACE])
+        self._shoot_just_pressed = current_shoot_pressed and not self._shoot_was_pressed
+        self._shoot_was_pressed = current_shoot_pressed
     
     def is_left_pressed(self):
         """
@@ -55,3 +62,15 @@ class InputHandler:
         if not self.keys:
             return False
         return self.keys[pygame.K_RIGHT] or self.keys[pygame.K_d]
+
+    def is_shoot_pressed(self):
+        """
+        Check if shoot action was triggered this frame.
+
+        Returns True only on the key-down edge (press event), not while
+        spacebar is held continuously.
+
+        Returns:
+            bool: True if spacebar was just pressed this frame, False otherwise
+        """
+        return self._shoot_just_pressed
