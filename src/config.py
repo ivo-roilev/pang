@@ -35,6 +35,16 @@ CONFIG = {
     # Phase 5 - Multi-tier Ball Size System
     # Size progression: 5->10->20->40->80->160 etc (starting from MIN_BALL_RADIUS)
     
+    # Phase 5 - Countdown System
+    "COUNTDOWN_MESSAGES": ["Ready!", "5", "4", "3", "2", "1", "Start"],
+    "COUNTDOWN_DURATION": 6,  # 5 seconds + 1 second for "Start"
+    "LEVEL_COMPLETE_DURATION": 6,  # 1 second message + 5 second countdown
+    
+    # Game Messages
+    "GAME_OVER_MESSAGE": "GAME OVER",
+    "LEVEL_COMPLETE_MESSAGE": "LEVEL COMPLETE!",
+    "GAME_TITLE": "Pang - Phase 5"
+    
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)
     "ROPE_COLOR": "yellow",  # rope appearance color

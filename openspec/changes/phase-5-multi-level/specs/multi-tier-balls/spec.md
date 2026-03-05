@@ -3,11 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Multi-tier Ball Size Hierarchy
-The system SHALL implement a 5-tier ball size hierarchy where each ball splits into 2 balls of the next smaller size.
-
-#### Scenario: Extra Large ball splitting
-- **WHEN** Extra Large ball is hit by rope
-- **THEN** it splits into 2 Large balls with appropriate velocities
+The system SHALL implement a multi-tier ball size hierarchy where each ball splits into 2 balls of the next smaller size.
 
 #### Scenario: Large ball splitting
 - **WHEN** Large ball is hit by rope
@@ -17,20 +13,20 @@ The system SHALL implement a 5-tier ball size hierarchy where each ball splits i
 - **WHEN** Medium ball is hit by rope
 - **THEN** it splits into 2 Small balls with appropriate velocities
 
-#### Scenario: Small ball splitting
+#### Scenario: Small ball elimination
 - **WHEN** Small ball is hit by rope
-- **THEN** it splits into 2 Extra Small balls with appropriate velocities
-
-#### Scenario: Extra Small ball elimination
-- **WHEN** Extra Small ball is hit by rope
 - **THEN** it disappears without splitting
+
+#### Scenario: Larger ball splitting
+- **WHEN** ball larger than Large is hit by rope
+- **THEN** it splits into 2 Large balls with appropriate velocities
 
 ### Requirement: Ball Size Tier Properties
 Each ball size tier SHALL have defined radius values and visual characteristics.
 
 #### Scenario: Size tier identification
 - **WHEN** system creates a ball
-- **THEN** ball is assigned a specific size tier (XL, L, M, S, XS)
+- **THEN** ball is assigned a specific size level (1, 2, 3, etc.)
 
 #### Scenario: Visual size distinction
 - **WHEN** rendering balls of different tiers
@@ -44,8 +40,8 @@ Each ball size tier SHALL have defined radius values and visual characteristics.
 The system SHALL support cascading splitting where balls can split multiple times across different size tiers.
 
 #### Scenario: Multi-level splitting chain
-- **WHEN** Extra Large ball splits
-- **THEN** resulting Large balls can split into Medium balls, which can split into Small balls
+- **WHEN** Large ball splits
+- **THEN** resulting Medium balls can split into Small balls
 
 #### Scenario: Splitting depth tracking
 - **WHEN** balls split multiple times
@@ -60,7 +56,7 @@ Different ball sizes SHALL require different numbers of hits to eliminate comple
 
 #### Scenario: Hit count calculation
 - **WHEN** player aims to eliminate balls
-- **THEN** Extra Large requires 4 hits, Large requires 3 hits, Medium requires 2 hits, Small/XS require 1 hit
+- **THEN** Level 4+ balls require 4+ hits, Level 3 requires 3 hits, Level 2 requires 2 hits, Level 1 requires 1 hit
 
 #### Scenario: Strategic decision making
 - **WHEN** multiple ball sizes are present

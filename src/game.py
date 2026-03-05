@@ -3,6 +3,7 @@ Game class - Main orchestration for the game loop.
 """
 
 import pygame
+import time
 from rendering.pygame_renderer import PygameRenderer
 from input.input_handler import InputHandler
 from entities.field import Field
@@ -10,6 +11,7 @@ from entities.player import Player
 from entities.ball import Ball
 from entities.rope import Rope
 from entities.ball_manager import BallManager
+from entities.level_manager import LevelManager
 from physics.collision import Collision
 from config import CONFIG
 
@@ -24,11 +26,19 @@ class Game:
         self.field = None
         self.player = None
         self.ball_manager = None  # Phase 4: BallManager for multiple balls
+        self.level_manager = None  # Phase 5: LevelManager for level progression
         self.rope = None  # Phase 3: Rope entity
         self.rope_active = False  # Phase 3: Track whether rope is currently active
-        self.state = "playing"  # "playing", "game_over", or "level_win"
+        self.state = "level_countdown"  # Phase 5: Start with countdown
         self.last_time = 0
         self.running = True
+        
+        # Phase 5: Countdown system
+        self.countdown_start_time = 0
+        self.countdown_messages = CONFIG["COUNTDOWN_MESSAGES"]
+        self.current_countdown_index = 0
+        self.level_complete_message = ""
+        self.level_complete_start_time = 0
 
     def init(self):
         """Initialize game systems."""
@@ -37,7 +47,7 @@ class Game:
         self.renderer = PygameRenderer(
             CONFIG["FIELD_WIDTH"],
             CONFIG["FIELD_HEIGHT"],
-            "Pang - Phase 3"
+            CONFIG["GAME_TITLE"]
         )
         
         self.input_handler = InputHandler()
@@ -54,13 +64,12 @@ class Game:
             height=CONFIG["PLAYER_HEIGHT"]
         )
         
-        # Initialize BallManager and create starting ball
+        # Phase 5: Initialize LevelManager and BallManager
+        self.level_manager = LevelManager()
         self.ball_manager = BallManager()
-        self.ball_manager.add_ball(Ball(
-            x=CONFIG["FIELD_WIDTH"] // 2,
-            y=CONFIG["FIELD_HEIGHT"] // 3,
-            radius=CONFIG["BALL_RADIUS"]
-        ))
+        
+        # Start countdown for first level
+        self.start_level_countdown()
 
     def is_rope_active(self):
         """
@@ -185,9 +194,17 @@ class Game:
                     self.state = "game_over"
                     break
             
-            # Check win condition (all balls eliminated)
+            # Phase 5: Check win condition and trigger level complete
             if self.ball_manager.check_win_condition():
-                self.state = "level_win"
+                self.start_level_complete_pause()
+        
+        elif self.state == "level_countdown":
+            # Phase 5: Update countdown during countdown state
+            self.update_countdown()
+        
+        elif self.state == "level_complete_pause":
+            # Phase 5: Update level complete pause
+            self.update_level_complete_pause()
 
     def render(self):
         """Render game state."""
@@ -203,24 +220,122 @@ class Game:
         # Render player after rope so player appears on top.
         self.player.render(self.renderer)
         
+        # Phase 5: Render countdown messages
+        if self.state == "level_countdown":
+            self.render_countdown()
+        elif self.state == "level_complete_pause":
+            self.render_level_complete()
+        
         # Show game over message if in game over state
         if self.state == "game_over":
             self.renderer.draw_text(
-                "GAME OVER",
+                CONFIG["GAME_OVER_MESSAGE"],
                 CONFIG["FIELD_WIDTH"] // 2,
                 CONFIG["FIELD_HEIGHT"] // 2,
                 color="red",
                 size=48
             )
         
-        # Show level complete message if in level_win state
-        if self.state == "level_win":
+        self.renderer.present()
+    
+    def start_level_countdown(self):
+        """Start the countdown for the current level."""
+        self.state = "level_countdown"
+        self.countdown_start_time = time.time()
+        self.current_countdown_index = 0
+    
+    def start_level_complete_pause(self):
+        """Start the pause after level completion."""
+        self.state = "level_complete_pause"
+        self.level_complete_start_time = time.time()
+        current_level = self.level_manager.get_current_level()
+        self.level_complete_message = f"You won level {current_level}!"
+    
+    def update_countdown(self):
+        """Update countdown state and timing."""
+        if self.state != "level_countdown":
+            return
+        
+        current_time = time.time()
+        elapsed = current_time - self.countdown_start_time
+        
+        # Each message lasts 1 second
+        message_index = int(elapsed)
+        
+        if message_index < len(self.countdown_messages):
+            self.current_countdown_index = message_index
+        else:
+            # Countdown finished, start playing
+            self.start_playing_level()
+    
+    def update_level_complete_pause(self):
+        """Update level complete pause state."""
+        if self.state != "level_complete_pause":
+            return
+        
+        current_time = time.time()
+        elapsed = current_time - self.level_complete_start_time
+        
+        # Wait for level complete duration
+        if elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
+            # Advance to next level and start countdown
+            self.level_manager.advance_level()
+            self.start_level_countdown()
+    
+    def start_playing_level(self):
+        """Start playing the current level."""
+        self.state = "playing"
+        
+        # Clear existing balls and create new ones for current level
+        self.ball_manager.clear_all()
+        self.level_manager.create_balls_for_level(
+            level=self.level_manager.get_current_level(),
+            ball_manager=self.ball_manager
+        )
+    
+    def render_countdown(self):
+        """Render the countdown message."""
+        if self.current_countdown_index < len(self.countdown_messages):
+            message = self.countdown_messages[self.current_countdown_index]
+            
+            # Add level number to Ready! message
+            if message == "Ready!":
+                current_level = self.level_manager.get_current_level()
+                message = f"Level {current_level}!"
+            
             self.renderer.draw_text(
-                "LEVEL COMPLETE!",
+                message,
+                CONFIG["FIELD_WIDTH"] // 2,
+                CONFIG["FIELD_HEIGHT"] // 2,
+                color="white",
+                size=48
+            )
+    
+    def render_level_complete(self):
+        """Render the level complete message and countdown."""
+        current_time = time.time()
+        elapsed = current_time - self.level_complete_start_time
+        
+        if elapsed < 1:
+            # Show level complete message for first second
+            self.renderer.draw_text(
+                self.level_complete_message,
                 CONFIG["FIELD_WIDTH"] // 2,
                 CONFIG["FIELD_HEIGHT"] // 2,
                 color="green",
                 size=48
             )
-        
-        self.renderer.present()
+        else:
+            # Show countdown after first second
+            countdown_elapsed = elapsed - 1
+            message_index = int(countdown_elapsed)
+            
+            if message_index < len(self.countdown_messages):
+                message = self.countdown_messages[message_index]
+                self.renderer.draw_text(
+                    message,
+                    CONFIG["FIELD_WIDTH"] // 2,
+                    CONFIG["FIELD_HEIGHT"] // 2,
+                    color="white",
+                    size=48
+                )
