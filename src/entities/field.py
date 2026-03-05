@@ -30,6 +30,10 @@ class Field:
     def get_ground_y(self):
         """Get the Y coordinate of the ground (top edge of ground bar)."""
         return self.height - self.wall_thickness
+    
+    def get_ceiling_y(self):
+        """Get the Y coordinate of the ceiling (bottom edge of ceiling bar)."""
+        return self.wall_thickness
 
     def render(self, renderer):
         """

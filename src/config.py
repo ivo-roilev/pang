@@ -10,4 +10,11 @@ CONFIG = {
     "PLAYER_HEIGHT": 60,
     "PLAYER_SPEED": 300,  # units per second
     "TARGET_FPS": 60,  # frames per second
+    
+    # Physics - Gravity & Ball
+    "GRAVITY": 400,  # pixels/s² (acceleration downward)
+    "BALL_RADIUS": 15,  # pixels
+    "BALL_SPEED_X": 200,  # initial horizontal speed (pixels/s)
+    "BALL_SPEED_Y": 0,  # initial vertical speed (starts at rest)
+    "BOUNCE_DAMPING": 0.95,  # energy retention after bounce (0.0-1.0)
 }
