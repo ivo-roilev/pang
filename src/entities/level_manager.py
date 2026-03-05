@@ -75,17 +75,22 @@ class LevelManager:
             ball_size += 1
         
         # Add the main ball
+        config = {
+            "x": CONFIG["FIELD_WIDTH"] // 2,
+            "y": CONFIG["FIELD_HEIGHT"] // 2
+        }
+        
         configurations.append({
             "size_level": ball_size,
             "x": config["x"],
             "y": config["y"],
-            "x_direction": ball_size % 2 # odd = right, even = left
+            "x_direction": ball_size % 2  # odd = right, even = left
         })
 
-        # Add the smaller balls, recursively
+        # Add smaller balls, recursively
         remaining_size = level - (2 ** ball_size)
         if remaining_size > 0:
-            configurations.append(_generate_mathematical_level(this, remaining_size))
+            configurations.extend(self._generate_mathematical_level(remaining_size))
         
         return configurations
     
