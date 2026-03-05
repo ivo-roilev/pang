@@ -4,6 +4,61 @@
 
 Strategic power-up system that enhances player abilities through temporary collectible bonuses. Power-ups drop from destroyed balls and provide tactical advantages while maintaining core gameplay mechanics.
 
+## ADDED Requirements
+
+#### Scenario: Power-Up Entity System
+**Requirement:** Create PowerUp entity with position, type, movement, lifetime, and collection detection.
+
+**Details:**
+- Power-up entity falls with gravity when spawned from ball destruction
+- Player collision triggers collection and immediate effect activation
+- 10-second lifetime with auto-despawn if not collected
+- Visual distinction through different shapes and colors per power-up type
+
+#### Scenario: Power-Up Manager Integration  
+**Requirement:** Manage spawning, collection, and active effects throughout game session.
+
+**Details:**
+- Level-based unlock system with minimum level requirements per power-up type
+- Spawn chance calculation based on current level (15-30% range)
+- Non-stacking rule - only one power-up active at any time
+- Active effect tracking with expiration timers
+
+#### Scenario: Player Enhancement System
+**Requirement:** Handle temporary ability modifications and visual feedback for active power-ups.
+
+**Details:**
+- Seven distinct power-up types with unique gameplay effects
+- 5-second duration for all temporary effects (except permanent anchor rope)
+- Visual feedback through player appearance changes and UI indicators
+- Effect application and removal with proper state management
+
+#### Scenario: Rope System Enhancement
+**Requirement:** Enhance rope system to support multiple simultaneous ropes and special rope types.
+
+**Details:**
+- Multi-rope capability for shooting 2-3 ropes simultaneously
+- Piercing rope that passes through multiple balls without disappearing
+- Anchor rope that attaches to ceiling until ball collision
+- Visual distinction for special rope types through different colors/effects
+
+#### Scenario: Ball System Enhancement
+**Requirement:** Modify ball system to support slow-time and freeze effects.
+
+**Details:**
+- Speed modification system for temporary slow-time effect (25% normal speed)
+- Freeze capability that completely stops ball movement with ice crystal visuals
+- Visual effect rendering for both temporary states
+
+#### Scenario: UI Integration
+**Requirement:** Create visual indicators for active power-ups and remaining duration.
+
+**Details:**
+- Power-up icon display in top-right corner showing current active effect
+- Horizontal duration bar showing remaining time with 3x flicker warning
+- Collection particle burst effect on power-up pickup
+- Clean, minimal UI that doesn't clutter gameplay
+
 ## Entities
 
 ### PowerUp
