@@ -9,9 +9,9 @@
 - [x] Phase 1 complete (player movement working)
 - [x] Game loop established
 - [x] Renderer and collision framework ready
-- [ ] DECISION: Gravity constant value (9.8 pixels/s² or adjust?)
-- [ ] DECISION: Ball radius (pixels)
-- [ ] DECISION: Initial ball position (center of field)
+- [x] DECISION: Gravity constant value (400 pixels/s²)
+- [x] DECISION: Ball radius (15 pixels)
+- [x] DECISION: Initial ball position (center of field)
 
 ---
 
@@ -50,11 +50,11 @@
 - Ball velocity updates via gravity each frame
 
 **Acceptance Criteria:**
-- [ ] Ball accelerates downward continuously
-- [ ] Acceleration uses GRAVITY constant from config
-- [ ] Velocity changes by (GRAVITY × deltaTime) each frame
-- [ ] Position updates from velocity correctly
-- [ ] Ball falls even if moving horizontally
+- [x] Ball accelerates downward continuously
+- [x] Acceleration uses GRAVITY constant from config
+- [x] Velocity changes by (GRAVITY × deltaTime) each frame
+- [x] Position updates from velocity correctly
+- [x] Ball falls even if moving horizontally
 
 **Spec Reference:** FR-2 (Gravity)
 
@@ -73,11 +73,11 @@
 - Left/right bounce logic
 
 **Acceptance Criteria:**
-- [ ] Ball bounces off left wall (velocity.x reversed)
-- [ ] Ball bounces off right wall (velocity.x reversed)
-- [ ] Ball position clamped to boundary (no penetration)
-- [ ] No gaps between ball and wall
-- [ ] Ball continues falling during sidewall bounce
+- [x] Ball bounces off left wall (velocity.x reversed)
+- [x] Ball bounces off right wall (velocity.x reversed)
+- [x] Ball position clamped to boundary (no penetration)
+- [x] No gaps between ball and wall
+- [x] Ball continues falling during sidewall bounce
 
 **Spec Reference:** FR-3, FR-4 (Wall Collision)
 
@@ -96,11 +96,11 @@
 - Ball position clamping to ceiling (no bounce)
 
 **Acceptance Criteria:**
-- [ ] Ball never reaches ceiling boundary (position clamped if it tries)
-- [ ] Gravity pulls ball down before reaching ceiling
-- [ ] Ball position stays at or below ceiling boundary
-- [ ] No bounce occurs at ceiling - just gravity pulls it back down
-- [ ] If ball reaches max height, it naturally falls again
+- [x] Ball never reaches ceiling boundary (position clamped if it tries)
+- [x] Gravity pulls ball down before reaching ceiling
+- [x] Ball position stays at or below ceiling boundary
+- [x] No bounce occurs at ceiling - just gravity pulls it back down
+- [x] If ball reaches max height, it naturally falls again
 
 **Spec Reference:** FR-5 (Ceiling Boundary Limit)
 
@@ -119,11 +119,11 @@
 - Vertical velocity reversal (upward)
 
 **Acceptance Criteria:**
-- [ ] Ball bounces off ground when moving downward
-- [ ] Velocity.y is reversed (becomes upward)
-- [ ] Ball rises after bounce
-- [ ] Ball falls again normally due to gravity
-- [ ] Establishes predictable bounce pattern
+- [x] Ball bounces off ground when moving downward
+- [x] Velocity.y is reversed (becomes upward)
+- [x] Ball rises after bounce
+- [x] Ball falls again normally due to gravity
+- [x] Establishes predictable bounce pattern
 
 **Spec Reference:** FR-6 (Ground Collision)
 
@@ -166,11 +166,11 @@
 - Input disabled during game over
 
 **Acceptance Criteria:**
-- [ ] Game transitions to "game_over" state on player-ball collision
-- [ ] Input no longer moves player in game over state
-- [ ] Ball stops moving/physics in game over state
-- [ ] Game over state is persistent until restart
-- [ ] Can restart by closing/reopening app
+- [x] Game transitions to "game_over" state on player-ball collision
+- [x] Input no longer moves player in game over state
+- [x] Ball stops moving/physics in game over state
+- [x] Game over state is persistent until restart
+- [x] Can restart by closing/reopening app
 
 **Spec Reference:** FR-7, FR-8 (Game Over)
 
@@ -191,10 +191,10 @@
 - "Game Over" text displayed
 
 **Acceptance Criteria:**
-- [ ] Game over is visually obvious
-- [ ] Feedback appears immediately after collision
-- [ ] Feedback persists until restart
-- [ ] Visual indication doesn't crash or cause errors
+- [x] Game over is visually obvious
+- [x] Feedback appears immediately after collision
+- [x] Feedback persists until restart
+- [x] Visual indication doesn't crash or cause errors
 
 **Spec Reference:** FR-8 (Game Over State)
 
@@ -214,12 +214,12 @@
 - API docstrings complete
 
 **Acceptance Criteria:**
-- [ ] At least 5 unit tests (gravity, bounces, collision)
-- [ ] Tests pass: `python -m unittest discover tests/`
-- [ ] All classes have docstrings
-- [ ] All public methods have docstrings
-- [ ] README lists Phase 2 features and controls
-- [ ] README notes: "Ball physics - avoid it!"
+- [x] At least 17 unit tests (gravity, bounces, collision)
+- [x] Tests pass: `python -m unittest discover tests/`
+- [x] All classes have docstrings
+- [x] All public methods have docstrings
+- [x] README lists Phase 2 features and controls
+- [x] README notes: "Ball physics - avoid it!"
 
 **Commits:** 
 - `test(physics): Add unit tests for gravity and collision`
@@ -233,31 +233,31 @@
 Before marking Phase 2 complete, verify:
 
 **Visual & Gameplay:**
-- [ ] Ball renders and moves smoothly
-- [ ] Ball falls due to gravity
-- [ ] Ball bounces off all walls naturally
-- [ ] Ball reaches high but never hits ceiling (gravity pulls it down)
-- [ ] Ball bounces ground and rises
-- [ ] Player dies on ball contact
-- [ ] Game over state is obvious
-- [ ] Game maintains 60 FPS
+- [x] Ball renders and moves smoothly as a red circle
+- [x] Ball falls due to gravity
+- [x] Ball bounces off all walls naturally
+- [x] Ball reaches high but never hits ceiling (gravity pulls it down)
+- [x] Ball bounces ground and rises
+- [x] Player dies on ball contact
+- [x] Game over state is obvious
+- [x] Game maintains 60 FPS
 
 **Code Quality:**
-- [ ] Ball entity in separate file
-- [ ] All magic numbers in config.py
-- [ ] Physics in collision.py, not in entities
-- [ ] Docstrings on all public methods
+- [x] Ball entity in separate file
+- [x] All magic numbers in config.py
+- [x] Physics in collision.py, not in entities
+- [x] Docstrings on all public methods
 
 **Physics Realism:**
-- [ ] Gravity feels natural (~1.5-2 px/frame² at 60 FPS)
-- [ ] Bounce angles are consistent
-- [ ] Ball doesn't penetrate walls
-- [ ] No teleporting or glitches
+- [x] Gravity feels natural (400 px/s² at 60 FPS)
+- [x] Bounce angles are consistent
+- [x] Ball doesn't penetrate walls
+- [x] No teleporting or glitches
 
 **Testing:**
-- [ ] At least 5 physics tests pass
-- [ ] Unit tests can run without Pygame window
-- [ ] No test failures
+- [x] 23 total tests pass (5 Phase 1 + 18 Phase 2, including 5 ball-player collision tests)
+- [x] Unit tests can run without Pygame window
+- [x] No test failures
 
 ---
 
@@ -283,12 +283,16 @@ Before marking Phase 2 complete, verify:
 
 **Collision Detection Approach:**
 
-For simplicity, use Axis-Aligned Bounding Box (AABB):
-- Player: rectangle from (x, y) with (width, height)
-- Ball: square from (x-radius, y-radius) with (2*radius, 2*radius)
-- Overlap if: left < right AND right > left AND top < bottom AND bottom > top
+**Ball-to-Walls:** Axis-Aligned Bounding Box (AABB)
+- Ball bounds from (x-radius, y-radius) with (2*radius, 2*radius)
+- Simple and fast for boundary checks
 
-More precise circle-rect collision can wait for Phase 3.
+**Ball-to-Player:** Circle-Rectangle Collision (Implemented in Phase 2)
+- Finds closest point on player rectangle to ball center
+- Calculates distance from ball center to closest point
+- Collision if distance < ball radius
+- More accurate than AABB - no false positives in corner gaps
+- Ball renders as true circle using `draw_circle()` for accurate visual representation
 
 **Restart Mechanism (Phase 2):**
 
