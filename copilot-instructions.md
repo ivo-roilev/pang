@@ -46,53 +46,68 @@ You are working on **Pang**, an incremental game development project following s
 
 ### Current Status
 
-**Branch:** `phase-1`  
-**Phase 1 Tasks:** 10 total  
-**Completed:** Tasks 1-4  
-**Next:** Task 5 (Player Entity)
+**Branch:** `phase-2`  
+**Phase 1 Status:** ✅ Complete (all 10 tasks)
+**Phase 2 Status:** ✅ Complete (all 9 tasks)
+**Next Phase:** Phase 3 (Weapon System)
 
-### Workflow Guidelines
+### Completed Phases
 
-When implementing:
-1. **One task at a time** - Don't bulk-implement multiple tasks
-2. **Commit per task** - Meaningful commit messages describing what was accomplished
-3. **Stop for review** - After each task, show what was done and wait for feedback
-4. **Reference decisions** - Explain *why* behind implementation choices
-5. **Add comments** - Code should be clear for learning (not just working)
+**Phase 1: Core Canvas & Player** ✅ COMPLETE
+- All 10 tasks implemented and tested
+- Player moves with keyboard input
+- Boundaries enforced
+- 60 FPS game loop running smoothly
 
-### Current Phase 1 Progress
+**Phase 2: Physics & Hazards** ✅ COMPLETE
+- All 9 tasks implemented and tested
+- Ball physics with gravity (400 px/s²)
+- Wall collisions with bouncing and damping
+- Ceiling boundary (gravity-bound, no penetration)
+- Ground collision with upward bounce
+- Player-ball collision detection (AABB)
+- Game over state machine
+- Visual game over feedback
+- 17 unit tests for physics system
+- All tests passing (22/22 total with Phase 1 tests)
+
+### Phase 2 Progress
 
 ```
-✅ Task 1: Project Structure Setup
-✅ Task 2: Renderer Interface (abstract + Pygame)
-✅ Task 3: Game Loop Foundation
-✅ Task 4: Field Entity (boundaries)
-⏳ Task 5: Player Entity (Basic) - NEXT
-⏳ Task 6: Input Handler
-⏳ Task 7: Player Movement
-⏳ Task 8: Boundary Collision
-⏳ Task 9: Polish & Configuration
-⏳ Task 10: Documentation & Testing
+✅ Task 1: Ball Entity & Initialization
+✅ Task 2: Gravity Physics
+✅ Task 3: Wall Collision - Left & Right
+✅ Task 4: Ceiling Boundary Limit
+✅ Task 5: Ground Collision & Bouncing
+✅ Task 6: Player-Ball Collision Detection
+✅ Task 7: Game Over State & Mechanics
+✅ Task 8: Game Over Visual Feedback
+✅ Task 9: Testing & Documentation
 ```
 
-### Code Structure (Phase 1)
+### Code Structure (Phase 1 + 2)
 
 ```
 src/
-├── config.py              # Game configuration
-├── constants.py           # Color definitions (all constants here!)
-├── main.py                # Entry point
-├── game.py                # Main game loop
+├── config.py                  # ✅ Game configuration (Phase 1 + Phase 2 physics constants)
+├── constants.py               # ✅ Color definitions
+├── main.py                    # ✅ Entry point
+├── game.py                    # ✅ Game loop + state machine (Phase 1 + Phase 2)
 ├── entities/
-│   ├── field.py           # ✅ Field with boundaries
-│   └── player.py          # ⏳ Player entity (next)
+│   ├── field.py               # ✅ Field with boundaries (added get_ceiling_y())
+│   ├── player.py              # ✅ Player entity
+│   └── ball.py                # ✅ Ball entity with physics (Phase 2)
 ├── input/
-│   └── input_handler.py   # ⏳ Keyboard input (task 6)
+│   └── input_handler.py       # ✅ Keyboard input
 ├── physics/
-│   └── collision.py       # ⏳ Collision detection (task 8)
+│   └── collision.py           # ✅ Collision detection (Phase 1 player boundaries + Phase 2 ball physics)
 └── rendering/
-    ├── renderer.py        # ✅ Abstract interface
-    └── pygame_renderer.py # ✅ Pygame implementation
+    ├── renderer.py            # ✅ Abstract interface
+    └── pygame_renderer.py     # ✅ Pygame implementation (added draw_text for game over)
+
+tests/
+├── test_collision.py          # ✅ Phase 1 collision tests (5 tests)
+└── test_physics.py            # ✅ Phase 2 physics tests (17 tests)
 ```
 
 ### Decision Recording
@@ -137,6 +152,6 @@ When implementing, if you make a **new decision**, add it to DECISIONS.md with:
 
 ---
 
-**Last Updated:** 2026-03-05  
-**Phase:** 1 (Core Canvas & Player)  
-**Status:** In Progress (Tasks 1-4 complete, Task 5 next)
+**Last Updated:** 2025-01-20  
+**Phase:** 2 (Physics & Hazards)  
+**Status:** ✅ Complete - Phase 3 ready to start

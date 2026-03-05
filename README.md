@@ -1,13 +1,13 @@
-# Pang Game - Phase 1: Core Canvas & Player
+# Pang Game - Phase 2: Physics & Hazards
 
 An incremental game development project following learning principles and spec-driven development.
 
 ## Current Status
 
-**Phase:** 1 of 7 (Core Canvas & Player)  
+**Phase:** 2 of 7 (Physics & Hazards)  
 **Status:** ✅ Complete
 
-### Phase 1 Features
+### Phase 1 Features (Completed)
 - ✅ Static game field with boundaries (walls, ceiling, ground)
 - ✅ Player character representation (blue rectangle)
 - ✅ Keyboard controls (arrow keys or WASD)
@@ -15,13 +15,24 @@ An incremental game development project following learning principles and spec-d
 - ✅ Boundary collision detection (player cannot exit field)
 - ✅ 60 FPS game loop with frame-independent movement
 
+### Phase 2 Features
+- ✅ Ball physics hazard entity (red rectangle)
+- ✅ Gravity effect (400 px/s² downward acceleration)
+- ✅ Ball bouncing off walls with energy damping
+- ✅ Ceiling boundary limit (ball never reaches ceiling - gravity pulls it down first)
+- ✅ Ground collision with upward bounce
+- ✅ Player-ball collision detection (AABB method)
+- ✅ Game over state machine (playing vs. game over)
+- ✅ Game over visual feedback ("GAME OVER" text)
+- ✅ Physics pauses when game ends (no input processing)
+- ✅ **⚠️ WARNING:** Touching the red ball ends the game!
+
 ### Upcoming Phases
-- Phase 2: Balloons (AI-controlled targets)
-- Phase 3: Weapon System
-- Phase 4: Collision & Destruction
-- Phase 5: Multi-level & Variants
-- Phase 6: Polish & Juice
-- Phase 7: Scoring & Progression
+- Phase 3: Weapon System (player can shoot to destroy balls)
+- Phase 4: Collision & Destruction (ball destruction mechanics)
+- Phase 5: Multi-level & Variants (level progression)
+- Phase 6: Polish & Juice (visual effects, animations)
+- Phase 7: Scoring & Progression (scoring system, difficulty)
 
 ---
 
@@ -53,12 +64,18 @@ cd src
 python main.py
 ```
 
-The game window will open showing an 800x600 field with the player character.
+The game window will open showing an 800x600 field with the player character and a falling ball.
 
 ### Controls:
 - **Left Arrow** or **A** - Move player left
 - **Right Arrow** or **D** - Move player right
 - **Close Window** or **Alt+F4** - Exit game
+
+### Objective:
+- Move the player (blue rectangle) to avoid the red ball
+- The ball falls due to gravity and bounces off walls and ground
+- The ball will never reach the ceiling (gravity prevents it)
+- **If the ball touches the player, the game ends**
 
 ---
 
@@ -68,13 +85,13 @@ The game window will open showing an 800x600 field with the player character.
 ```
 pang/
 ├── src/
-│   ├── entities/         # Game entities (Field, Player)
+│   ├── entities/         # Game entities (Field, Player, Ball)
 │   ├── input/            # Input handling (keyboard)
-│   ├── physics/          # Collision detection
+│   ├── physics/          # Collision detection and response
 │   ├── rendering/        # Platform-agnostic rendering
 │   ├── config.py         # Game configuration
 │   ├── constants.py      # Color definitions
-│   ├── game.py           # Main game loop
+│   ├── game.py           # Main game loop and state machine
 │   └── main.py           # Entry point
 ├── tests/                # Unit tests
 ├── openspec/             # OpenSpec artifacts (specs, design, tasks)
@@ -86,17 +103,47 @@ pang/
 python -m unittest discover tests/
 ```
 
-All tests should pass (5/5).
+All tests should pass (22/22 - 5 Phase 1 collision tests + 17 Phase 2 physics tests).
 
 ### Configuration
 Game parameters can be tuned in `src/config.py`:
+
+**Display & Gameplay:**
 - `FIELD_WIDTH`: Width of game field (default: 800)
 - `FIELD_HEIGHT`: Height of game field (default: 600)
 - `WALL_THICKNESS`: Thickness of boundaries (default: 10)
+- `TARGET_FPS`: Target frame rate (default: 60)
+
+**Player:**
 - `PLAYER_WIDTH`: Player width (default: 40)
 - `PLAYER_HEIGHT`: Player height (default: 60)
 - `PLAYER_SPEED`: Movement speed in pixels per second (default: 300)
-- `TARGET_FPS`: Target frame rate (default: 60)
+
+**Physics (Phase 2):**
+- `GRAVITY`: Gravitational acceleration (default: 400 px/s²)
+- `BALL_RADIUS`: Ball size in pixels (default: 15)
+- `BALL_SPEED_X`: Initial horizontal velocity (default: 200 px/s)
+- `BALL_SPEED_Y`: Initial vertical velocity (default: 0 px/s - starts at rest, gravity takes over)
+- `BOUNCE_DAMPING`: Energy retention on bounce (default: 0.95 - 5% energy loss per collision)
+
+### Physics System
+
+**Gravity Model:**
+- Ball accelerates downward at 400 px/s²
+- Velocity increases continuously: `v = v + gravity * deltaTime`
+- Position updates from velocity ensuring smooth motion
+
+**Collision Response:**
+- **Left/Right Walls:** Ball reverses horizontal velocity and bounces back with damping
+- **Ceiling:** Ball position is clamped (no bounce) - gravity pulls it down before reaching physical boundary
+- **Ground:** Ball reverses vertical velocity and bounces upward with damping
+- All wall collisions apply 95% damping (0.95x of previous speed)
+
+**Collision Detection:**
+- AABB (Axis-Aligned Bounding Box) method for all collisions
+- Ball bounds calculated from center position ± radius
+- Player is a rectangle defined by position and dimensions
+
 
 Colors can be customized in `src/constants.py`.
 
