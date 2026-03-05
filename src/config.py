@@ -65,21 +65,29 @@ CONFIG = {
     "SHAKE_DURATION": 0.3,  # Shake duration in seconds
     
     # Phase 6 - Particle System
-    "POP_PARTICLE_COUNT": 10,
-    "POP_PARTICLE_SPEED_MIN": 50,
-    "POP_PARTICLE_SPEED_MAX": 150,
-    "POP_PARTICLE_LIFETIME": 0.4,
-    "POP_PARTICLE_RADIUS": 2,
-    "POP_PARTICLE_GRAVITY": 200,
-    "MAX_PARTICLES": 200,
+    "POP_PARTICLE_COUNT": 20, # More particles for stronger burst effect
+    "POP_PARTICLE_SPEED_MIN": 100,
+    "POP_PARTICLE_SPEED_MAX": 300,
+    "POP_PARTICLE_LIFETIME": 0.3, # Shorter lifetime for quick flash
+    "POP_PARTICLE_RADIUS": 3, # Slightly larger for visibility in burst
+    "POP_PARTICLE_GRAVITY": 400, # Stronger gravity for defined arc
+    "MAX_PARTICLES": 1000, # Increased cap for more impressive effects
     
-    # Phase 6 - Confetti System
-    "CONFETTI_RATE": 30,
-    "CONFETTI_COLORS": [(255, 215, 0), (255, 255, 0), (50, 205, 50)],  # Gold, yellow, lime green
-    "CONFETTI_SPEED_MIN": 80,
-    "CONFETTI_SPEED_MAX": 160,
-    "CONFETTI_WOBBLE": 30,
-    "CONFETTI_LIFETIME": 3.0,
-    "CONFETTI_RADIUS": 3,
-    "CONFETTI_GRAVITY": 50,
+    # Phase 6 - Confetti System (now more like fireworks)
+    "CONFETTI_RATE": 60,  # Lower rate for individual bursts rather than continuous stream
+    "CONFETTI_COLORS": [
+        (255, 0, 0),     # Red
+        (255, 165, 0),   # Orange
+        (255, 255, 0),   # Yellow
+        (0, 255, 0),     # Green
+        (0, 0, 255),     # Blue
+        (75, 0, 130),    # Indigo
+        (128, 0, 128)    # Violet
+    ],  # Brighter, more firework-like colors
+    "CONFETTI_SPEED_MIN": 100,   # Faster initial speed for explosive look
+    "CONFETTI_SPEED_MAX": 250,   # Even faster maximum for quick burst
+    "CONFETTI_WOBBLE": 120,      # More wobble for chaotic, explosive spread
+    "CONFETTI_LIFETIME": 1.5,   # Much shorter lifetime for quick disappearance
+    "CONFETTI_RADIUS": 3,       # Smaller particles for firework-like sparkle
+    "CONFETTI_GRAVITY": 150,     # Stronger gravity to bring them down faster
 }

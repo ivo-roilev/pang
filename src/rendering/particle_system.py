@@ -203,15 +203,32 @@ class ParticleSystem:
         
         # Spawn particles
         for _ in range(count):
-            # Random position across the top
+            # Random position within the burst area
             x = random.uniform(field_left, field_right)
             y = ceiling_y
             
-            # Downward velocity with random speed
-            vy = -random.uniform(speed_min, speed_max)  # Negative because Y increases downward
+            # Create explosion pattern: particles go in all directions
+            # Most go downward (60%), some upward (20%), some sideways (20%)
+            direction_choice = random.random()
             
-            # Slight horizontal wobble
-            vx = random.uniform(-wobble, wobble)
+            if direction_choice < 0.6:  # 60% go downward
+                angle = random.uniform(-45, 45)  # -45° to +45° (downward cone)
+            elif direction_choice < 0.8:  # 20% go upward
+                angle = random.uniform(135, 225)  # 135° to 225° (upward cone)
+            else:  # 20% go sideways
+                if random.random() < 0.5:
+                    angle = random.uniform(-135, -45)  # Leftward
+                else:
+                    angle = random.uniform(45, 135)  # Rightward
+            
+            # Convert angle to velocity components
+            speed = random.uniform(speed_min, speed_max)
+            vx = speed * math.cos(math.radians(angle))
+            vy = speed * math.sin(math.radians(angle))
+            
+            # Add extra wobble for more chaotic movement
+            vx += random.uniform(-wobble/2, wobble/2)
+            vy += random.uniform(-wobble/2, wobble/2)
             
             # Random color from list
             color = random.choice(colors)

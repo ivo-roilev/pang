@@ -4,6 +4,7 @@ Game class - Main orchestration for the game loop.
 
 import pygame
 import time
+import random
 from rendering.pygame_renderer import PygameRenderer
 from input.input_handler import InputHandler
 from entities.field import Field
@@ -249,7 +250,7 @@ class Game:
         
         elif self.state == "level_complete_pause":
             # Phase 5: Update level complete pause
-            self.update_level_complete_pause()
+            self.update_level_complete_pause(delta_time)
 
     def render(self):
         """Render game state."""
@@ -314,6 +315,23 @@ class Game:
         """Start the pause after level completion."""
         self.state = "level_complete_pause"
         self.level_complete_start_time = time.time()
+        
+        # Phase 6: Spawn initial firework bursts for immediate celebration
+        for _ in range(5):  # 5 initial burst points
+            burst_x = random.uniform(150, CONFIG["FIELD_WIDTH"] - 150)
+            self.particle_system.spawn_confetti(
+                field_left=burst_x - 30,  # Tight burst area
+                field_right=burst_x + 30,
+                ceiling_y=random.uniform(30, 120),  # Random heights
+                count=20,  # Particles per burst
+                colors=CONFIG["CONFETTI_COLORS"],
+                speed_min=CONFIG["CONFETTI_SPEED_MIN"],
+                speed_max=CONFIG["CONFETTI_SPEED_MAX"],
+                wobble=CONFIG["CONFETTI_WOBBLE"],
+                lifetime=CONFIG["CONFETTI_LIFETIME"],
+                radius=CONFIG["CONFETTI_RADIUS"],
+                gravity=CONFIG["CONFETTI_GRAVITY"]
+            )
     
     def update_initial_welcome(self):
         """Update initial welcome sequence."""
@@ -349,7 +367,7 @@ class Game:
             # Countdown finished, start playing
             self.start_playing_level()
     
-    def update_level_complete_pause(self):
+    def update_level_complete_pause(self, delta_time):
         """Update level complete pause state."""
         if self.state != "level_complete_pause":
             return
@@ -357,22 +375,25 @@ class Game:
         current_time = time.time()
         elapsed = current_time - self.level_complete_start_time
         
-        # Phase 6: Spawn confetti during celebration
-        confetti_to_spawn = int(CONFIG["CONFETTI_RATE"] * (current_time - self.last_time))
-        if confetti_to_spawn > 0:
-            self.particle_system.spawn_confetti(
-                field_left=self.field.get_left_boundary(),
-                field_right=self.field.get_right_boundary(),
-                ceiling_y=self.field.get_ceiling_y(),
-                count=confetti_to_spawn,
-                colors=CONFIG["CONFETTI_COLORS"],
-                speed_min=CONFIG["CONFETTI_SPEED_MIN"],
-                speed_max=CONFIG["CONFETTI_SPEED_MAX"],
-                wobble=CONFIG["CONFETTI_WOBBLE"],
-                lifetime=CONFIG["CONFETTI_LIFETIME"],
-                radius=CONFIG["CONFETTI_RADIUS"],
-                gravity=CONFIG["CONFETTI_GRAVITY"]
-            )
+        # Phase 6: Create firework bursts instead of continuous stream
+        # Spawn bursts every 0.3 seconds for firework effect
+        if int(elapsed * 3.33) > int((elapsed - delta_time) * 3.33):  # Trigger every ~0.3s
+            burst_count = 15  # Particles per burst
+            for _ in range(3):  # Multiple burst points
+                burst_x = random.uniform(100, CONFIG["FIELD_WIDTH"] - 100)  # Random position
+                self.particle_system.spawn_confetti(
+                    field_left=burst_x - 50,  # Small area around burst point
+                    field_right=burst_x + 50,
+                    ceiling_y=random.uniform(50, 150),  # Random height
+                    count=burst_count,
+                    colors=CONFIG["CONFETTI_COLORS"],
+                    speed_min=CONFIG["CONFETTI_SPEED_MIN"],
+                    speed_max=CONFIG["CONFETTI_SPEED_MAX"],
+                    wobble=CONFIG["CONFETTI_WOBBLE"],
+                    lifetime=CONFIG["CONFETTI_LIFETIME"],
+                    radius=CONFIG["CONFETTI_RADIUS"],
+                    gravity=CONFIG["CONFETTI_GRAVITY"]
+                )
         
         # Wait for victory message duration
         if elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
