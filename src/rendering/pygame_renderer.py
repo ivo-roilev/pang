@@ -30,6 +30,9 @@ class PygameRenderer(Renderer):
         self._font_cache = {}
         # Performance: cache resolved color tuples to avoid dict lookups every draw call
         self._color_cache = {}
+        # Camera offset for shake effects
+        self._offset_x = 0
+        self._offset_y = 0
     
     def _resolve_color(self, color):
         """
@@ -77,6 +80,9 @@ class PygameRenderer(Renderer):
             color: Color name (string) or RGB tuple
         """
         color = self._resolve_color(color)
+        # Apply camera offset
+        x += self._offset_x
+        y += self._offset_y
         pygame.draw.rect(self.display, color, (x, y, width, height))
     
     def draw_circle(self, x, y, radius, color):
@@ -90,6 +96,9 @@ class PygameRenderer(Renderer):
             color: Color name (string) or RGB tuple
         """
         color = self._resolve_color(color)
+        # Apply camera offset
+        x += self._offset_x
+        y += self._offset_y
         pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius))
     
     def draw_line(self, x1, y1, x2, y2, color, width=1):
@@ -105,6 +114,11 @@ class PygameRenderer(Renderer):
             width: Line width in pixels
         """
         color = self._resolve_color(color)
+        # Apply camera offset
+        x1 += self._offset_x
+        y1 += self._offset_y
+        x2 += self._offset_x
+        y2 += self._offset_y
         pygame.draw.line(self.display, color, (int(x1), int(y1)), (int(x2), int(y2)), int(width))
 
     def draw_text(self, text, x, y, color="white", size=36):
@@ -134,3 +148,19 @@ class PygameRenderer(Renderer):
             if event.type == pygame.QUIT:
                 return True
         return False
+
+    def set_offset(self, x, y):
+        """
+        Set rendering offset for camera shake effects.
+        
+        Args:
+            x: Horizontal offset in pixels
+            y: Vertical offset in pixels
+        """
+        self._offset_x = x
+        self._offset_y = y
+
+    def reset_offset(self):
+        """Reset rendering offset to (0, 0)."""
+        self._offset_x = 0
+        self._offset_y = 0

@@ -65,3 +65,19 @@ class Renderer(ABC):
     def should_quit(self):
         """Check if the renderer window should close."""
         pass
+
+    @abstractmethod
+    def set_offset(self, x, y):
+        """
+        Set rendering offset for camera shake effects.
+        
+        Args:
+            x: Horizontal offset in pixels
+            y: Vertical offset in pixels
+        """
+        pass
+
+    @abstractmethod
+    def reset_offset(self):
+        """Reset rendering offset to (0, 0)."""
+        pass

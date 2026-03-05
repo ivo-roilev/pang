@@ -13,6 +13,8 @@ from entities.rope import Rope
 from entities.ball_manager import BallManager
 from entities.level_manager import LevelManager
 from physics.collision import Collision
+from rendering.camera import Camera
+from rendering.particle_system import ParticleSystem
 from config import CONFIG
 
 
@@ -32,6 +34,10 @@ class Game:
         self.state = "initial_welcome"  # Phase 5: Start with welcome screen
         self.last_time = 0
         self.running = True
+        
+        # Phase 6: Visual effects systems
+        self.camera = None
+        self.particle_system = None
         
         # Phase 5: Countdown system
         self.welcome_start_time = 0
@@ -71,6 +77,10 @@ class Game:
         # Phase 5: Initialize LevelManager and BallManager
         self.level_manager = LevelManager()
         self.ball_manager = BallManager()
+        
+        # Phase 6: Initialize visual effects systems
+        self.camera = Camera()
+        self.particle_system = ParticleSystem(max_particles=CONFIG["MAX_PARTICLES"])
         
         # Start with initial welcome screen
         self.start_initial_welcome()
@@ -118,6 +128,20 @@ class Game:
 
     def handle_rope_ball_collision_with_ball(self, hit_ball):
         """Handle rope-ball collision by splitting the specific ball."""
+        # Phase 6: Spawn particle burst at ball position with its color
+        ball_color = hit_ball.get_color()
+        self.particle_system.spawn_burst(
+            x=hit_ball.position["x"],
+            y=hit_ball.position["y"],
+            color=ball_color,
+            count=CONFIG["POP_PARTICLE_COUNT"],
+            speed_min=CONFIG["POP_PARTICLE_SPEED_MIN"],
+            speed_max=CONFIG["POP_PARTICLE_SPEED_MAX"],
+            lifetime=CONFIG["POP_PARTICLE_LIFETIME"],
+            radius=CONFIG["POP_PARTICLE_RADIUS"],
+            gravity=CONFIG["POP_PARTICLE_GRAVITY"]
+        )
+        
         # Split the ball through BallManager
         self.ball_manager.split_ball(hit_ball)
         
@@ -162,6 +186,10 @@ class Game:
 
     def update(self, delta_time):
         """Update game state."""
+        # Phase 6: Update camera and particle system every frame
+        self.camera.update(delta_time)
+        self.particle_system.update(delta_time)
+        
         if self.state == "playing":
             # Only update input and player during playing state
             self.input_handler.update()
@@ -202,6 +230,8 @@ class Game:
             # Check for player-ball collisions (game over condition - loss)
             for ball in self.ball_manager.get_all_balls():
                 if Collision.check_player_ball_collision(self.player, ball):
+                    # Phase 6: Trigger camera shake before game over
+                    self.camera.start_shake(CONFIG["SHAKE_INTENSITY"], CONFIG["SHAKE_DURATION"])
                     self.state = "game_over"
                     break
             
@@ -224,6 +254,11 @@ class Game:
     def render(self):
         """Render game state."""
         self.renderer.clear()
+        
+        # Phase 6: Apply camera offset for entity rendering
+        offset_x, offset_y = self.camera.get_offset()
+        self.renderer.set_offset(offset_x, offset_y)
+        
         self.field.render(self.renderer)
         # Render all balls through BallManager
         self.ball_manager.render_all(self.renderer)
@@ -234,6 +269,12 @@ class Game:
 
         # Render player after rope so player appears on top.
         self.player.render(self.renderer)
+        
+        # Phase 6: Reset camera offset before particles and text
+        self.renderer.reset_offset()
+        
+        # Phase 6: Render particles (not affected by camera shake)
+        self.particle_system.render(self.renderer)
         
         # Phase 5: Render state-specific overlays
         if self.state == "initial_welcome":
@@ -315,6 +356,23 @@ class Game:
         
         current_time = time.time()
         elapsed = current_time - self.level_complete_start_time
+        
+        # Phase 6: Spawn confetti during celebration
+        confetti_to_spawn = int(CONFIG["CONFETTI_RATE"] * (current_time - self.last_time))
+        if confetti_to_spawn > 0:
+            self.particle_system.spawn_confetti(
+                field_left=self.field.get_left_boundary(),
+                field_right=self.field.get_right_boundary(),
+                ceiling_y=self.field.get_ceiling_y(),
+                count=confetti_to_spawn,
+                colors=CONFIG["CONFETTI_COLORS"],
+                speed_min=CONFIG["CONFETTI_SPEED_MIN"],
+                speed_max=CONFIG["CONFETTI_SPEED_MAX"],
+                wobble=CONFIG["CONFETTI_WOBBLE"],
+                lifetime=CONFIG["CONFETTI_LIFETIME"],
+                radius=CONFIG["CONFETTI_RADIUS"],
+                gravity=CONFIG["CONFETTI_GRAVITY"]
+            )
         
         # Wait for victory message duration
         if elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:

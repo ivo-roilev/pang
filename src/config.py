@@ -50,4 +50,36 @@ CONFIG = {
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)
     "ROPE_COLOR": "yellow",  # rope appearance color
+    
+    # Phase 6 - Ball Color Gradient
+    "BALL_COLORS": [
+        (255, 180, 180),  # Light pink (size level 1)
+        (255, 100, 100),  # Salmon (size level 2)
+        (255, 50, 50),    # Bright red (size level 3)
+        (200, 0, 0),      # Deep red (size level 4)
+        (140, 0, 0),      # Dark crimson (size level 5+)
+    ],
+    
+    # Phase 6 - Camera Shake
+    "SHAKE_INTENSITY": 6,    # Maximum displacement in pixels
+    "SHAKE_DURATION": 0.3,  # Shake duration in seconds
+    
+    # Phase 6 - Particle System
+    "POP_PARTICLE_COUNT": 10,
+    "POP_PARTICLE_SPEED_MIN": 50,
+    "POP_PARTICLE_SPEED_MAX": 150,
+    "POP_PARTICLE_LIFETIME": 0.4,
+    "POP_PARTICLE_RADIUS": 2,
+    "POP_PARTICLE_GRAVITY": 200,
+    "MAX_PARTICLES": 200,
+    
+    # Phase 6 - Confetti System
+    "CONFETTI_RATE": 30,
+    "CONFETTI_COLORS": [(255, 215, 0), (255, 255, 0), (50, 205, 50)],  # Gold, yellow, lime green
+    "CONFETTI_SPEED_MIN": 80,
+    "CONFETTI_SPEED_MAX": 160,
+    "CONFETTI_WOBBLE": 30,
+    "CONFETTI_LIFETIME": 3.0,
+    "CONFETTI_RADIUS": 3,
+    "CONFETTI_GRAVITY": 50,
 }

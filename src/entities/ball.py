@@ -62,16 +62,17 @@ class Ball:
     
     def render(self, renderer):
         """
-        Render the ball as a red circle.
+        Render the ball as a colored circle based on size level.
         
         Args:
             renderer: Renderer instance to draw with
         """
+        color = self.get_color()
         renderer.draw_circle(
             self.position["x"],
             self.position["y"],
             self.radius,
-            "red"
+            color
         )
     
     def get_bounds(self):
@@ -114,3 +115,15 @@ class Ball:
             Ball(x, y, next_size, x_direction=-1),
             Ball(x, y, next_size, x_direction=1),
         ]
+    
+    def get_color(self):
+        """
+        Get the color for this ball based on its size level.
+        
+        Returns:
+            tuple: RGB color tuple
+        """
+        colors = CONFIG["BALL_COLORS"]
+        # Cap at the last color for sizes beyond the list
+        color_index = min(self.size_level - 1, len(colors) - 1)
+        return colors[color_index]

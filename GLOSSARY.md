@@ -38,6 +38,24 @@ When two things touch. If the player touches the ball, that's a collision that c
 ### Rope (Phase 3+)
 A weapon the player shoots upward to destroy balls. The rope is anchored at ground level and starts with an initial length equal to the player's height (as if shooting from the player's head but tied to the ground). The rope extends upward at constant speed until it reaches the ceiling. When the rope touches a ball, both rope and ball disappear immediately.
 
+### Ball Color Gradient (Phase 6)
+Balls display different shades of red based on their size level. Smaller balls are light pink (less threatening) while larger balls are dark crimson (more dangerous). This helps players instantly assess threat levels.
+
+### Camera Shake (Phase 6)
+A visual effect where the screen shakes briefly when the player dies. Makes the game over moment feel more impactful and dramatic.
+
+### Particle (Phase 6)
+Small visual elements that appear for a short time and then disappear. Used for effects like ball pops (burst of colored particles) and confetti (falling celebration particles). Particles are purely visual and don't affect gameplay.
+
+### Pop Effect / Ball Pop (Phase 6)
+When a ball is destroyed by a rope, it creates a burst of small particles that fly outward in all directions and quickly fade away. The particles match the ball's color.
+
+### Confetti (Phase 6)
+Colorful particles that fall from the top of the screen during level completion celebrations. Creates a festive, victorious atmosphere.
+
+### Juice (Phase 6)
+Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other visual enhancements that make the game feel more alive and responsive.
+
 ---
 
 ## Future Game Terms (Planned for Later Phases)

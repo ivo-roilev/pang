@@ -328,6 +328,97 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 
 ---
 
+## Visual Effects Terms (Phase 6+)
+
+### Particle System
+**Definition:** Manager class for creating, updating, and rendering visual-only particles that appear briefly and disappear.  
+**Context:** Used for ball pop effects and confetti celebrations; particles have no collision or gameplay impact.  
+**Implementation:** `ParticleSystem` class manages list of `Particle` objects with physics simulation (position, velocity, gravity, aging).  
+**Synonyms:** Visual effects system, Particle manager, Effects engine  
+**Example:** "Particle system spawns 10 particles when ball is destroyed by rope."  
+**Related Terms:** [[Particle]], [[Camera]], [[Visual Effects]]
+
+### Particle
+**Definition:** Small visual element with position, velocity, and lifetime that appears briefly and fades away.  
+**Context:** Individual particle objects managed by ParticleSystem; used for pop effects and confetti.  
+**Properties:** Position (x, y), velocity (vx, vy), color, radius, lifetime, age, gravity  
+**Behavior:** Updates position each frame, ages linearly, shrinks to zero radius, removed when dead  
+**Synonyms:** Visual particle, Effect particle, Sprite particle  
+**Example:** "Particle flies outward from ball pop position and fades over 0.4 seconds."  
+**Related Terms:** [[Particle System]], [[Pop Effect]], [[Confetti]]
+
+### Camera
+**Definition:** System that provides screen offset for visual effects like screen shake.  
+**Context:** Generates (x, y) offset values applied to rendering coordinates for shake effects.  
+**Implementation:** `Camera` class with `start_shake()`, `update()`, and `get_offset()` methods using linear decay.  
+**Synonyms:** Camera system, Screen shake system, View offset system  
+**Example:** "Camera starts shake when player dies, providing (6px, 6px) random offset."  
+**Related Terms:** [[Camera Shake]], [[Renderer Offset]]
+
+### Camera Shake
+**Definition:** Visual effect where screen randomly displaces within intensity bounds for a duration, then linearly decays to rest.  
+**Context:** Triggered on player death to make game over moment feel impactful.  
+**Algorithm:** Random offset within current intensity, intensity decreases linearly over duration.  
+**Parameters:** Intensity (6px max), Duration (0.3s), Linear decay  
+**Synonyms:** Screen shake, View shake, Impact shake  
+**Example:** "Camera shake with 6px intensity for 0.3s when player touches ball."  
+**Related Terms:** [[Camera]], [[Visual Effects]]
+
+### Renderer Offset
+**Definition:** Coordinate translation applied to all drawing operations to implement camera effects.  
+**Context:** Abstract methods `set_offset(x, y)` and `reset_offset()` added to Renderer interface.  
+**Implementation:** PygameRenderer stores offset and adds to draw_rect, draw_circle, draw_line coordinates.  
+**Synonyms:** Draw offset, Coordinate offset, View translation  
+**Example:** "Renderer offset of (3, -2) shifts all entity rendering right 3px and up 2px."  
+**Related Terms:** [[Camera]], [[Renderer]], [[Camera Shake]]
+
+### Ball Color Gradient
+**Definition:** Size-based color system where balls display different red shades based on size level.  
+**Context:** Visual threat assessment - smaller balls are lighter (less dangerous), larger balls are darker (more dangerous).  
+**Implementation:** `CONFIG["BALL_COLORS"]` list indexed by size level, capped at last entry for large sizes.  
+**Color Progression:** Light pink → Salmon → Bright red → Deep red → Dark crimson  
+**Synonyms:** Size-based coloring, Threat coloring, Visual difficulty indicator  
+**Example:** "Size 1 balls render as light pink, size 5+ balls as dark crimson."  
+**Related Terms:** [[Ball]], [[Size Level]], [[Visual Feedback]]
+
+### Pop Effect / Ball Pop
+**Definition:** Particle burst effect triggered when ball is destroyed by rope collision.  
+**Context:** Creates satisfying visual feedback with particles matching ball's color flying outward.  
+**Implementation:** `ParticleSystem.spawn_burst()` called in `handle_rope_ball_collision_with_ball()`.  
+**Parameters:** 10 particles, random velocities 50-150 px/s, 0.4s lifetime, 2px radius, 200 px/s² gravity  
+**Synonyms:** Destruction effect, Ball destruction, Hit effect  
+**Example:** "Pop effect spawns 10 red particles when medium ball is destroyed."  
+**Related Terms:** [[Particle System]], [[Particle]], [[Rope Ball Collision]]
+
+### Confetti
+**Definition:** Celebration particles that fall from screen top during level completion victory state.  
+**Context:** Creates festive atmosphere; particles spawn continuously across field width during celebration.  
+**Implementation:** `ParticleSystem.spawn_confetti()` called each frame during `level_complete_pause`.  
+**Parameters:** 30 particles/second, gold/yellow/lime colors, downward drift with wobble, 3s lifetime  
+**Synonyms:** Victory particles, Celebration effects, Festive particles  
+**Example:** "Confetti particles rain down during 2-second level complete celebration."  
+**Related Terms:** [[Particle System]], [[Particle]], [[Level Complete Pause]]
+
+### Visual Effects / Juice
+**Definition:** Game developer term for visual polish and satisfying feedback that makes game feel alive and responsive.  
+**Context:** Encompasses particle effects, camera shake, color gradients, and other enhancements.  
+**Purpose:** Improves game feel, provides feedback, makes interactions satisfying.  
+**Components:** Particle bursts, screen shake, color coding, animated transitions  
+**Synonyms:** Game juice, Visual polish, Feedback effects, Game feel  
+**Example:** "Juice includes ball pop particles, camera shake on death, and color-coded threat levels."  
+**Related Terms:** [[Particle System]], [[Camera Shake]], [[Visual Feedback]]
+
+### Visual Feedback
+**Definition:** Visual cues that communicate game state and player actions to enhance understanding and satisfaction.  
+**Context:** Includes color gradients (threat level), particles (destruction), shake (impact), confetti (victory).  
+**Purpose:** Makes game state instantly readable, actions feel impactful, victories celebratory.  
+**Types:** Color coding, particle effects, screen effects, animated transitions  
+**Synonyms:** Game feedback, Visual communication, Player feedback  
+**Example:** "Visual feedback system uses red gradient for ball threat levels."  
+**Related Terms:** [[Visual Effects]], [[Ball Color Gradient]], [[Pop Effect]]
+
+---
+
 ## Level Management Terms (Phase 5+)
 
 ### Level Manager (Phase 5+)
