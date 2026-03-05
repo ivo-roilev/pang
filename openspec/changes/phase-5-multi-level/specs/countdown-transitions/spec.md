@@ -63,11 +63,11 @@ The system SHALL integrate countdown transitions with level completion detection
 - **THEN** transition maintains game state consistency
 
 ### Requirement: Countdown Display Positioning
-The system SHALL display countdown messages prominently and centered for maximum visibility.
+The system SHALL display countdown messages prominently and centered using the same positioning as GAME OVER message.
 
 #### Scenario: Countdown text positioning
 - **WHEN** countdown numbers display
-- **THEN** text is centered horizontally and vertically in playfield
+- **THEN** text is centered horizontally and vertically in playfield using GAME OVER message positioning
 
 #### Scenario: Text visibility
 - **WHEN** countdown is active
@@ -75,4 +75,19 @@ The system SHALL display countdown messages prominently and centered for maximum
 
 #### Scenario: Display consistency
 - **WHEN** showing different countdown messages
-- **THEN** all countdown text uses consistent styling and positioning
+- **THEN** all countdown text uses consistent styling and positioning matching GAME OVER message
+
+### Requirement: Game Movement Pause During Countdown
+The system SHALL pause all game movement during countdown sequences and resume only after all text disappears.
+
+#### Scenario: Movement pause during countdown
+- **WHEN** countdown is active
+- **THEN** all balls and player movement are paused
+
+#### Scenario: Movement pause during start message
+- **WHEN** "Start" message is displayed
+- **THEN** all game movement remains paused
+
+#### Scenario: Movement resume after countdown
+- **WHEN** countdown and start sequence complete
+- **THEN** game movement resumes and gameplay begins

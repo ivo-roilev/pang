@@ -333,17 +333,17 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 ### Level Manager (Phase 5+)
 **Definition:** Component responsible for tracking current level, generating level configurations, and managing progression.  
 **Context:** Creates appropriate ball patterns for each level following size-based progression, handles level transitions, and tracks game completion.  
-**Implementation:** Generates ball configurations based on size combinations (Level 1: 1 medium, Level 2: 1 medium + 1 small, Level 3: 1 large, etc.).  
+**Implementation:** Generates ball configurations based on size combinations (Level 1: 1 Medium, Level 2: 1 Medium + 1 Small, Level 3: 1 Large, etc.).  
 **Synonyms:** Level system, Progression manager, Stage controller  
-**Example:** "Level manager creates Level 3 configuration with 1 large ball based on size-based progression."  
+**Example:** "Level manager creates Level 1 configuration with 1 Medium ball that splits into 2 Small balls."  
 **Related Terms:** [[Level Progression]], [[Ball Configuration]], [[Countdown System]]
 
 ### Level Progression (Phase 5+)
 **Definition:** Systematic advancement through increasingly difficult levels using size-based progression.  
-**Context:** Levels progress through ball size combinations: Level 1: 1 medium, Level 2: 1 medium + 1 small, Level 3: 1 large, etc.  
+**Context:** Levels progress through ball size combinations: Level 1: 1 Medium ball, Level 2: 1 Medium + 1 Small, Level 3: 1 Large ball, etc.  
 **Algorithm:** Each level adds complexity through different ball size combinations and positioning.  
 **Synonyms:** Stage progression, Difficulty scaling, Level advancement  
-**Example:** "Level progression creates Level 3 with 1 large ball instead of multiple smaller balls from previous levels."  
+**Example:** "Level progression creates Level 3 with 1 Large ball instead of multiple smaller balls from previous levels."  
 **Related Terms:** [[Level Manager]], [[Ball Configuration]], [[Level Win]]
 
 ### Ball Configuration (Phase 5+)
@@ -356,18 +356,17 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 
 ### Ball Size Hierarchy (Phase 5+)
 **Definition:** Multi-tier ball size system where each ball splits into 2 smaller balls when hit.  
-**Context:** Creates cascading splitting behavior (e.g., XL → L → M → S → XS), with smallest balls disappearing.  
-**Implementation:** Each size tier has specific radius and splits into 2 balls of next smaller tier.  
+**Context:** Creates cascading splitting behavior (Large → Medium → Small), with smallest balls disappearing. Unlimited large sizes can exist.  
+**Implementation:** Smallest balls are 5px radius, each size is double the smaller one.  
 **Synonyms:** Ball tiers, Size categories, Splitting hierarchy  
-**Example:** "Ball size hierarchy allows XL balls to split into L, which split into M, which split into S, which split into XS."  
+**Example:** "Ball size hierarchy allows Large balls to split into Medium, which split into Small."  
 **Related Terms:** [[Ball Splitting]], [[Ball Configuration]], [[Minimum Ball Size]]
 
 ### Ball Size Tier (Phase 5+)
-**Definition:** Specific size category in the multi-tier ball hierarchy (e.g., Extra Large, Large, Medium, Small, Extra Small).  
-**Context:** Each tier has defined radius and splitting behavior; tiers create progressive difficulty.  
-**Properties:** Radius value, splits into 2 balls of next smaller tier, visual distinction.  
+**Definition:** Every ball splits into two balls each having half of its size (apart from the smallest one).  
+**Context:** Creates progressive difficulty with unlimited larger sizes possible.  
+**Properties:** Splits into 2 balls of next smaller tier, visual distinction.  
 **Synonyms:** Ball category, Size level, Tier level  
-**Example:** "Medium size tier balls have radius 15 and split into 2 Small tier balls with radius 10."  
 **Related Terms:** [[Ball Size Hierarchy]], [[Ball Splitting]], [[Minimum Ball Size]]
 
 ### Opposite Direction Movement (Phase 5+)

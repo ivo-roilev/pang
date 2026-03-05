@@ -34,12 +34,11 @@ When a rope collides with a ball whose size tier is greater than the minimum all
 - **AND** two Small balls are created at the collision position
 - **AND** both Small balls have same initial upward velocity but opposite horizontal directions
 
-#### Scenario: Small ball splits into Extra Small children
+#### Scenario: Small ball disappears
 - **GIVEN** a Small ball
 - **WHEN** rope collision is detected
-- **THEN** the original ball is removed
-- **AND** two Extra Small balls are created at the collision position
-- **AND** both Extra Small balls have same initial upward velocity but opposite horizontal directions
+- **THEN** the ball is removed
+- **AND** no new balls are created
 
 #### Scenario: Split preserves upward motion behavior
 - **GIVEN** a splittable ball is hit by rope

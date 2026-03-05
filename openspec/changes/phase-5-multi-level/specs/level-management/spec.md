@@ -22,15 +22,19 @@ The system SHALL generate level configurations based on ball size combinations r
 
 #### Scenario: Level 1 configuration
 - **WHEN** system generates Level 1
-- **THEN** configuration contains 1 medium ball positioned at field center
+- **THEN** configuration contains 1 Medium ball positioned at field center
+
+#### Scenario: Level 1 splitting behavior
+- **WHEN** Level 1 Medium ball is hit by rope
+- **THEN** it splits into 2 Small balls that disappear when hit
 
 #### Scenario: Level 2 configuration
 - **WHEN** system generates Level 2
-- **THEN** configuration contains 1 medium ball + 1 small ball with opposite horizontal directions
+- **THEN** configuration contains 1 Medium ball + 1 Small ball with opposite horizontal directions
 
 #### Scenario: Level 3 configuration
 - **WHEN** system generates Level 3
-- **THEN** configuration contains 1 large ball positioned at field center
+- **THEN** configuration contains 1 Large ball positioned at field center
 
 #### Scenario: Progressive complexity
 - **WHEN** generating subsequent levels

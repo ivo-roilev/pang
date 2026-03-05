@@ -67,3 +67,4 @@
 - [ ] 10.2 Refresh TECHNICAL_GLOSSARY.md with new terms
 - [ ] 10.3 Update GAME_DESIGN.md with final details
 - [ ] 10.4 Add inline code documentation
+- [ ] 10.5 Add todo item for Phase 6 to consider visual indicators for ball sizes

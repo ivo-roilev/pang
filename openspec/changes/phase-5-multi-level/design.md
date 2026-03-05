@@ -29,11 +29,11 @@ The existing ball system uses a simple two-tier approach (large → small) with 
 **Alternative Considered:** Add level progression directly to Game class. Rejected because would increase Game class complexity and make level logic harder to test.
 
 ### Multi-tier Ball Size System
-**Decision:** Implement 5-tier ball hierarchy (XL, L, M, S, XS) with each tier splitting into 2 of the next smaller tier.
+**Decision:** Implement unlimited ball size hierarchy (Small → Medium → Large, etc.) with each tier splitting into 2 of the next smaller tier.
 
-**Rationale:** Creates natural difficulty scaling where larger balls require more hits to eliminate (XL = 4 hits, L = 3 hits, M = 2 hits, S/XS = 1 hit). This provides clear visual feedback and predictable complexity progression.
+**Rationale:** Removes arbitrary shirt-size terminology and allows unlimited scaling. Each ball size is clearly descriptive and the system can accommodate any size needed for level progression.
 
-**Alternative Considered:** 3-tier system (L, M, S). Rejected because limited progression depth and less interesting cascading behavior.
+**Alternative Considered:** Fixed 5-tier system. Rejected because would limit level design flexibility and create arbitrary constraints.
 
 ### Countdown System Implementation
 **Decision:** Implement countdown as dedicated game state with timed transitions rather than overlay UI.
@@ -43,11 +43,11 @@ The existing ball system uses a simple two-tier approach (large → small) with 
 **Alternative Considered:** UI overlay during playing state. Rejected because would allow player movement during countdown and complicate input handling.
 
 ### Level Progression Algorithm
-**Decision:** Use size-based progression pattern (Level 1: 1M, Level 2: 1M+1S, Level 3: 1L, Level 4: 1L+1S, etc.) rather than simple count increase.
+**Decision:** Use size-based progression pattern starting with Medium ball (Level 1: 1 Medium, Level 2: 1 Medium + 1 Small, Level 3: 1 Large, etc.).
 
-**Rationale:** Creates varied gameplay experiences - some levels have many small targets (easier hits, more shots), others have fewer large targets (harder hits, fewer shots). This provides strategic variety beyond pure difficulty scaling.
+**Rationale:** Starting with Medium ball provides immediate splitting action - players can hit the Medium ball and see it split into 2 Small balls that disappear. This creates immediate engagement with the multi-tier system.
 
-**Alternative Considered:** Linear increase (Level N has N balls). Rejected because creates repetitive gameplay and doesn't leverage multi-tier system effectively.
+**Alternative Considered:** Starting with Large ball. Rejected because would require 2+ hits to see any splitting action, making initial gameplay less engaging.
 
 ### Ball Size Configuration
 **Decision:** Define ball sizes as radius multiples of base size with clear visual distinction.
@@ -99,10 +99,11 @@ The existing ball system uses a simple two-tier approach (large → small) with 
 1. Refine timing and pacing
 2. Add comprehensive testing
 3. Performance optimization for high ball counts
+4. Add todo item for Phase 6 to consider visual indicators for ball sizes
 
 ## Open Questions
 
-- What are the exact radius values for each ball size tier?
-- Should there be visual indicators (colors, patterns) for different ball sizes?
-- How should the countdown display be positioned and styled?
-- What happens if player loses during countdown - should it restart current level or go back?
+- **What are the exact radius values for each ball size tier?** Smallest balls are 5px radius, each size is double the smaller one.
+- **Should there be visual indicators (colors, patterns) for different ball sizes?** Not now. Added todo item for Phase 6 polishing phase to consider that
+- **How should the countdown display be positioned and styled?** Similarly to the `GAME OVER` message (centered, prominent text)
+- **What happens if player loses during countdown - should it restart current level or go back?** During the countdown the game doesn't move. It starts movement after all the text disappears

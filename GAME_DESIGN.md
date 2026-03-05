@@ -75,13 +75,15 @@ This would be implemented after Phase 7 as additional content.
 ### Phase 5: Multi-level & Variants
 **Learning:** Content design, level progression
 
-- Progressive level system with size-based progression (Level 1: 1 medium ball, Level 2: 1 medium + 1 small, Level 3: 1 large ball, Level 4: 1 large + 1 small, etc.)
-- Multi-tier ball size system: Each ball splits into 2 smaller balls (e.g., XL → L → M → S → XS), smallest balls disappear when hit
+- Progressive level system with size-based progression (Level 1: 1 Medium ball, Level 2: 1 Medium + 1 Small, Level 3: 1 Large ball, Level 4: 1 Large + 1 Small, etc.)
+- Multi-tier ball size system: Each ball splits into 2 smaller balls (Small: 5px → Medium: 10px → Large: 20px → unlimited larger sizes), smallest balls disappear when hit
 - Consecutive balls move in opposite horizontal directions
 - Countdown system for level transitions: "Ready! 5.4.3.2.1" → "Start" → (1 sec) → Game
 - Level completion flow: "You won level X! 5.4.3.2.1" → "Start" → (1 sec) → Next level
 
 **Not included:** Visual polish, scoring system, level selection menu
+
+**Phase 6 Considerations:** Visual indicators for different ball sizes (colors/patterns) will be evaluated during polish phase
 
 ---
 

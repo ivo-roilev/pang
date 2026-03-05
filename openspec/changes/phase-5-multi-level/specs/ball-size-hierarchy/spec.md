@@ -3,34 +3,30 @@
 ## ADDED Requirements
 
 ### Requirement: Ball Size Tier Definition
-The system SHALL define five distinct ball size tiers with specific radius values and splitting behavior.
+The system SHALL define ball size tiers with specific radius values and splitting behavior, allowing unlimited larger sizes.
 
-#### Scenario: Extra Large tier properties
-- **WHEN** system creates Extra Large ball
-- **THEN** ball has radius 25 pixels and splits into 2 Large balls
+#### Scenario: Small tier properties
+- **WHEN** system creates Small ball
+- **THEN** ball has radius 5 pixels and disappears when hit
+
+#### Scenario: Medium tier properties
+- **WHEN** system creates Medium ball
+- **THEN** ball has radius 10 pixels and splits into 2 Small balls
 
 #### Scenario: Large tier properties
 - **WHEN** system creates Large ball
 - **THEN** ball has radius 20 pixels and splits into 2 Medium balls
 
-#### Scenario: Medium tier properties
-- **WHEN** system creates Medium ball
-- **THEN** ball has radius 15 pixels and splits into 2 Small balls
-
-#### Scenario: Small tier properties
-- **WHEN** system creates Small ball
-- **THEN** ball has radius 10 pixels and splits into 2 Extra Small balls
-
-#### Scenario: Extra Small tier properties
-- **WHEN** system creates Extra Small ball
-- **THEN** ball has radius 5 pixels and disappears when hit
+#### Scenario: Unlimited larger sizes
+- **WHEN** system needs even larger balls
+- **THEN** additional size tiers can be created with radius doubling pattern
 
 ### Requirement: Size Tier Identification
 The system SHALL provide methods to identify and categorize balls by size tier.
 
 #### Scenario: Tier classification
 - **WHEN** system processes a ball
-- **THEN** ball can be identified as XL, L, M, S, or XS tier
+- **THEN** ball can be identified as Small, Medium, Large, etc.
 
 #### Scenario: Split capability determination
 - **WHEN** system checks ball properties
@@ -79,7 +75,7 @@ The system SHALL manage ball size configuration parameters for easy tuning and a
 
 #### Scenario: Size ratio consistency
 - **WHEN** defining size tiers
-- **THEN** each tier maintains consistent size ratio (~70% of previous tier)
+- **THEN** each tier maintains consistent size ratio (each tier is double the previous tier)
 
 #### Scenario: Configuration updates
 - **WHEN** ball size parameters need adjustment
