@@ -149,10 +149,12 @@
 - Left/right press detection
 
 **Acceptance Criteria:**
-- [ ] InputHandler polls keys each frame
-- [ ] is_left_pressed() works for arrow + 'a'
-- [ ] is_right_pressed() works for arrow + 'd'
-- [ ] No errors on key press/release
+- [x] InputHandler polls keys each frame
+- [x] is_left_pressed() works for arrow + 'a'
+- [x] is_right_pressed() works for arrow + 'd'
+- [x] No errors on key press/release
+
+**Status:** ✅ COMPLETED
 
 **Spec Reference:** FR-3, FR-4 (Player Movement)
 
