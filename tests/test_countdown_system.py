@@ -13,6 +13,8 @@ class TestCountdownSystem(unittest.TestCase):
     def setUp(self):
         """Set up test fixtures."""
         self.game = Game()
+        # Initialize camera to avoid NoneType errors
+        self.game.init()
     
     def test_countdown_state_initialization(self):
         """Test that countdown state initializes correctly."""

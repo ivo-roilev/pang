@@ -191,10 +191,10 @@ class Game:
         self.camera.update(delta_time)
         self.particle_system.update(delta_time)
         
+        # Update input handler for all states (needed for skip input during countdowns)
+        self.input_handler.update()
+        
         if self.state == "playing":
-            # Only update input and player during playing state
-            self.input_handler.update()
-
             # Toggle debug overlay with F3
             if self.input_handler.is_debug_toggle_pressed():
                 self.show_debug_overlay = not self.show_debug_overlay
@@ -338,15 +338,23 @@ class Game:
         if self.state != "initial_welcome":
             return
         
-        current_time = time.time()
-        elapsed = current_time - self.welcome_start_time
-        
-        # Each message lasts 1 second
-        message_index = int(elapsed)
-        
-        if message_index < len(CONFIG["WELCOME_MESSAGES"]):
-            self.current_message_index = message_index
+        # Check for skip input (space key) - advance to next message
+        if self.input_handler.is_shoot_pressed():
+            self.current_message_index += 1
+            self.welcome_start_time = time.time()  # Reset timer for next message
         else:
+            # Auto-advance based on elapsed time
+            current_time = time.time()
+            elapsed = current_time - self.welcome_start_time
+            
+            # Calculate which message should be shown based on elapsed time
+            calculated_index = int(elapsed)
+            
+            # Only update if it's a progression (don't go backwards after skipping)
+            if calculated_index > self.current_message_index:
+                self.current_message_index = calculated_index
+        
+        if self.current_message_index >= len(CONFIG["WELCOME_MESSAGES"]):
             # Welcome finished, start level 1 countdown
             self.start_level_countdown()
     
@@ -355,15 +363,23 @@ class Game:
         if self.state != "level_countdown":
             return
         
-        current_time = time.time()
-        elapsed = current_time - self.countdown_start_time
-        
-        # Each message lasts 1 second
-        message_index = int(elapsed)
-        
-        if message_index < len(CONFIG["LEVEL_COUNTDOWN_MESSAGES"]):
-            self.current_message_index = message_index
+        # Check for skip input (space key) - advance to next message
+        if self.input_handler.is_shoot_pressed():
+            self.current_message_index += 1
+            self.countdown_start_time = time.time()  # Reset timer for next message
         else:
+            # Auto-advance based on elapsed time
+            current_time = time.time()
+            elapsed = current_time - self.countdown_start_time
+            
+            # Calculate which message should be shown based on elapsed time
+            calculated_index = int(elapsed)
+            
+            # Only update if it's a progression (don't go backwards after skipping)
+            if calculated_index > self.current_message_index:
+                self.current_message_index = calculated_index
+        
+        if self.current_message_index >= len(CONFIG["LEVEL_COUNTDOWN_MESSAGES"]):
             # Countdown finished, start playing
             self.start_playing_level()
     
@@ -395,8 +411,8 @@ class Game:
                     gravity=CONFIG["CONFETTI_GRAVITY"]
                 )
         
-        # Wait for victory message duration
-        if elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
+        # Check for skip input (space key) or wait for victory message duration
+        if self.input_handler.is_shoot_pressed() or elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
             # Advance to next level and start countdown
             self.level_manager.advance_level()
             self.start_level_countdown()

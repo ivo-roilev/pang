@@ -59,7 +59,7 @@ class TestLevelProgression(unittest.TestCase):
         
         # Fast-forward through pause
         self.game.level_complete_start_time = 0
-        self.game.update_level_complete_pause()
+        self.game.update_level_complete_pause(0.1)
         
         # Should transition to countdown
         self.assertEqual(self.game.state, "level_countdown", "Should enter countdown")
@@ -151,7 +151,7 @@ class TestLevelProgression(unittest.TestCase):
             
             # Advance to next level
             self.game.level_complete_start_time = 0
-            self.game.update_level_complete_pause()
+            self.game.update_level_complete_pause(0.1)
     
     def test_difficulty_progression(self):
         """Test that difficulty increases appropriately."""
@@ -242,7 +242,7 @@ class TestLevelProgression(unittest.TestCase):
         
         # Complete pause
         self.game.level_complete_start_time = 0
-        self.game.update_level_complete_pause()
+        self.game.update_level_complete_pause(0.1)
         
         # Should go to countdown
         self.assertEqual(self.game.state, "level_countdown", "Should return to countdown")
