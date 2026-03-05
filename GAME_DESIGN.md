@@ -43,12 +43,13 @@ b) hooked rope. The player can fire only one rope, but when the rope hits the ce
 ---
 
 ### Phase 3: Rope & Ball-Rope Interaction
-**Learning:** Projectiles, state management
+**Learning:** Projectiles, state management, anchored mechanics
 
-- Player shoots rope upward
-- Rope extends until ceiling
-- Rope-ball collision: both disappear
-- Can't shoot while rope active
+- Player shoots rope upward from spacebar
+- Rope anchored at ground level with initial length = player height
+- Rope extends upward at constant speed until reaching ceiling
+- Rope-ball collision: both disappear, player can shoot again immediately
+- Can't shoot while rope active (one rope maximum)
 - Still just 1 ball (doesn't split yet)
 
 **Not included:** Ball splitting, win condition

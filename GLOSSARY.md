@@ -36,7 +36,7 @@ The state when the player loses because they touched a hazard. Game stops updati
 When two things touch. If the player touches the ball, that's a collision that causes game over.
 
 ### Rope (Phase 3+)
-A weapon the player shoots upward to destroy balls. Rope extends from the player's position toward the ceiling. When the rope touches a ball, both disappear.
+A weapon the player shoots upward to destroy balls. The rope is anchored at ground level and starts with an initial length equal to the player's height (as if shooting from the player's head but tied to the ground). The rope extends upward at constant speed until it reaches the ceiling. When the rope touches a ball, both rope and ball disappear immediately.
 
 ---
 
