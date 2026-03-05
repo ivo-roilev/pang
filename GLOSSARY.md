@@ -50,11 +50,11 @@ Small visual elements that appear for a short time and then disappear. Used for 
 ### Pop Effect / Ball Pop (Phase 6)
 When a ball is destroyed by a rope, it creates a burst of small particles that fly outward in all directions and quickly fade away. The particles match the ball's color.
 
-### Confetti (Phase 6)
-Colorful particles that fall from the top of the screen during level completion celebrations. Creates a festive, victorious atmosphere.
+### Fireworks (Phase 6)
+Explosive particle effects that burst across the screen during level completion celebrations. Creates a festive, celebratory atmosphere with bright colors and realistic explosion patterns.
 
 ### Juice (Phase 6)
-Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other visual enhancements that make the game feel more alive and responsive.
+Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
 ---
 

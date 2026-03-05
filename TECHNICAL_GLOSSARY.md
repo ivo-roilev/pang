@@ -390,13 +390,13 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Example:** "Pop effect spawns 10 red particles when medium ball is destroyed."  
 **Related Terms:** [[Particle System]], [[Particle]], [[Rope Ball Collision]]
 
-### Confetti
-**Definition:** Celebration particles that fall from screen top during level completion victory state.  
-**Context:** Creates festive atmosphere; particles spawn continuously across field width during celebration.  
-**Implementation:** `ParticleSystem.spawn_confetti()` called each frame during `level_complete_pause`.  
-**Parameters:** 30 particles/second, gold/yellow/lime colors, downward drift with wobble, 3s lifetime  
-**Synonyms:** Victory particles, Celebration effects, Festive particles  
-**Example:** "Confetti particles rain down during 2-second level complete celebration."  
+### Fireworks
+**Definition:** Explosive particle effects that burst at random positions during level completion victory celebrations.  
+**Context:** Creates dramatic celebration displays with realistic explosion physics and bright colors.  
+**Implementation:** `ParticleSystem.spawn_confetti()` called periodically during `level_complete_pause` with angular explosion patterns.  
+**Parameters:** 60% downward, 20% upward, 20% sideways particle distribution; 100-250 px/s velocities; 1.5s lifetime.  
+**Synonyms:** Victory particles, Celebration effects, Explosive particles  
+**Example:** "Fireworks burst every 0.3 seconds during 2-second level complete celebration."  
 **Related Terms:** [[Particle System]], [[Particle]], [[Level Complete Pause]]
 
 ### Visual Effects / Juice

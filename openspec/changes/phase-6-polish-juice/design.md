@@ -95,21 +95,24 @@ spawn → update(dt) each frame → render(renderer) → remove when age > lifet
 
 **Alternative considered:** Pass offset to each entity's `render()` method. Rejected — requires changing the render signature of every entity, and new entities would need to remember to apply offset. Renderer-level offset is centralized and automatic.
 
-### 5. Confetti — Victory-themed continuous spawning
+### 5. Fireworks — Explosive burst celebration
 
-**Decision:** When level complete state activates, spawn confetti particles continuously across the top of the screen for the duration of the celebration. Confetti uses victory-themed colors: golds, yellows, and greens.
+**Decision:** When level complete state activates, spawn firework bursts at random positions across the screen. Fireworks use bright, saturated colors and explode in all directions with realistic physics.
 
 **Parameters:**
-- Spawn rate: 30 particles/second across screen width
-- Spawn y: ceiling boundary (top of play area)
-- Spawn x: random across field width
-- Velocity: downward drift 80-160 px/s, slight horizontal wobble ±30 px/s
-- Lifetime: 3.0 seconds
-- Particle radius: 3px
-- Colors: randomly chosen from [(255, 215, 0), (255, 255, 0), (50, 205, 50)] (gold, yellow, lime green)
-- Gravity: 50 px/s² (gentle drift, not heavy fall)
+- Spawn pattern: Periodic bursts every 0.3 seconds, 3 simultaneous burst points
+- Initial celebration: 5 simultaneous bursts at level completion
+- Burst area: 100px wide clusters at random positions (150-650px x, 30-150px y)
+- Particles per burst: 15-20 particles
+- Explosion pattern: 60% downward, 20% upward, 20% sideways
+- Velocity: 100-250 px/s with angular explosion physics
+- Wobble: ±60 px/s extra chaos for natural movement
+- Lifetime: 1.5 seconds (quick disappearance to avoid next level interference)
+- Particle radius: 3px (sparkle-sized)
+- Colors: bright firework colors [(255,0,0), (255,165,0), (255,255,0), (0,255,0), (0,0,255), (75,0,130), (128,0,128)] (rainbow spectrum)
+- Gravity: 150 px/s² (stronger for realistic firework arcs)
 
-**Why continuous spawning (not one big burst):** Confetti should rain for the entire 2-second celebration. A single burst would dissipate too quickly. Continuous spawning creates the "raining confetti" feel.
+**Why burst pattern (not continuous stream):** Fireworks should explode in dramatic bursts, not rain continuously. Periodic explosions create the "fireworks display" feel with clear visual impact and quick resolution.
 
 ### 6. Game Loop Integration — Camera and particles as top-level systems
 
@@ -118,7 +121,7 @@ spawn → update(dt) each frame → render(renderer) → remove when age > lifet
 **Integration points:**
 - Ball destroyed → `particle_system.spawn_burst(ball.position, ball_color)`
 - Player death → `camera.start_shake(6, 0.3)`
-- Level complete → start confetti spawning each frame during `level_complete_pause` state
+- Level complete → start firework bursts during `level_complete_pause` state
 - Every frame → `camera.update(dt)`, `particle_system.update(dt)`, `particle_system.render(renderer)`
 
 **Render order:**
@@ -128,7 +131,7 @@ spawn → update(dt) each frame → render(renderer) → remove when age > lifet
 3. ball_manager.render_all()
 4. rope.render() (if active)
 5. player.render()
-6. particle_system.render()    ← new (particles on top of game objects)
+6. particle_system.render()    ← new (fireworks on top of game objects)
 7. renderer.reset_offset()
 8. State text overlays (game over, countdown, etc.)  ← NOT affected by shake
 ```
@@ -137,7 +140,7 @@ spawn → update(dt) each frame → render(renderer) → remove when age > lifet
 
 ## Risks / Trade-offs
 
-**[Performance with many particles]** → Mitigation: Cap total particles at 200. With 10 per pop and 30/s confetti over 2s, max concurrent is ~70. Well within budget. ParticleSystem removes dead particles each frame.
+**[Performance with many particles]** → Mitigation: Cap total particles at 1000. With 20 per pop and firework bursts (45 particles every 0.3s), max concurrent is well within budget. ParticleSystem removes dead particles each frame.
 
 **[Renderer interface expansion]** → Mitigation: Only 2 new methods (`set_offset`, `reset_offset`), both trivially implementable on any platform. Default implementation could be no-op for renderers that don't support it.
 

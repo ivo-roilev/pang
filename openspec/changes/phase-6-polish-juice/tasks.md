@@ -22,17 +22,17 @@
 - [x] 4.4 Add particle cap enforcement (max 200) — remove oldest particles when exceeding cap
 - [x] 4.5 Add particle config values to `src/config.py` — `POP_PARTICLE_COUNT` (10), `POP_PARTICLE_SPEED_MIN` (50), `POP_PARTICLE_SPEED_MAX` (150), `POP_PARTICLE_LIFETIME` (0.4), `POP_PARTICLE_RADIUS` (2), `POP_PARTICLE_GRAVITY` (200), `MAX_PARTICLES` (200)
 
-## 5. Confetti System
+## 5. Firework System
 
 - [x] 5.1 Add `spawn_confetti(field_left, field_right, ceiling_y, count, colors, speed_min, speed_max, wobble, lifetime, radius, gravity)` method to `ParticleSystem` — spawns particles at random x across top, drifting downward with slight horizontal wobble
-- [x] 5.2 Add confetti config values to `src/config.py` — `CONFETTI_RATE` (30), `CONFETTI_COLORS` [(255,215,0), (255,255,0), (50,205,50)], `CONFETTI_SPEED_MIN` (80), `CONFETTI_SPEED_MAX` (160), `CONFETTI_WOBBLE` (30), `CONFETTI_LIFETIME` (3.0), `CONFETTI_RADIUS` (3), `CONFETTI_GRAVITY` (50)
+- [x] 5.2 Add firework config values to `src/config.py` — `CONFETTI_RATE` (60), `CONFETTI_COLORS` [(255,0,0), (255,165,0), (255,255,0), (0,255,0), (0,0,255), (75,0,130), (128,0,128)], `CONFETTI_SPEED_MIN` (100), `CONFETTI_SPEED_MAX` (250), `CONFETTI_WOBBLE` (120), `CONFETTI_LIFETIME` (1.5), `CONFETTI_RADIUS` (3), `CONFETTI_GRAVITY` (150)
 
 ## 6. Game Integration
 
 - [x] 6.1 Initialize `Camera` and `ParticleSystem` in `Game.init()`
 - [x] 6.2 Wire camera shake on player death — when player-ball collision detected, call `camera.start_shake()` before setting state to `game_over`
 - [x] 6.3 Wire ball pop particles — when any ball is destroyed via rope collision (in `handle_rope_ball_collision_with_ball`), call `particle_system.spawn_burst()` with the ball's position and color
-- [x] 6.4 Wire confetti spawning — during `level_complete_pause` update, spawn confetti particles each frame based on `CONFETTI_RATE × delta_time`
+- [x] 6.4 Wire firework spawning — during `level_complete_pause` update, spawn firework bursts every 0.3 seconds with explosive directional patterns
 - [x] 6.5 Update `Game.update()` to call `camera.update(delta_time)` and `particle_system.update(delta_time)` every frame (all states)
 - [x] 6.6 Update `Game.render()` — apply camera offset before entity rendering, render particles after entities, reset offset before text overlays
 
@@ -41,5 +41,5 @@
 - [x] 7.1 Add unit tests for `Camera` — shake start, decay, rest state, offset returns (0,0) when no shake
 - [x] 7.2 Add unit tests for `ParticleSystem` — spawn_burst creates correct count, particles age and die, cap enforcement, spawn_confetti creates downward-drifting particles
 - [x] 7.3 Add unit tests for `Ball.get_color()` — correct color per size level, cap behavior for large sizes
-- [x] 7.4 Manual playtest — verify ball colors readable, pop feels satisfying, camera shake impactful but not annoying, confetti celebratory
-- [x] 7.5 Update both GLOSSARY.md and TECHNICAL_GLOSSARY.md with new terms (Particle, Camera Shake, Confetti, Ball Color Gradient, Juice)
+- [x] 7.4 Manual playtest — verify ball colors readable, pop feels satisfying, camera shake impactful but not annoying, fireworks celebratory
+- [x] 7.5 Update both GLOSSARY.md and TECHNICAL_GLOSSARY.md with new terms (Particle, Camera Shake, Fireworks, Ball Color Gradient, Juice)
