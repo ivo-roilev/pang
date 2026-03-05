@@ -5,7 +5,8 @@ Here are some rules that I'd like you to follow:
 4. I am a junior developer with very little experience. I am using this project to learn, thus:
 a) question all of my choices
 b) explain verbosely all the options
-c) proceed slowly, 1 step at a time
+c) create more comments
+d) proceed slowly, 1 step at a time. After accomplishing a task - stop, submit and let me review all the changes.
 5. Update all the document artefacts
 6. Follow openspec
 7. Implement the game in 7 phases. Suggest proper phase separation with increasing complexity. Keep in mind that in the future we may revisit some of the complete phases. Update all related documents.
