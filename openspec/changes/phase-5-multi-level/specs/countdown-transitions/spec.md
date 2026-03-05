@@ -11,7 +11,7 @@ The system SHALL display a welcoming message sequence when the game first starts
 
 #### Scenario: Welcome to countdown transition
 - **WHEN** welcome message completes
-- **THEN** system transitions to "Ready! 5.4.3" countdown sequence
+- **THEN** system completes initial sequence as "Welcome to Pang!, Copyright (C) 2026 Ivo Roylev, 3, 2"
 
 #### Scenario: Welcome message timing
 - **WHEN** welcome messages are displayed
@@ -26,25 +26,25 @@ The system SHALL implement a countdown timer system before each level starts to 
 
 #### Scenario: Initial game countdown
 - **WHEN** game first starts
-- **THEN** system displays "Welcome to Pang!" followed by "Ready! 5.4.3.2.1" countdown sequence
+- **THEN** system displays "Welcome to Pang!, Copyright (C) 2026 Ivo Roylev, 3, 2" before entering the level-start countdown
 
 #### Scenario: Level transition countdown
 - **WHEN** player completes a level
-- **THEN** system displays "You won level X! 2.1.Start" countdown sequence
+- **THEN** system displays "You won level X!" briefly, then displays "Ready?, Start!" before gameplay resumes
 
 #### Scenario: Countdown timing
 - **WHEN** countdown is active
 - **THEN** each number displays for 1 second with dot notation rhythm
 
 ### Requirement: Start Signal Display
-The system SHALL display a "Start" message after countdown completion before gameplay begins.
+The system SHALL display a "Start!" message after countdown completion before gameplay begins.
 
 #### Scenario: Start message timing
 - **WHEN** countdown completes
-- **THEN** "Start" message displays for exactly 1 second
+- **THEN** "Start!" message displays for exactly 1 second
 
 #### Scenario: Game activation
-- **WHEN** "Start" message disappears
+- **WHEN** "Start!" message disappears
 - **THEN** game becomes playable and player input is accepted
 
 #### Scenario: Visual feedback
@@ -96,6 +96,10 @@ The system SHALL display countdown messages prominently and centered using the s
 - **WHEN** showing different countdown messages
 - **THEN** all countdown text uses consistent styling and positioning matching GAME OVER message
 
+#### Scenario: No level label overlay during countdown
+- **WHEN** level-start countdown messages display
+- **THEN** system shows only the countdown text (no separate "Level X" text above it)
+
 ### Requirement: Game Movement Pause During Countdown
 The system SHALL pause all game movement during countdown sequences and resume only after all text disappears.
 
@@ -104,7 +108,7 @@ The system SHALL pause all game movement during countdown sequences and resume o
 - **THEN** all balls and player movement are paused
 
 #### Scenario: Movement pause during start message
-- **WHEN** "Start" message is displayed
+- **WHEN** "Start!" message is displayed
 - **THEN** all game movement remains paused
 
 #### Scenario: Movement resume after countdown

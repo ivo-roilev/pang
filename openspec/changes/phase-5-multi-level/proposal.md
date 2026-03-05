@@ -15,7 +15,7 @@ The current game is limited to a single level with fixed ball configuration. Pla
 ### New Capabilities
 - `level-management`: Progressive level system with automatic difficulty scaling through ball size combinations
 - `multi-tier-balls`: Cascading ball splitting system where each ball splits into 2 smaller balls
-- `countdown-transitions`: Timed level transitions with "Ready! 5.4.3.2.1" → "Start" sequence
+- `countdown-transitions`: Timed transitions with initial "Welcome to Pang!, Copyright (C) 2026 Ivo Roylev, 3, 2" and per-level "Ready?, Start!" sequence
 - `ball-size-hierarchy`: Multi-tier ball size categories (XL, L, M, S, XS) with defined splitting behavior
 
 ### Modified Capabilities

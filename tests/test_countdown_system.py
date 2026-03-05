@@ -47,7 +47,7 @@ class TestCountdownSystem(unittest.TestCase):
         
         # Test that we have the right messages
         expected_messages = CONFIG["LEVEL_COUNTDOWN_MESSAGES"]
-        expected_countdown = ["2", "1", "Start"]
+        expected_countdown = ["Ready?", "Start!"]
         
         self.assertEqual(expected_messages, expected_countdown, "Should have correct countdown sequence")
     
@@ -57,11 +57,11 @@ class TestCountdownSystem(unittest.TestCase):
         countdown_messages = CONFIG.get("LEVEL_COUNTDOWN_MESSAGES", [])
         
         # Should have proper welcome message sequence
-        expected_welcome = ["Welcome to Pang!", "Ready!", "5", "4", "3"]
+        expected_welcome = ["Welcome to Pang!", "Copyright (C) 2026 Ivo Roylev", "3", "2"]
         self.assertEqual(welcome_messages, expected_welcome, "Welcome messages should match expected sequence")
         
         # Should have proper countdown message sequence
-        expected_countdown = ["2", "1", "Start"]
+        expected_countdown = ["Ready?", "Start!"]
         self.assertEqual(countdown_messages, expected_countdown, "Countdown messages should match expected sequence")
     
     def test_countdown_completion_transition(self):
