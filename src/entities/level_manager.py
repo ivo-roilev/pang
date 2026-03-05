@@ -75,15 +75,10 @@ class LevelManager:
             ball_size += 1
         
         # Add the main ball
-        config = {
-            "x": CONFIG["FIELD_WIDTH"] // 2,
-            "y": CONFIG["FIELD_HEIGHT"] // 2
-        }
-        
         configurations.append({
-            "size_level": ball_size,
-            "x": config["x"],
-            "y": config["y"],
+            "size_level": ball_size + 1, # 0-indexed to 1-indexed
+            "x": CONFIG["FIELD_WIDTH"] // 2,
+            "y": CONFIG["FIELD_HEIGHT"] // 2,
             "x_direction": ball_size % 2  # odd = right, even = left
         })
 
