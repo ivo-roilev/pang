@@ -205,14 +205,14 @@
 - Glossary entries for rope terms
 
 **Acceptance Criteria:**
-- [ ] Unit tests for rope movement (reaches ceiling in expected time)
-- [ ] Unit tests for rope-ceiling collision (rope removed at boundary)
-- [ ] Unit tests for rope-ball collision (both removed on contact)
-- [ ] Integration test: full game loop with rope shooting
-- [ ] Manual testing: gameplay feels responsive and fun
-- [ ] All new terms added to GLOSSARY.md
-- [ ] Docstrings on all public methods
-- [ ] No regressions in Phase 1 or Phase 2 tests
+- [x] Unit tests for rope movement (reaches ceiling in expected time)
+- [x] Unit tests for rope-ceiling collision (rope removed at boundary)
+- [x] Unit tests for rope-ball collision (both removed on contact)
+- [x] Integration test: full game loop with rope shooting
+- [x] Manual testing: gameplay feels responsive and fun
+- [x] All new terms added to GLOSSARY.md
+- [x] Docstrings on all public methods
+- [x] No regressions in Phase 1 or Phase 2 tests
 
 **Spec Reference:** All Phase 3 requirements
 
@@ -225,35 +225,35 @@
 Before marking Phase 3 complete, verify:
 
 **Visual & Gameplay:**
-- [ ] Rope renders and is clearly visible
-- [ ] Rope extends smoothly upward at constant speed
-- [ ] Rope disappears at ceiling quickly, without penetration
-- [ ] Pressing spacebar while rope active has no effect
-- [ ] Rope-ball collision works (rope and ball disappear)
-- [ ] Player can shoot another rope immediately after collision
-- [ ] Player can move left/right while rope is active
-- [ ] Game maintains 60 FPS
-- [ ] Game Over state still works (player can still die to ball)
+- [x] Rope renders and is clearly visible
+- [x] Rope extends smoothly upward at constant speed
+- [x] Rope disappears at ceiling quickly, without penetration
+- [x] Pressing spacebar while rope active has no effect
+- [x] Rope-ball collision works (rope and ball disappear)
+- [x] Player can shoot another rope immediately after collision
+- [x] Player can move left/right while rope is active
+- [x] Game maintains 60 FPS
+- [x] Game Over state still works (player can still die to ball)
 
 **Code Quality:**
-- [ ] Rope entity in separate file (src/entities/rope.py)
-- [ ] All magic numbers in config.py
-- [ ] Rope logic in collision.py, not mixing concerns
-- [ ] Docstrings on all public methods
-- [ ] No hardcoded values in code
+- [x] Rope entity in separate file (src/entities/rope.py)
+- [x] All magic numbers in config.py
+- [x] Rope logic in collision.py, not mixing concerns
+- [x] Docstrings on all public methods
+- [x] No hardcoded values in code
 
 **Physics & Feel:**
-- [ ] Rope speed feels responsive (not too slow, not instant)
-- [ ] Rope movement frame-independent (consistent at any FPS)
-- [ ] Rope-ball collision is reliable (no missed hits)
-- [ ] Shooting state prevents double-firing consistently
-- [ ] Gameplay feels like a natural extension of Phase 2
+- [x] Rope speed feels responsive (not too slow, not instant)
+- [x] Rope movement frame-independent (consistent at any FPS)
+- [x] Rope-ball collision is reliable (no missed hits)
+- [x] Shooting state prevents double-firing consistently
+- [x] Gameplay feels like a natural extension of Phase 2
 
 **Testing:**
-- [ ] All Phase 1 tests passing (10 tests)
-- [ ] All Phase 2 tests passing (17 tests)
-- [ ] New Phase 3 tests passing (8+ tests)
-- [ ] No regressions in any system
+- [x] All Phase 1 tests passing (10 tests)
+- [x] All Phase 2 tests passing (17 tests)
+- [x] New Phase 3 tests passing (8+ tests)
+- [x] No regressions in any system
 
 ---
 
