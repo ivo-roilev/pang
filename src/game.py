@@ -9,6 +9,7 @@ from entities.field import Field
 from entities.player import Player
 from entities.ball import Ball
 from entities.rope import Rope
+from entities.ball_manager import BallManager
 from physics.collision import Collision
 from config import CONFIG
 
@@ -22,10 +23,10 @@ class Game:
         self.input_handler = None
         self.field = None
         self.player = None
-        self.ball = None
+        self.ball_manager = None  # Phase 4: BallManager for multiple balls
         self.rope = None  # Phase 3: Rope entity
         self.rope_active = False  # Phase 3: Track whether rope is currently active
-        self.state = "playing"  # "playing" or "game_over"
+        self.state = "playing"  # "playing", "game_over", or "level_win"
         self.last_time = 0
         self.running = True
 
@@ -53,11 +54,14 @@ class Game:
             height=CONFIG["PLAYER_HEIGHT"]
         )
         
-        self.ball = Ball(
+        # Initialize BallManager and create starting ball
+        self.ball_manager = BallManager()
+        initial_ball = Ball(
             x=CONFIG["FIELD_WIDTH"] // 2,
             y=CONFIG["FIELD_HEIGHT"] // 3,
             radius=CONFIG["BALL_RADIUS"]
         )
+        self.ball_manager.add_ball(initial_ball)
 
     def is_rope_active(self):
         """
@@ -100,14 +104,17 @@ class Game:
         self.rope = None
         self.rope_active = False
 
-    def remove_ball(self):
-        """Remove the active ball entity from the game."""
-        self.ball = None
-
     def handle_rope_ball_collision(self):
-        """Handle rope-ball collision by removing both entities immediately."""
+        """Handle rope-ball collision by splitting the ball."""
+        # Find which ball was hit
+        hit_ball = Collision.check_rope_ball_splitting_collision(self.rope, self.ball_manager)
+        
+        if hit_ball:
+            # Split the ball through BallManager
+            self.ball_manager.split_ball(hit_ball)
+        
+        # Always remove the rope after collision
         self.remove_rope()
-        self.remove_ball()
 
     def shoot(self):
         """

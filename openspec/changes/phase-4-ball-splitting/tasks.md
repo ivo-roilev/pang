@@ -27,11 +27,11 @@
 - Updated constructor to handle size initialization
 
 **Acceptance Criteria:**
-- [ ] Ball has size properties (radius, size_category)
-- [ ] split() method implemented with size check
-- [ ] Large balls split into two smaller balls
-- [ ] Minimum size balls disappear without splitting
-- [ ] New balls have correct velocities (opposite X, same Y)
+- [x] Ball has size properties (radius, size_category)
+- [x] split() method implemented with size check
+- [x] Large balls split into two smaller balls
+- [x] Minimum size balls disappear without splitting
+- [x] New balls have correct velocities (opposite X, same Y)
 
 **Spec Reference:** FR-1, FR-2 (Ball Splitting Mechanics, Size-Based Splitting Logic)
 
@@ -53,11 +53,11 @@
 - Integration with game loop
 
 **Acceptance Criteria:**
-- [ ] BallManager tracks all active balls
-- [ ] Can add/remove balls dynamically
-- [ ] Handles splitting through manager interface
-- [ ] Provides ball count for win condition
-- [ ] Updates all balls efficiently
+- [x] BallManager tracks all active balls
+- [x] Can add/remove balls dynamically
+- [x] Handles splitting through manager interface
+- [x] Provides ball count for win condition
+- [x] Updates all balls efficiently
 
 **Spec Reference:** FR-4 (Multiple Ball Management)
 

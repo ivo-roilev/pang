@@ -18,6 +18,9 @@ CONFIG = {
     "BALL_SPEED_Y": 0,  # initial vertical speed (starts at rest)
     "BOUNCE_DAMPING": 0.95,  # energy retention after bounce (0.0-1.0)
     
+    # Phase 4 - Ball Splitting
+    "MIN_BALL_RADIUS": 5,  # pixels - minimum size before balls disappear instead of splitting
+    
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)
     "ROPE_COLOR": "yellow",  # rope appearance color

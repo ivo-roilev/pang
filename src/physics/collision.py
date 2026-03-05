@@ -224,3 +224,25 @@ class Collision:
             return True
 
         return Collision._check_rope_side_collision(rope, ball)
+
+    @staticmethod
+    def check_rope_ball_splitting_collision(rope, ball_manager):
+        """
+        Check for rope-ball collisions and handle splitting through BallManager.
+        
+        Args:
+            rope: Rope instance
+            ball_manager: BallManager instance containing all balls
+            
+        Returns:
+            Ball: The ball that was hit (if any), None otherwise
+        """
+        if rope is None or ball_manager is None or not rope.active:
+            return None
+        
+        # Check collision with each ball
+        for ball in ball_manager.get_all_balls():
+            if Collision.check_rope_ball_collision(rope, ball):
+                return ball
+        
+        return None
