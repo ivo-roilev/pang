@@ -1,6 +1,10 @@
-# Specification: Phase 4 - Ball Splitting & Win Condition (Delta Format)
+# Specification: Phase 4 - Ball Splitting & Win Condition
 
-## ADDED Requirements
+## Purpose
+
+Phase 4 adds ball splitting mechanics and win condition. When complete, balls split into smaller balls when hit by rope, and the level completes when all balls are destroyed.
+
+## Requirements
 
 This section defines new capabilities introduced in Phase 4.
 
