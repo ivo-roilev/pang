@@ -16,6 +16,7 @@ When a rope collides with a ball whose radius is greater than the minimum allowe
 - Each child ball radius is half of the original radius
 - Child balls spawn at the original ball position
 - Child balls have same initial upward velocity and opposite horizontal directions (gravity affects vertical over time)
+- **Initial ball also follows same velocity pattern** (upward + horizontal toward center/further wall)
 
 #### Scenario: Large ball splits into two children
 - **GIVEN** a ball with radius greater than minimum radius
@@ -30,6 +31,12 @@ When a rope collides with a ball whose radius is greater than the minimum allowe
 - **THEN** both child balls have the same initial upward velocity
 - **AND** the initial velocity is insufficient to hit the ceiling even after multiple consecutive splits
 - **AND** gravity will affect vertical velocity over time as expected
+
+#### Scenario: Initial ball follows velocity pattern
+- **GIVEN** the game starts with initial ball
+- **WHEN** the ball is created
+- **THEN** the ball has same initial upward velocity and horizontal direction toward center/further wall
+- **AND** gravity affects vertical velocity over time as expected
 
 ---
 

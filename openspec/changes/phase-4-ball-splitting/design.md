@@ -128,7 +128,8 @@
 - Gravity naturally affects vertical velocity over time as expected
 
 **Velocity Assignment:**
-- Both new balls: velocity.y = -SPLIT_UPWARD_VELOCITY (same initial upward velocity)
+- All balls: velocity.y = -SPLIT_UPWARD_VELOCITY (same initial upward velocity)
+- Initial ball: velocity.x = direction toward center/further wall
 - Left new ball: velocity.x = -SPLIT_HORIZONTAL_VELOCITY
 - Right new ball: velocity.x = +SPLIT_HORIZONTAL_VELOCITY
 - Velocities are constant regardless of parent ball movement
