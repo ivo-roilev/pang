@@ -147,3 +147,36 @@ spawn → update(dt) each frame → render(renderer) → remove when age > lifet
 **[Color readability on small balls]** → Mitigation: Size 1 balls (5px radius) use light pink (255, 180, 180) which has good contrast on black. Tested visually during exploration.
 
 **[Camera shake feels jarring]** → Mitigation: Short duration (0.3s) and moderate intensity (6px). Linear decay ensures it settles quickly. Can tune CONFIG values without code changes.
+
+---
+
+## 7. Countdown Message Skip — Non-blocking skip via space key
+
+**Decision:** During countdown delays (`initial_welcome`, `level_countdown`, `level_complete_pause` states), pressing the space key advances to the next message immediately and resets the timer for that message. Skip is **one-way only** — each space press advances exactly one message and does not allow backward navigation. Rapid presses skip multiple messages in succession.
+
+**Implementation logic:**
+- Capture space press input (`input_handler.is_shoot_pressed()`)
+- On space press: increment `current_message_index` and reset the `*_start_time` timer
+- On no space press: calculate elapsed time since timer start and update message index only if it represents forward progress (prevents regression to previous messages)
+
+**Timer reset on skip:**
+When space is pressed, the timer is immediately reset (`self.welcome_start_time = time.time()` or `self.countdown_start_time = time.time()`). This ensures the new message appears for its full 1-second window before auto-advancing, rather than inheriting the elapsed time from the previous message.
+
+**Comparison of approaches:**
+| Behavior | Before Skip | After Skip | 
+|----------|---|---|
+| Message index | Based on elapsed time | Incremented by 1, timer reset |
+| Timer state | Continuous from state start | Reset to current time |
+| Next frame calculation | `int(elapsed_time)` overwrites index | `int(new_elapsed)` but only applied if > current (no regression) |
+| Result | Each message lasts ~1 second automatically | Each message lasts ~1 second OR skips instantly to next |
+
+**Why prevent backward progression:** Without bounds checking, a space press followed immediately by the next frame's auto-calculation could cause the index to regress if timed between messages. The check `if calculated_index > current_index: update()` prevents any backward movement, ensuring skip is always forward.
+
+**Why reset timer on skip:** If the timer wasn't reset, the next frame would have a very small elapsed time (~0ms), causing `int(elapsed)` to stay at the same message index. Resetting the timer gives the new message a fresh 1-second window, making the skip feel intentional and responsive.
+
+**Affected countdown states:**
+1. `initial_welcome` — skip through welcome intro messages (e.g., "Welcome!", "Get ready!", "Choose speed")
+2. `level_countdown` — skip through "Ready?", numeric countdown (5, 4, 3, 2, 1), "Go!" 
+3. `level_complete_pause` — skip through "Level X complete!", particle celebration, and transition to next level countdown
+
+**Input consideration:** Space key is already mapped to `input_handler.is_shoot_pressed()` for gameplay shooting mode. During countdown states, the same input is reused for message skipping. This provides familiar control and avoids introducing new key bindings.

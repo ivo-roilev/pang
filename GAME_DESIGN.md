@@ -95,6 +95,7 @@ This would be implemented after Phase 7 as additional content.
 - Enhanced visual indicators
 - Screen shake on impacts
 - Improved visual hierarchy
+- Countdown skip: Player can press space during welcome intro, level countdown, and level complete pause to advance to the next message instantly (skips delays, one-way only)
 
 **Not included:** Scoring or progression systems
 

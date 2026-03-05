@@ -56,6 +56,9 @@ Explosive particle effects that burst across the screen during level completion 
 ### Juice (Phase 6)
 Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
+### Message Skip / Countdown Skip (Phase 6)
+Player ability to advance through countdown sequences (welcome intro, level ready, level complete celebration) by pressing the space key. Each press advances exactly one message and resets the timer, allowing players to skip delays without waiting. Skips are **one-way only** — you cannot go back to previous messages. Rapid successive presses skip multiple messages in sequence.
+
 ---
 
 ## Future Game Terms (Planned for Later Phases)

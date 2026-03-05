@@ -474,7 +474,43 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Sequence:** "Ready! 5.4.3.2.1" → "Start" → (1 second pause) → Game begins.  
 **Synonyms:** Level countdown, Transition timer, Start countdown  
 **Example:** "Countdown system shows 'You won level 3! 5.4.3.2.1' before Level 4 starts."  
-**Related Terms:** [[Level Manager]], [[Level Progression]], [[State Machine]]
+**Related Terms:** [[Level Manager]], [[Level Progression]], [[State Machine]], [[Message Skip]]
+
+---
+
+## Input and Interaction Terms (Phase 6+)
+
+### Message Skip / Countdown Skip (Phase 6+)
+**Definition:** Player ability to advance countdown sequences instantly by pressing space key; each press advances exactly one message and resets the timer.  
+**Context:** Applied to welcome intro, level countdown, and level complete pause sequences; prevents waiting through delays.  
+**Behavior:** One-way progression only — pressing space cannot go back to previous messages. Rapid presses skip multiple messages in succession.  
+**Implementation:** Space press (`input_handler.is_shoot_pressed()`) increments message index and resets associated timer (`*_start_time`). Forward-only bounds checking prevents regression.  
+**Synonyms:** Instant advance, Message advance, Skip input  
+**Example:** "Pressing space twice during countdown advances from 'Ready!' to '5' to '4', skipping '3,2,1'."  
+**Related Terms:** [[Countdown System]], [[Input Handler]], [[Forward-only Progression]]
+
+### Forward-only Progression (Phase 6+)
+**Definition:** Design pattern where state index can only stay the same or increase; never decrease/regress to previous states.  
+**Context:** Prevents bugs where timed calculation on next frame overwrites the index with a lower value after intentional skip.  
+**Algorithm:** 
+  ```
+  calculated_value = calculate_new_index()
+  if calculated_value > current_value:
+    current_value = calculated_value  # Only apply if it's a step forward
+  ```
+**Usage:** Timer reset on skip means first frame after skip has minimal elapsed time (~0ms), so calculated_index would be lower than current. Check prevents this regression.  
+**Synonyms:** Monotonic progression, One-way state tracking, Non-regressive update  
+**Example:** "forward-only check ensures skip advances message, then stays there until auto-advance after 1 second."  
+**Related Terms:** [[Message Skip]], [[Timer Management]], [[State Update]]
+
+### Timer Reset (Phase 6+)
+**Definition:** Setting a time reference to current time when state changes, so next frame's elapsed time calculation is relative to the new state.  
+**Context:** Critical for message skip feature — resetting timer when space pressed gives new message a fresh 1-second window.  
+**Mechanism:** `*_start_time = time.time()` captures current time; next frame elapsed time is `time.time() - *_start_time ≈ small_value`  
+**Why Needed:** Without reset, elapsed time would accumulate from previous message, causing index calculation to jump and new message to skip instantly.  
+**Synonyms:** Time anchor, Reference reset, Frame reference  
+**Example:** "On space press, countdown_start_time resets so 'Ready!' message has fresh 1-second window before auto-advancing."  
+**Related Terms:** [[Message Skip]], [[Forward-only Progression]], [[Delta Time]]
 
 ---
 
@@ -612,6 +648,13 @@ def check_player_boundaries(player, field):
 | **Update Phase** | Logic phase, Simulation phase | Update = most common in game loops | None |
 | **Render Phase** | Drawing phase, Display phase | Render = standard term | None |
 | **Game Loop** | Main loop, Event loop | Game loop = canonical | None |
+| **Countdown** | Level countdown, Transition timer | Countdown = canonical | None |
+| **Message Skip** | Instant advance, Skip input | Skip = intuitive; advance = descriptive | None |
+| **Forward-only** | Monotonic, One-way state, Non-regressive | Forward-only = implementation context | None |
+| **Timer Reset** | Time anchor, Reference reset | Reset = most common | None |
+| **Particle** | Visual particle, Effect sprite | Particle = standard term | Avoid "sprite" in 2D physics context |
+| **Camera Shake** | Screen shake, View shake, Impact shake | Shake = describes effect; camera = source | None |
+| **Juice** | Visual polish, Game feel, Feedback effects | Juice = game dev term; polish = generic | None |
 | **FPS** | Frame rate, Refresh rate | FPS = common; frame rate = formal | None |
 | **Config** | Settings, Constants file | Config = tweakable; constants = fixed | Distinguish from constants.py |
 | **Methods** | Functions, Behaviors | Method = OOP term; function = generic | In OOP context, say "method" |

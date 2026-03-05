@@ -36,10 +36,18 @@
 - [x] 6.5 Update `Game.update()` to call `camera.update(delta_time)` and `particle_system.update(delta_time)` every frame (all states)
 - [x] 6.6 Update `Game.render()` — apply camera offset before entity rendering, render particles after entities, reset offset before text overlays
 
-## 7. Testing & Polish
+## 7. Countdown Message Skip
 
-- [x] 7.1 Add unit tests for `Camera` — shake start, decay, rest state, offset returns (0,0) when no shake
-- [x] 7.2 Add unit tests for `ParticleSystem` — spawn_burst creates correct count, particles age and die, cap enforcement, spawn_confetti creates downward-drifting particles
-- [x] 7.3 Add unit tests for `Ball.get_color()` — correct color per size level, cap behavior for large sizes
-- [x] 7.4 Manual playtest — verify ball colors readable, pop feels satisfying, camera shake impactful but not annoying, fireworks celebratory
-- [x] 7.5 Update both GLOSSARY.md and TECHNICAL_GLOSSARY.md with new terms (Particle, Camera Shake, Fireworks, Ball Color Gradient, Juice)
+- [x] 7.1 Update `update_initial_welcome()` — check for space press, increment message index directly, reset `welcome_start_time` timer when space pressed, use forward-only bounds checking to prevent regression
+- [x] 7.2 Update `update_countdown()` — check for space press, increment message index directly, reset `countdown_start_time` timer when space pressed, use forward-only bounds checking to prevent regression  
+- [x] 7.3 Update `update_level_complete_pause()` — check for space press, increment message index directly, reset `level_complete_start_time` timer when space pressed, use forward-only bounds checking to prevent regression
+- [x] 7.4 Verify all three countdown states inherit input_handler from Game and can check `is_shoot_pressed()` without additional setup
+
+## 8. Testing & Polish
+
+- [ ] 8.1 Add unit tests for `Camera` — shake start, decay, rest state, offset returns (0,0) when no shake
+- [ ] 8.2 Add unit tests for `ParticleSystem` — spawn_burst creates correct count, particles age and die, cap enforcement, spawn_confetti creates downward-drifting particles
+- [ ] 8.3 Add unit tests for `Ball.get_color()` — correct color per size level, cap behavior for large sizes
+- [ ] 8.4 Add unit tests for countdown skip logic — verify message index advances on space press, timer resets, forward-only bounds checking prevents regression
+- [ ] 8.5 Manual playtest — verify ball colors readable, pop feels satisfying, camera shake impactful but not annoying, fireworks celebratory, countdown skip responsive and intuitive
+- [ ] 8.6 Update both GLOSSARY.md and TECHNICAL_GLOSSARY.md with new terms (Particle, Camera Shake, Fireworks, Ball Color Gradient, Juice, Message Skip, Countdown Skip, Forward-only progression)
