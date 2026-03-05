@@ -71,7 +71,7 @@ class LevelManager:
         # Find the largest power of 2 that fits in this level range
         # This creates a natural progression of difficulty
         ball_size = 0
-        while 2 ** ball_size < level:
+        while 2 ** (ball_size + 1) <= level:
             ball_size += 1
 
         # Ensure level-spawned balls always move horizontally.

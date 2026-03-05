@@ -248,7 +248,7 @@ class Game:
         self.current_message_index = 0
     
     def start_level_countdown(self):
-        """Start the countdown before a level starts (2, 1, Start)."""
+        """Start the countdown before a level starts (1, Start)."""
         self.state = "level_countdown"
         self.countdown_start_time = time.time()
         self.current_message_index = 0
@@ -276,7 +276,7 @@ class Game:
             self.start_level_countdown()
     
     def update_countdown(self):
-        """Update level countdown state (2, 1, Start)."""
+        """Update level countdown state (1, Start)."""
         if self.state != "level_countdown":
             return
         
@@ -330,21 +330,9 @@ class Game:
             )
     
     def render_countdown(self):
-        """Render the level countdown message (2, 1, Start)."""
+        """Render the level countdown message (1, Start)."""
         if self.current_message_index < len(CONFIG["LEVEL_COUNTDOWN_MESSAGES"]):
             message = CONFIG["LEVEL_COUNTDOWN_MESSAGES"][self.current_message_index]
-            
-            # Show level number with first message
-            if self.current_message_index == 0:
-                current_level = self.level_manager.get_current_level()
-                level_text = f"Level {current_level}"
-                self.renderer.draw_text(
-                    level_text,
-                    CONFIG["FIELD_WIDTH"] // 2,
-                    CONFIG["FIELD_HEIGHT"] // 2 - 60,
-                    color="white",
-                    size=36
-                )
             
             self.renderer.draw_text(
                 message,

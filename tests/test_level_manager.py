@@ -55,9 +55,10 @@ class TestLevelManager(unittest.TestCase):
         """Test level 2 configuration (should use level 3 math)."""
         configs = self.level_manager.generate_level_configuration(2)
         
-        # Level 2 should use level 3 configuration (Medium ball)
-        self.assertEqual(len(configs), 1)
-        self.assertEqual(configs[0]["size_level"], 3)  # Medium ball (2+1)
+        # Level 2 uses value 3 = 2 + 1, so we expect two balls.
+        self.assertEqual(len(configs), 2)
+        self.assertEqual(configs[0]["size_level"], 2)
+        self.assertEqual(configs[1]["size_level"], 1)
         self.assertEqual(configs[0]["x"], CONFIG["FIELD_WIDTH"] // 2)
         self.assertEqual(configs[0]["y"], CONFIG["FIELD_HEIGHT"] // 2)
     
@@ -75,9 +76,10 @@ class TestLevelManager(unittest.TestCase):
         """Test level 5 configuration (should use level 6 math)."""
         configs = self.level_manager.generate_level_configuration(5)
         
-        # Level 5 should use level 6 configuration (Very Large ball)
-        self.assertEqual(len(configs), 1)
-        self.assertEqual(configs[0]["size_level"], 4)  # Very Large ball (3+1)
+        # Level 5 uses value 6 = 4 + 2, so we expect two balls.
+        self.assertEqual(len(configs), 2)
+        self.assertEqual(configs[0]["size_level"], 3)
+        self.assertEqual(configs[1]["size_level"], 2)
         self.assertEqual(configs[0]["x"], CONFIG["FIELD_WIDTH"] // 2)
         self.assertEqual(configs[0]["y"], CONFIG["FIELD_HEIGHT"] // 2)
     
@@ -85,9 +87,10 @@ class TestLevelManager(unittest.TestCase):
         """Test level 8 configuration (should use level 9 math)."""
         configs = self.level_manager.generate_level_configuration(8)
         
-        # Level 8 should use level 9 configuration (Huge ball)
-        self.assertEqual(len(configs), 1)
-        self.assertEqual(configs[0]["size_level"], 5)  # Huge ball (4+1)
+        # Level 8 uses value 9 = 8 + 1, so we expect two balls.
+        self.assertEqual(len(configs), 2)
+        self.assertEqual(configs[0]["size_level"], 4)
+        self.assertEqual(configs[1]["size_level"], 1)
         self.assertEqual(configs[0]["x"], CONFIG["FIELD_WIDTH"] // 2)
         self.assertEqual(configs[0]["y"], CONFIG["FIELD_HEIGHT"] // 2)
     
