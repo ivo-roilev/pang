@@ -105,9 +105,14 @@ class Game:
         self.rope = None
         self.rope_active = False
 
+    def remove_ball(self):
+        """Remove the active ball entity from the game."""
+        self.ball = None
+
     def handle_rope_ball_collision(self):
-        """Handle rope removal flow for rope-ball collision (used by Task 6)."""
+        """Handle rope-ball collision by removing both entities immediately."""
         self.remove_rope()
+        self.remove_ball()
 
     def shoot(self):
         """
@@ -164,19 +169,26 @@ class Game:
                     self.remove_rope()
             
             # Update ball physics
-            self.ball.update(delta_time)
-            Collision.apply_gravity(self.ball, delta_time)
-            Collision.check_ball_boundaries(self.ball, self.field)
+            if self.ball is not None:
+                self.ball.update(delta_time)
+                Collision.apply_gravity(self.ball, delta_time)
+                Collision.check_ball_boundaries(self.ball, self.field)
+
+            # Task 6: rope-ball collision (head first, then side).
+            if self.is_rope_active() and self.ball is not None:
+                if Collision.check_rope_ball_collision(self.rope, self.ball):
+                    self.handle_rope_ball_collision()
             
             # Check for player-ball collision (game over condition)
-            if Collision.check_player_ball_collision(self.player, self.ball):
+            if self.ball is not None and Collision.check_player_ball_collision(self.player, self.ball):
                 self.state = "game_over"
 
     def render(self):
         """Render game state."""
         self.renderer.clear()
         self.field.render(self.renderer)
-        self.ball.render(self.renderer)
+        if self.ball is not None:
+            self.ball.render(self.renderer)
         
         # Phase 3: Render rope before player so player can occlude it while overlapping.
         if self.is_rope_active():

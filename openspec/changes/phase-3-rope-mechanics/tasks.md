@@ -148,13 +148,13 @@
 - Both entities marked for removal on collision
 
 **Acceptance Criteria:**
-- [ ] Rope head collision detected when rope tip touches ball (Pythagoras formula)
-- [ ] Rope side collision detected when rope shaft passes through ball's X range
-- [ ] Public function returns true if either head OR side collision occurs
-- [ ] Both rope and ball are removed on any collision type
-- [ ] Collision check occurs each frame
-- [ ] No false positives or missed collisions
-- [ ] Player can shoot another rope immediately after
+- [x] Rope head collision detected when rope tip touches ball (Pythagoras formula)
+- [x] Rope side collision detected when rope shaft passes through ball's X range
+- [x] Public function returns true if either head OR side collision occurs
+- [x] Both rope and ball are removed on any collision type
+- [x] Collision check occurs each frame
+- [x] No false positives or missed collisions
+- [x] Player can shoot another rope immediately after
 
 **Implementation Notes:**
 - Head collision: `distance² = (rope.x - ball.x)² + (rope.y_head - ball.y)² < radius²`

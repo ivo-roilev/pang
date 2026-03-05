@@ -161,3 +161,66 @@ class Collision:
             return True
 
         return False
+
+    @staticmethod
+    def _check_rope_head_collision(rope, ball):
+        """
+        Check rope tip (point) collision with ball (circle).
+
+        Args:
+            rope: Rope instance
+            ball: Ball instance
+
+        Returns:
+            bool: True when rope head touches ball
+        """
+        head = rope.get_head_position()
+        dx = rope.position["x"] - ball.position["x"]
+        dy = head["y"] - ball.position["y"]
+        distance_squared = dx * dx + dy * dy
+        return distance_squared < (ball.radius * ball.radius)
+
+    @staticmethod
+    def _check_rope_side_collision(rope, ball):
+        """
+        Check rope shaft (vertical line) collision with ball (circle bounds).
+
+        Args:
+            rope: Rope instance
+            ball: Ball instance
+
+        Returns:
+            bool: True when rope shaft overlaps ball bounds
+        """
+        ball_bounds = ball.get_bounds()
+        rope_x = rope.position["x"]
+        rope_head_y = rope.get_head_position()["y"]
+        rope_base_y = rope.position["y"]
+
+        horizontal_overlap = ball_bounds["left"] < rope_x < ball_bounds["right"]
+        vertical_overlap = rope_base_y >= ball_bounds["top"] and rope_head_y <= ball_bounds["bottom"]
+        return horizontal_overlap and vertical_overlap
+
+    @staticmethod
+    def check_rope_ball_collision(rope, ball):
+        """
+        Public rope-ball collision check using head-first dual detection.
+
+        Detection order:
+        1. Rope head collision (point-circle)
+        2. Rope side collision (line-circle)
+
+        Args:
+            rope: Rope instance
+            ball: Ball instance
+
+        Returns:
+            bool: True when either head or side collision is detected
+        """
+        if rope is None or ball is None or not rope.active:
+            return False
+
+        if Collision._check_rope_head_collision(rope, ball):
+            return True
+
+        return Collision._check_rope_side_collision(rope, ball)
