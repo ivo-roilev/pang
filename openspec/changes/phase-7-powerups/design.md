@@ -1,113 +1,117 @@
-## Power-Up System Design
+## Context
 
-### 1. Power-Up Drops — Strategic Rewards from Ball Destruction
+Phase 6 completed visual polish (particles, camera shake, ball color gradients). The game has a solid core loop: player moves, shoots rope, balls bounce and split, levels progress with countdown transitions. However, gameplay depth is limited to one rope and basic avoidance.
 
-**Decision:** When balls are destroyed by rope collision, they have a chance to drop collectible power-ups. Power-ups fall with gravity and can be collected by player collision. Each power-up type has a minimum level requirement and spawn rarity.
+The existing architecture uses an entity-based OOP pattern with clear separation: `entities/` for game objects, `physics/` for collision detection, `rendering/` for display, `input/` for controls. Configuration lives in `src/config.py`. The game loop in `src/game.py` orchestrates update and render calls across all systems.
 
-**Spawn Mechanics:**
-- **Trigger**: Ball destruction via rope collision (same trigger as particle burst)
-- **Chance**: Base spawn rate with level-based modifications
-- **Position**: Drop from destroyed ball's location with slight random offset
-- **Movement**: Fall with gravity, no horizontal movement
-- **Lifetime**: 10 seconds before auto-despawn (if not collected)
-- **Collection**: Player collision pickup with visual feedback
+Phase 7 adds a power-up system that enhances player abilities temporarily when collectible items are picked up. This builds on the existing entity, collision, and rendering infrastructure without changing the core architecture.
 
-**Spawn Chance Balance:**
-```
-Level 1-2: 15% chance per ball destroyed
-Level 3-5: 20% chance per ball destroyed  
-Level 6-8: 25% chance per ball destroyed
-Level 9+: 30% chance per ball destroyed
-```
+## Goals / Non-Goals
 
-### 2. Power-Up Types — Progressive Ability Enhancement
+**Goals:**
+- Add seven distinct power-up types that create strategic depth and reward skilled play
+- Implement progressive unlock system so players discover new abilities as levels increase
+- Create clear visual communication for power-up state (active effect, duration, expiration warning)
+- Maintain the existing single-responsibility file structure (new files per concern)
+- Keep all power-up parameters configurable via `src/config.py`
 
-**Level 3: Multi-Rope (Common)**
-- **Effect**: Shoot 2-3 ropes simultaneously instead of 1
-- **Duration**: 5 seconds
-- **Visual**: Player shows 2-3 rope indicators
-- **Rarity**: Common (40% of power-ups)
+**Non-Goals:**
+- Scoring system or HUD beyond power-up indicators (deferred to future phase)
+- Lives system or persistence (deferred)
+- Sound effects (deferred)
+- Power-up stacking or combining multiple effects simultaneously
+- Permanent upgrades or progression between game sessions
 
-**Level 5: Speed Boost (Common)**
-- **Effect**: Player movement speed increased by 50%
-- **Duration**: 5 seconds
-- **Visual**: Player has motion trail effect
-- **Rarity**: Common (30% of power-ups)
+## Decisions
 
-**Level 7: Shield (Uncommon)**
-- **Effect**: Temporary invincibility to ball collisions
-- **Duration**: 5 seconds
-- **Visual**: Player has shield bubble/aura effect
-- **Rarity**: Uncommon (15% of power-ups)
+### 1. Power-Up Entity as Falling Collectible
 
-**Level 9: Piercing Rope (Uncommon)**
-- **Effect**: Rope passes through multiple balls without disappearing
-- **Duration**: Until rope reaches ceiling (not time-based)
-- **Visual**: Rope has different color/energy effect
-- **Rarity**: Uncommon (10% of power-ups)
+**Decision:** Power-ups are entity objects that spawn at a destroyed ball's position, fall with gravity, and are collected via player collision. They auto-despawn after 10 seconds.
 
-**Level 11: Anchor Rope (Rare)**
-- **Effect**: Rope attaches to ceiling and remains until ball hit
-- **Duration**: Permanent until ball collision
-- **Visual**: Rope has anchor attachment indicator
-- **Rarity**: Rare (4% of power-ups)
+**Why:** This creates a physical presence in the game world that players must actively pursue, adding a risk/reward element — do you move toward the power-up or stay safe?
 
-**Level 13: Slow Time (Rare)**
-- **Effect**: All balls move at 25% normal speed
-- **Duration**: 5 seconds
-- **Visual**: Balls have slow-motion visual effect
-- **Rarity**: Rare (0.9% of power-ups)
+**Alternatives considered:**
+- **Instant activation on ball destroy:** Too passive, removes player agency and risk/reward decisions.
+- **Sticky power-ups that stay in place:** Removes urgency. Falling items feel natural given the game's gravity-based physics.
 
-**Level 15: Freeze (Ultra-Rare)**
-- **Effect**: All balls stop moving completely
-- **Duration**: 3 seconds
-- **Visual**: Balls have ice crystal effect
-- **Rarity**: Ultra-Rare (0.1% of power-ups)
+### 2. One Active Power-Up at a Time (Non-Stacking)
 
-### 3. Collection & Expiration — Clear Player Communication
+**Decision:** Only one power-up effect can be active simultaneously. Collecting a new power-up replaces the current one immediately.
 
-**Collection Mechanics:**
-- **Trigger**: Player collision with power-up entity
-- **Effect**: Immediate activation with particle burst feedback
-- **UI**: Power-up icon appears in top-right corner
-- **Timer**: 5-second countdown with visual bar
+**Why:** Stacking multiple effects creates exponential complexity in balancing and testing. A single-effect model is simpler to implement, easier to balance, and creates strategic choice (do you keep your current effect or grab a new one?).
 
-**Expiration Warning:**
-- **Flicker**: Player icon flickers 3 times in last 1.5 seconds
-- **Audio**: Optional warning sound effect
-- **Visual**: Power-up icon pulses/red-tint as warning
+**Alternatives considered:**
+- **Effect stacking (multiple simultaneous):** Exponential balance complexity — 7 effects means 127 possible combinations. Rejected for scope and balance reasons.
+- **Queue system (effects apply in order):** Added complexity with limited gameplay benefit. Players can't meaningfully plan a queue during fast gameplay.
 
-**Non-Stacking Rules:**
-- **One Active**: Only one power-up can be active at a time
-- **Replacement**: New power-up replaces current one immediately
-- **Choice**: Players can strategically avoid collecting unwanted power-ups
+### 3. Effect System as Separate Module
 
-### 4. Visual Design — Clear Communication
+**Decision:** Create `src/entities/power_up_effects.py` as a dedicated module that applies/removes temporary modifications to player, rope, and ball systems. Effects modify entity attributes directly and restore them on expiration.
 
-**Power-Up Appearance:**
-- **Shapes**: Distinct geometric shapes per type (circle=speed, star=multi-rope, shield=shield)
-- **Colors**: Bright, saturated colors distinct from game elements
-- **Size**: 20x20px collectible icons
-- **Animation**: Gentle floating/bobbing motion
+**Why:** Separating effect logic from entity logic keeps files focused on one concern. The effects module acts as a coordinator — it knows about players, ropes, and balls, but those entities don't need to know about each other's power-up states.
 
-**UI Integration:**
-- **Active Indicator**: Top-right corner icon showing current power-up
-- **Duration Bar**: Horizontal bar showing remaining time
-- **Collection Effect**: Small particle burst on pickup
-- **Warning Effects**: Flicker and color change before expiration
+**Alternatives considered:**
+- **Effects inline in Player class:** Would bloat player.py and couple power-up logic to player entity.
+- **Observer/event pattern:** Over-engineered for 7 effects. Direct method calls are clearer for a junior developer audience.
 
-### 5. Game Balance — Strategic Depth Without Overpowering
+### 4. Power-Up Manager Orchestration
 
-**Design Philosophy:**
-- **Enhancement, Not Replacement**: Power-ups improve abilities without changing core mechanics
-- **Temporary Advantage**: Short duration creates urgency and strategic timing
-- **Risk/Reward**: Players must choose between collecting power-ups vs. positioning
-- **Progressive Complexity**: Early levels introduce basic concepts, later levels add tactical options
+**Decision:** Create `src/entities/power_up_manager.py` that owns the lifecycle: spawn decisions, active power-up tracking, collection detection, and expiration management. The game loop calls `power_up_manager.update()` each frame.
 
-**Spawn Rate Philosophy:**
-- **Constant Base Rate**: Same spawn chance across all levels
-- **Level Scaling**: Higher levels have more balls = more total spawn opportunities
-- **Rarity System**: Ultra-rare power-ups create exciting moments without breaking game
+**Why:** Centralizes all power-up coordination in one place, consistent with how `ball_manager.py` and `level_manager.py` already work in the codebase. The manager pattern is established and familiar.
 
-**Why This Approach:**
-Power-ups should create tactical decisions and exciting moments without fundamentally changing the Pang formula. The temporary nature and one-at-a-time limitation ensures players must think strategically about when to use abilities, while the progressive unlock system provides a sense of advancement and discovery.
+**Alternatives considered:**
+- **Power-up logic in game.py:** Would bloat the main game loop with spawn/collect/expire logic.
+- **Distributed across entities:** Each entity handling its own power-up state would scatter related logic.
+
+### 5. Level-Based Unlock Progression
+
+**Decision:** Each power-up type has a minimum level requirement. Only unlocked types can spawn. Levels 1–2 have no power-ups (establish core gameplay first), with the first unlock at level 3.
+
+**Why:** Progressive unlocks give players a sense of discovery and prevent overwhelming new players with too many mechanics at once. Early levels teach core gameplay; power-ups layer on complexity gradually.
+
+**Alternatives considered:**
+- **All power-ups available from level 1:** Overwhelming for new players, diminishes sense of progression.
+- **Random unlocks:** Less predictable progression, harder to balance level difficulty around available tools.
+
+### 6. Spawn Chance with Level Scaling
+
+**Decision:** When a ball is destroyed, there's a chance (15%–30% depending on level range) to spawn a power-up. The type is selected by weighted random from unlocked types based on rarity percentages.
+
+**Why:** Level scaling ensures power-ups appear more frequently as the game gets harder, compensating for increased difficulty. Rarity tiers create excitement when rare power-ups appear.
+
+**Alternatives considered:**
+- **Fixed spawn rate across all levels:** Doesn't scale with difficulty. Later levels have more balls (more spawn chances), which naturally increases total drops — but having a higher per-ball rate reinforces the feeling of reward.
+- **Guaranteed drops every N balls:** Too predictable, removes the surprise element.
+
+### 7. Rope System Enhancement via Flags
+
+**Decision:** Enhance the existing rope system with boolean flags (`is_piercing`, `is_anchor`) and a `max_ropes` count on the player. The rope entity gains optional behaviors based on these flags rather than creating subclasses.
+
+**Why:** Flag-based behavior keeps the rope system in a single file and avoids class hierarchy complexity. With only 3 special behaviors (multi, piercing, anchor), flags are simpler than a full type hierarchy.
+
+**Alternatives considered:**
+- **Rope subclasses (PiercingRope, AnchorRope):** Over-engineered for 2 additional behaviors. Would require a factory pattern and polymorphic dispatch.
+- **Strategy pattern:** Clean but adds abstraction layers unnecessary for this scope.
+
+### 8. UI Renderer as Dedicated Module
+
+**Decision:** Create `src/rendering/ui_renderer.py` for power-up UI overlay (active icon, duration bar, warning effects). Separate from `pygame_renderer.py` which handles game world rendering.
+
+**Why:** UI rendering has different concerns (screen-space positioning, HUD elements) compared to world rendering (entities, particles). Separation keeps both files focused.
+
+**Alternatives considered:**
+- **Add UI methods to pygame_renderer.py:** Would mix HUD and world rendering concerns.
+- **UI as part of power_up_manager:** Mixes game logic with rendering.
+
+## Risks / Trade-offs
+
+**[Balance complexity]** Seven power-up types with different rarities and effects require extensive playtesting. → Mitigation: All parameters configurable in config.py, start with conservative spawn rates, adjust through playtesting.
+
+**[Rope system complexity increase]** Multi-rope, piercing, and anchor behaviors add significant complexity to the existing rope system. → Mitigation: Flag-based approach keeps changes contained. Each behavior is independently testable.
+
+**[Effect timing edge cases]** Power-up expiration during active rope flight or mid-collision could cause inconsistent states. → Mitigation: Effects module handles clean removal with guard checks. Ropes in flight complete their current trajectory even if effect expires.
+
+**[Visual clutter]** Multiple falling power-ups plus active effect visuals could overwhelm the screen. → Mitigation: Power-ups are small (20×20px), limited spawn rate, and auto-despawn keeps the field clean.
+
+**[Performance impact]** Additional entities and per-frame effect checks add processing overhead. → Mitigation: Power-up count is inherently limited (spawn rate × ball destruction rate). Effect checks are simple boolean flags, not complex calculations.

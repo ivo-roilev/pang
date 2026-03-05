@@ -1,0 +1,44 @@
+## ADDED Requirements
+
+### Requirement: Active power-up icon displayed in HUD
+The UI SHALL display an icon representing the currently active power-up in the top-right corner of the screen. The icon SHALL match the power-up's color and shape. When no power-up is active, no icon is displayed.
+
+#### Scenario: Power-up activated shows icon
+- **WHEN** a power-up effect becomes active
+- **THEN** the corresponding icon appears in the top-right corner of the screen
+
+#### Scenario: Power-up expires hides icon
+- **WHEN** the active power-up effect expires or is replaced
+- **THEN** the icon is removed (or replaced with the new power-up's icon)
+
+#### Scenario: No active power-up shows nothing
+- **WHEN** no power-up effect is active
+- **THEN** the top-right corner is empty (no power-up UI elements)
+
+---
+
+### Requirement: Duration timer bar shows remaining time
+The UI SHALL display a horizontal bar below the active power-up icon showing the remaining duration as a proportion of total duration. The bar SHALL decrease from full to empty as time passes.
+
+#### Scenario: Timer bar shows full duration at activation
+- **WHEN** a time-based power-up is activated
+- **THEN** the duration bar appears at full width
+
+#### Scenario: Timer bar decreases over time
+- **WHEN** a time-based power-up is active
+- **THEN** the bar width decreases proportionally each frame
+- **AND** the bar reaches zero width when the effect expires
+
+#### Scenario: Shot-based effects show no timer bar
+- **WHEN** a piercing rope or anchor rope effect is active
+- **THEN** no duration timer bar is displayed (effect is not time-based)
+
+---
+
+### Requirement: Collection effect provides visual feedback
+The UI SHALL trigger a small particle burst at the power-up's position when the player collects it. The particles SHALL use the power-up's color.
+
+#### Scenario: Collecting power-up triggers particle burst
+- **WHEN** player collects a power-up entity
+- **THEN** a particle burst effect is spawned at the power-up's position
+- **AND** the particles match the collected power-up's color
