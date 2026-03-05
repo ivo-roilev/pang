@@ -142,10 +142,10 @@ class TestLevelManager(unittest.TestCase):
         """Test that ball directions alternate properly."""
         configs = self.level_manager.generate_level_configuration(5)
         
-        # Check that directions alternate (odd/even based on size)
+        # Check that directions are always horizontal and parity-based.
         for config in configs:
             size = config["size_level"]
-            expected_direction = (size - 1) % 2  # based on original ball_size before +1
+            expected_direction = 1 if ((size - 1) % 2 == 1) else -1
             self.assertEqual(config["x_direction"], expected_direction)
 
 

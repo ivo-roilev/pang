@@ -18,18 +18,28 @@ class TestLevelProgression(unittest.TestCase):
         self.game = Game()
         self.level_manager = LevelManager()
         self.ball_manager = BallManager()
+
+    def _fast_forward_to_level_countdown(self):
+        """Advance game from initial welcome to level countdown."""
+        self.game.welcome_start_time = 0
+        self.game.update_initial_welcome()
+
+    def _fast_forward_to_playing(self):
+        """Advance game from non-playing intro states to playing."""
+        self._fast_forward_to_level_countdown()
+        self.game.countdown_start_time = 0
+        self.game.update_countdown()
     
     def test_complete_level_flow(self):
         """Test complete level from start to finish."""
         # Initialize game
         self.game.init()
         
-        # Should start in countdown state
-        self.assertEqual(self.game.state, "level_countdown", "Should start in countdown state")
-        
-        # Fast-forward through countdown
-        self.game.countdown_start_time = 0  # Force countdown to finish
-        self.game.update_countdown()
+        # Should start in initial welcome state
+        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
+
+        # Fast-forward through welcome and countdown
+        self._fast_forward_to_playing()
         
         # Should transition to playing state
         self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
@@ -87,8 +97,12 @@ class TestLevelProgression(unittest.TestCase):
         # Initialize game
         self.game.init()
         
-        # Should be in countdown state
-        self.assertEqual(self.game.state, "level_countdown", "Should start in countdown")
+        # Should be in initial welcome state
+        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome")
+
+        # Move to countdown state
+        self._fast_forward_to_level_countdown()
+        self.assertEqual(self.game.state, "level_countdown", "Should enter countdown after welcome")
         
         # Should prevent gameplay during countdown (input is ignored in countdown state)
         initial_player_x = self.game.player.position["x"]
@@ -109,6 +123,9 @@ class TestLevelProgression(unittest.TestCase):
         """Test progression through multiple levels."""
         # Initialize game
         self.game.init()
+
+        # Move from initial welcome into the first level countdown.
+        self._fast_forward_to_level_countdown()
         
         # Progress through levels 1-3
         for target_level in [1, 2, 3]:
@@ -178,8 +195,8 @@ class TestLevelProgression(unittest.TestCase):
                 self.assertLessEqual(config["y"], CONFIG["FIELD_HEIGHT"], 
                                    "Y position should be within field")
                 
-                # Direction should be valid (0 is valid in current implementation)
-                self.assertIn(config["x_direction"], [-1, 0, 1], "Direction should be -1, 0, or 1")
+                # Direction should always be horizontal at level spawn.
+                self.assertIn(config["x_direction"], [-1, 1], "Direction should be -1 or 1")
     
     def test_ball_creation_integration(self):
         """Test ball creation through level manager."""
@@ -207,12 +224,11 @@ class TestLevelProgression(unittest.TestCase):
         # Initialize game
         self.game.init()
         
-        # Initial state should be countdown
-        self.assertEqual(self.game.state, "level_countdown", "Should start in countdown state")
-        
-        # Complete countdown
-        self.game.countdown_start_time = 0
-        self.game.update_countdown()
+        # Initial state should be initial welcome
+        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
+
+        # Complete welcome and countdown
+        self._fast_forward_to_playing()
         
         # Should go to playing
         self.assertEqual(self.game.state, "playing", "Should enter playing state")

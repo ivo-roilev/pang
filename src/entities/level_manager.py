@@ -73,13 +73,19 @@ class LevelManager:
         ball_size = 0
         while 2 ** ball_size < level:
             ball_size += 1
+
+        # Ensure level-spawned balls always move horizontally.
+        if ball_size % 2 == 1:
+            x_direction = 1  # 1 means the ball starts moving to the right.
+        else:
+            x_direction = -1  # -1 means the ball starts moving to the left.
         
         # Add the main ball
         configurations.append({
             "size_level": ball_size + 1, # 0-indexed to 1-indexed
             "x": CONFIG["FIELD_WIDTH"] // 2,
             "y": CONFIG["FIELD_HEIGHT"] // 2,
-            "x_direction": ball_size % 2  # odd = right, even = left
+            "x_direction": x_direction
         })
 
         # Add smaller balls, recursively
