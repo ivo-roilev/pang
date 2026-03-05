@@ -81,3 +81,32 @@ The power-up manager SHALL track the remaining duration of the active effect and
 - **WHEN** a piercing rope or anchor rope is used (rope fired and completes)
 - **THEN** the effect is consumed and removed
 - **AND** player returns to normal rope behavior
+
+---
+
+### Requirement: Power-up manager has defined attributes and interface
+The PowerUpManager SHALL maintain the following state: `active_power_up` (currently active PowerUpType or None), `active_duration_remaining` (seconds until current effect expires), `power_ups` (list of PowerUp entities currently in the game world), and `unlocked_types` (set of PowerUpType available at current level). The manager SHALL expose `update(delta_time)`, `spawn_from_ball(ball_position, level)`, `collect_power_up(power_up)`, `get_spawn_chance(level)`, and `is_type_unlocked(power_type, level)` methods.
+
+#### Scenario: Manager created with empty state
+- **WHEN** a new PowerUpManager is created
+- **THEN** active_power_up SHALL be None, power_ups list SHALL be empty, and unlocked_types SHALL be empty
+
+#### Scenario: Manager update processes all power-ups
+- **WHEN** `update(delta_time)` is called each frame
+- **THEN** the manager SHALL update all power-up entity positions, check for player collection, remove expired power-ups, and count down active effect duration
+
+---
+
+### Requirement: Power-up manager integrates with game systems
+The PowerUpManager SHALL integrate with ball destruction (spawn trigger), player collision (collection), the effects system (activation/removal), and the UI renderer (active status reporting).
+
+#### Scenario: Ball destruction triggers spawn check
+- **WHEN** a ball is destroyed by rope collision
+- **THEN** game.py SHALL call `power_up_manager.spawn_from_ball(ball_position, current_level)`
+
+#### Scenario: Manager provides active status for UI
+- **WHEN** the UI renderer queries current power-up status
+- **THEN** the manager SHALL provide the active power-up type (or None) and remaining duration
+- **WHEN** a piercing rope or anchor rope is used (rope fired and completes)
+- **THEN** the effect is consumed and removed
+- **AND** player returns to normal rope behavior

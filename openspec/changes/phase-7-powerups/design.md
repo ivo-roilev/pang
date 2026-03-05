@@ -22,6 +22,9 @@ Phase 7 adds a power-up system that enhances player abilities temporarily when c
 - Power-up stacking or combining multiple effects simultaneously
 - Permanent upgrades or progression between game sessions
 
+**Design Philosophy — Enhancement, Not Replacement:**
+Power-ups improve abilities without changing core mechanics. The temporary nature and one-at-a-time limitation ensures players think strategically about when to use abilities. The progressive unlock system provides a sense of advancement and discovery. Power-ups should create tactical decisions and exciting moments without fundamentally changing the Pang formula.
+
 ## Decisions
 
 ### 1. Power-Up Entity as Falling Collectible
@@ -94,7 +97,33 @@ Phase 7 adds a power-up system that enhances player abilities temporarily when c
 - **Rope subclasses (PiercingRope, AnchorRope):** Over-engineered for 2 additional behaviors. Would require a factory pattern and polymorphic dispatch.
 - **Strategy pattern:** Clean but adds abstraction layers unnecessary for this scope.
 
-### 8. UI Renderer as Dedicated Module
+### 8. Spawn Position with Random Offset
+
+**Decision:** Power-ups spawn at the destroyed ball's position with a slight random offset (±10px horizontally), not at the exact center.
+
+**Why:** A small offset prevents power-ups from always appearing at the exact same spot as the particle burst, making the drop feel more natural and less mechanical.
+
+**Alternatives considered:**
+- **Exact ball center:** Visually overlaps with the pop particle burst, making the power-up less visible at the moment of spawn.
+- **Large random spread:** Could spawn power-ups in confusing locations far from the action.
+
+### 9. Bobbing Animation for Falling Power-Ups
+
+**Decision:** Power-ups have a gentle floating/bobbing motion (sinusoidal vertical oscillation) while falling, in addition to gravity.
+
+**Why:** A subtle bob makes power-ups visually distinct from other game elements (balls, particles) and signals "this is interactive / collectible" at a glance. Static falling items could be mistaken for debris.
+
+**Alternatives considered:**
+- **Static fall only:** Less visually engaging, harder to distinguish from particle effects.
+- **Rotation animation:** More complex to implement for geometric shapes; bobbing achieves the same "alive" feeling with simpler math.
+
+### 10. Explicit Render Order
+
+**Decision:** Power-ups render in a specific layer order: field → power-ups → player → ropes → particles → UI overlay → text overlays.
+
+**Why:** Power-ups must be visible behind the player (so the player doesn't obscure them) but in front of the field background. UI elements render last so they're never occluded. This matches the existing render pipeline.
+
+### 11. UI Renderer as Dedicated Module
 
 **Decision:** Create `src/rendering/ui_renderer.py` for power-up UI overlay (active icon, duration bar, warning effects). Separate from `pygame_renderer.py` which handles game world rendering.
 
@@ -114,4 +143,4 @@ Phase 7 adds a power-up system that enhances player abilities temporarily when c
 
 **[Visual clutter]** Multiple falling power-ups plus active effect visuals could overwhelm the screen. → Mitigation: Power-ups are small (20×20px), limited spawn rate, and auto-despawn keeps the field clean.
 
-**[Performance impact]** Additional entities and per-frame effect checks add processing overhead. → Mitigation: Power-up count is inherently limited (spawn rate × ball destruction rate). Effect checks are simple boolean flags, not complex calculations.
+**[Performance impact]** Additional entities and per-frame effect checks add processing overhead. → Mitigation: Power-up count is inherently limited (spawn rate × ball destruction rate). Effect checks are simple boolean flags, not complex calculations. Consider entity pooling for power-up objects to reduce allocation overhead if profiling shows GC pressure.

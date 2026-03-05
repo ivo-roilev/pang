@@ -115,3 +115,14 @@ All time-based power-up effects SHALL display a flicker warning during the last 
 #### Scenario: Non-time-based effects have no warning
 - **WHEN** a piercing rope or anchor rope effect is active (shot-based, not time-based)
 - **THEN** no flicker warning is displayed
+
+---
+
+### Requirement: All effects can be removed cleanly at once
+The effects system SHALL provide a `remove_all_effects(player, balls)` method that clears ALL active power-up modifications from all entities. This SHALL be used on level transitions, game resets, and when replacing an active effect.
+
+#### Scenario: Remove all effects on level transition
+- **WHEN** `remove_all_effects(player, balls)` is called
+- **THEN** player speed multiplier returns to 1.0, invincibility is removed, rope limit returns to 1
+- **AND** all ball speed multipliers return to 1.0, frozen balls resume movement
+- **AND** all power-up visual effects on entities are cleared

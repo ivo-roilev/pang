@@ -42,3 +42,16 @@ The UI SHALL trigger a small particle burst at the power-up's position when the 
 - **WHEN** player collects a power-up entity
 - **THEN** a particle burst effect is spawned at the power-up's position
 - **AND** the particles match the collected power-up's color
+
+---
+
+### Requirement: Power-up UI renders in correct layer order
+The power-up UI elements SHALL render after all game entities (field, balls, ropes, player, particles) but before text overlays (game over, countdown messages). Falling power-up entities SHALL render behind the player but in front of the field background.
+
+#### Scenario: Render order during gameplay
+- **WHEN** the game renders a frame with power-ups present
+- **THEN** the render order SHALL be: field → falling power-ups → player → ropes → particles → UI overlay (icon + timer bar) → text overlays
+
+#### Scenario: UI overlay not affected by camera shake
+- **WHEN** camera shake is active AND a power-up UI indicator is displayed
+- **THEN** the power-up icon and timer bar SHALL remain stable (not affected by camera offset)

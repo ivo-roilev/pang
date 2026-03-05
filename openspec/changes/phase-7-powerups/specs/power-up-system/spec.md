@@ -5,7 +5,7 @@ The system SHALL create a power-up entity at the position of a destroyed ball wh
 
 #### Scenario: Power-up spawns on ball destruction
 - **WHEN** a ball is destroyed by rope collision AND the spawn chance roll succeeds
-- **THEN** a power-up entity is created at the destroyed ball's position
+- **THEN** a power-up entity is created at the destroyed ball's position with a slight random horizontal offset (±10px)
 - **AND** the power-up type is selected by weighted random from unlocked types
 
 #### Scenario: Power-up falls with gravity
@@ -50,3 +50,34 @@ Each power-up type SHALL have a unique color and shape to allow players to ident
 #### Scenario: Power-up size is consistent
 - **WHEN** any power-up entity is rendered
 - **THEN** it SHALL be displayed at 20×20 pixels regardless of type
+
+---
+
+### Requirement: Power-up entity has defined attributes and interface
+The PowerUp entity SHALL have the following attributes: `x`, `y` (position), `type` (PowerUpType enum), `velocity_y` (falling speed, gravity-affected), `lifetime` (10-second countdown), `collected` (boolean flag), and `spawn_time` (creation timestamp). The entity SHALL expose `update(delta_time)`, `render(renderer)`, `collect()`, and `is_expired()` methods.
+
+#### Scenario: PowerUp entity created with correct attributes
+- **WHEN** a new PowerUp entity is created at position (100, 200) with type MULTI_ROPE
+- **THEN** it SHALL have x=100, y=200, type=MULTI_ROPE, velocity_y=0, lifetime=10.0, collected=False
+
+#### Scenario: is_expired returns true after lifetime
+- **WHEN** a power-up's age exceeds its lifetime value (10 seconds)
+- **THEN** `is_expired()` SHALL return True
+
+#### Scenario: collect marks entity as collected
+- **WHEN** `collect()` is called on a power-up entity
+- **THEN** `collected` SHALL be set to True
+
+---
+
+### Requirement: Power-ups have bobbing animation while falling
+Power-up entities SHALL display a gentle floating/bobbing motion (sinusoidal vertical oscillation) overlaid on their gravity-based falling movement. This makes power-ups visually distinct from other game elements and signals interactivity.
+
+#### Scenario: Power-up bobs while falling
+- **WHEN** a power-up is falling under gravity
+- **THEN** its rendered position SHALL oscillate vertically with a small sinusoidal offset
+- **AND** the oscillation SHALL not affect collision detection (only visual)
+
+#### Scenario: Bobbing stops on ground
+- **WHEN** a power-up reaches the ground and stops falling
+- **THEN** the bobbing animation SHALL continue until the power-up despawns or is collected

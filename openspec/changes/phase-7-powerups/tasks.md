@@ -9,13 +9,14 @@
 - [ ] 2.2 Implement gravity-based falling movement and ground collision — power-up falls downward each frame, stops at ground boundary
 - [ ] 2.3 Implement auto-despawn after 10-second lifetime — remove entity when timer expires
 - [ ] 2.4 Add distinct visual rendering per type — unique color and geometric shape for each of the 7 power-up types at 20×20px
+- [ ] 2.5 Add bobbing animation — sinusoidal vertical oscillation overlaid on gravity fall for visual distinction (render-only, no collision effect)
 
 ## 3. Power-Up Manager
 
 - [ ] 3.1 Create `src/entities/power_up_manager.py` — PowerUpManager class that owns the full power-up lifecycle
 - [ ] 3.2 Implement level-based unlock tracking — determine which power-up types are available at the current level
 - [ ] 3.3 Implement spawn chance calculation — roll spawn probability based on current level range and select type by weighted rarity from unlocked pool
-- [ ] 3.4 Implement spawn-from-ball-destruction — create power-up entity at destroyed ball's position when spawn roll succeeds
+- [ ] 3.4 Implement spawn-from-ball-destruction — create power-up entity at destroyed ball's position (with ±10px random horizontal offset) when spawn roll succeeds
 - [ ] 3.5 Implement collection detection — check player-powerup collision each frame, activate effect on contact
 - [ ] 3.6 Implement active effect tracking and expiration — track current effect type, duration countdown, and clean removal on expiry
 - [ ] 3.7 Implement non-stacking replacement — when collecting a new power-up while one is active, remove current effect before activating new one
@@ -30,6 +31,7 @@
 - [ ] 4.6 Implement anchor rope effect — set player anchor_rope flag, consume on rope fire
 - [ ] 4.7 Implement slow time effect — set ball speed multiplier to 0.25 on all balls, restore to 1.0 on removal
 - [ ] 4.8 Implement freeze effect — store ball velocities, set to zero, restore on removal; add frozen visual state
+- [ ] 4.9 Implement `remove_all_effects(player, balls)` — clean removal of all active modifications for level transitions and game resets
 
 ## 5. Player Integration
 
