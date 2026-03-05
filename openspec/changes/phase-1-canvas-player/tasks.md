@@ -27,9 +27,11 @@
 - Constants file: `src/constants.py`
 
 **Acceptance Criteria:**
-- [ ] Directories exist
-- [ ] Entry point runs without errors
-- [ ] Game class instantiable
+- [x] Directories exist
+- [x] Entry point runs without errors
+- [x] Game class instantiable
+
+**Status:** ✅ COMPLETED
 
 **Commit:** `feat: Set up Phase 1 project structure with Game class skeleton`
 
@@ -46,10 +48,12 @@
 - Pygame implementation: `src/rendering/pygame_renderer.py`
 
 **Acceptance Criteria:**
-- [ ] Abstract interface defined (clear(), draw_rect(), present())
-- [ ] PygameRenderer implements interface
-- [ ] No rendering code in game logic
-- [ ] Can instantiate renderer
+- [x] Abstract interface defined (clear(), draw_rect(), present())
+- [x] PygameRenderer implements interface
+- [x] No rendering code in game logic
+- [x] Can instantiate renderer
+
+**Status:** ✅ COMPLETED
 
 **Spec Reference:** FR-7 (Game Loop requires rendering)
 
@@ -70,10 +74,12 @@
 - 60 FPS target
 
 **Acceptance Criteria:**
-- [ ] Game loop runs continuously
-- [ ] Maintains ~60 FPS
-- [ ] Delta time calculated correctly
-- [ ] Can run until user closes window
+- [x] Game loop runs continuously
+- [x] Maintains ~60 FPS
+- [x] Delta time calculated correctly
+- [x] Can run until user closes window
+
+**Status:** ✅ COMPLETED
 
 **Spec Reference:** FR-7 (Game Loop)
 
@@ -93,10 +99,12 @@
 - Provides boundary getter methods for collision
 
 **Acceptance Criteria:**
-- [ ] Field class created with proper structure
-- [ ] Renders all 4 boundaries with distinct colors
-- [ ] Boundary getter methods work correctly
-- [ ] No hardcoded values (uses config)
+- [x] Field class created with proper structure
+- [x] Renders all 4 boundaries with distinct colors
+- [x] Boundary getter methods work correctly
+- [x] No hardcoded values (uses config)
+
+**Status:** ✅ COMPLETED
 
 **Spec Reference:** FR-1 (Field Rendering)
 
@@ -116,10 +124,12 @@
 - Render method
 
 **Acceptance Criteria:**
-- [ ] Player class created
-- [ ] Player appears as blue rectangle
-- [ ] Player positioned on ground, centered horizontally
-- [ ] Player does not overlap walls at start
+- [x] Player class created
+- [x] Player appears as blue rectangle
+- [x] Player positioned on ground, centered horizontally
+- [x] Player does not overlap walls at start
+
+**Status:** ✅ COMPLETED (stub for now, no movement)
 
 **Spec Reference:** FR-2 (Player Representation)
 
@@ -248,20 +258,20 @@
 Before marking Phase 1 complete, verify all criteria from **spec.md** Validation Criteria section:
 
 **Visual & Gameplay:**
-- [ ] Static field renders with 4 boundaries (gray walls, green ground)
-- [ ] Player visible as blue rectangle
-- [ ] Player positioned on ground, centered horizontally
+- [x] Static field renders with 4 boundaries (gray walls, green ground)
+- [x] Player visible as blue rectangle
+- [x] Player positioned on ground, centered horizontally
 - [ ] Left arrow/A key moves player left smoothly
 - [ ] Right arrow/D key moves player right smoothly
 - [ ] Player stops exactly at walls (no overlap, no gap)
 - [ ] Pressing both keys simultaneously → right takes precedence (or no motion)
-- [ ] Game maintains ~60 FPS (smooth, no stuttering)
+- [x] Game maintains ~60 FPS (smooth, no stuttering)
 
 **Code Quality:**
-- [ ] Code organized in folders by concern (entities/, physics/, rendering/, input/)
-- [ ] All classes and public methods have docstrings
-- [ ] No hardcoded values (all in config.py or constants.py)
-- [ ] Clear separation: game logic ≠ rendering ≠ input
+- [x] Code organized in folders by concern (entities/, physics/, rendering/, input/)
+- [x] All classes and public methods have docstrings
+- [x] No hardcoded values (all in config.py or constants.py)
+- [x] Clear separation: game logic ≠ rendering ≠ input
 
 **Testing & Documentation:**
 - [ ] At least one unit test exists and passes
@@ -271,9 +281,9 @@ Before marking Phase 1 complete, verify all criteria from **spec.md** Validation
 - [ ] README.md shows current phase status
 
 **Architecture (Platform Agnosticism):**
-- [ ] Renderer is abstract (game logic doesn't import PygameRenderer directly)
-- [ ] InputHandler abstracted from Pygame internals
-- [ ] Game logic works with any Renderer implementation
+- [x] Renderer is abstract (game logic doesn't import PygameRenderer directly)
+- [x] InputHandler abstracted from Pygame internals
+- [x] Game logic works with any Renderer implementation
 
 ---
 
