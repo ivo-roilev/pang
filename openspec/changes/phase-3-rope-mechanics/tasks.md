@@ -27,11 +27,11 @@
 - Rope instance created and managed by Game
 
 **Acceptance Criteria:**
-- [ ] Rope class created with position, extent (length), and active state
-- [ ] Rope has update() and render() methods (update does nothing yet)
-- [ ] Rope renders at game start (stationary, at player center, extending upward)
-- [ ] Rope doesn't interfere with existing player/ball gameplay
-- [ ] All methods have docstrings
+- [x] Rope class created with position, extent (length), and active state
+- [x] Rope has update() and render() methods (update does nothing yet)
+- [x] Rope renders at game start (stationary, at player center, extending upward)
+- [x] Rope doesn't interfere with existing player/ball gameplay
+- [x] All methods have docstrings
 
 **Spec Reference:** Requirement: "Player can shoot rope upward" (foundation)
 

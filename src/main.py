@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """
-Pang Game - Phase 1: Core Canvas & Player
+Pang Game - Phase 3: Rope & Ball-Rope Interaction
 Entry point for the game.
 """
+
+import sys
+import os
+
+# Add src directory to Python path for imports
+sys.path.insert(0, os.path.dirname(__file__))
 
 from game import Game
 

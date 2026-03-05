@@ -61,6 +61,23 @@ class PygameRenderer(Renderer):
         
         pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius))
     
+    def draw_line(self, x1, y1, x2, y2, color, width=1):
+        """
+        Draw a line between two points.
+        
+        Args:
+            x1: Starting X coordinate
+            y1: Starting Y coordinate
+            x2: Ending X coordinate
+            y2: Ending Y coordinate
+            color: Color name (string) or RGB tuple
+            width: Line width in pixels
+        """
+        if isinstance(color, str):
+            color = COLORS.get(color, COLORS["white"])
+        
+        pygame.draw.line(self.display, color, (int(x1), int(y1)), (int(x2), int(y2)), int(width))
+
     def draw_text(self, text, x, y, color="white", size=36):
         """
         Draw text on screen.

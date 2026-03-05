@@ -8,6 +8,7 @@ from input.input_handler import InputHandler
 from entities.field import Field
 from entities.player import Player
 from entities.ball import Ball
+from entities.rope import Rope
 from physics.collision import Collision
 from config import CONFIG
 
@@ -22,6 +23,7 @@ class Game:
         self.field = None
         self.player = None
         self.ball = None
+        self.rope = None  # Phase 3: Rope entity
         self.state = "playing"  # "playing" or "game_over"
         self.last_time = 0
         self.running = True
@@ -33,7 +35,7 @@ class Game:
         self.renderer = PygameRenderer(
             CONFIG["FIELD_WIDTH"],
             CONFIG["FIELD_HEIGHT"],
-            "Pang - Phase 2"
+            "Pang - Phase 3"
         )
         
         self.input_handler = InputHandler()
@@ -54,6 +56,12 @@ class Game:
             x=CONFIG["FIELD_WIDTH"] // 2,
             y=CONFIG["FIELD_HEIGHT"] // 3,
             radius=CONFIG["BALL_RADIUS"]
+        )
+        
+        # Phase 3: Initialize rope at player center (stationary for Task 1)
+        self.rope = Rope(
+            x=self.player.position["x"] + CONFIG["PLAYER_WIDTH"] // 2,
+            y=self.player.position["y"]
         )
 
     def start(self):
@@ -87,6 +95,9 @@ class Game:
             self.player.update(delta_time, self.input_handler)
             Collision.check_player_boundaries(self.player, self.field)
             
+            # Phase 3: Update rope (before collision checks)
+            self.rope.update(delta_time)
+            
             # Update ball physics
             self.ball.update(delta_time)
             Collision.apply_gravity(self.ball, delta_time)
@@ -102,6 +113,9 @@ class Game:
         self.field.render(self.renderer)
         self.ball.render(self.renderer)
         self.player.render(self.renderer)
+        
+        # Phase 3: Render rope (on top of ball and player)
+        self.rope.render(self.renderer)
         
         # Show game over message if in game over state
         if self.state == "game_over":

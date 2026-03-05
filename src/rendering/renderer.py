@@ -42,6 +42,21 @@ class Renderer(ABC):
         pass
 
     @abstractmethod
+    def draw_line(self, x1, y1, x2, y2, color, width=1):
+        """
+        Draw a line between two points.
+        
+        Args:
+            x1: Starting X coordinate
+            y1: Starting Y coordinate
+            x2: Ending X coordinate
+            y2: Ending Y coordinate
+            color: Color (format depends on implementation)
+            width: Line width in pixels
+        """
+        pass
+
+    @abstractmethod
     def present(self):
         """Present/display the rendered frame."""
         pass
