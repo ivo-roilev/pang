@@ -7,6 +7,34 @@ This glossary maintains consistent terminology across all project documentation,
 
 ---
 
+## Project Structure Terms (From Initial Request)
+
+### Phase
+A major milestone of the game that adds one big feature. The project has 7 phases planned. [Stage, Iteration, Sprint]
+
+### Branch
+A separate copy of code for one phase only. Each phase gets its own branch that builds on the previous one. [Feature branch, Development line, Code version]
+
+### Commit
+A saved checkpoint in git with a descriptive message. Done whenever a task completes. [Snapshot, Save point, Checkpoint]
+
+### OpenSpec
+A method for documenting projects with design, proposal, specification, and tasks. Used to organize all planning documents. [Process, Workflow, Framework]
+
+### Decision Documentation
+Written explanation of why something was chosen, what alternatives existed, and why they were rejected. Stored in DECISIONS.md. [Decision log, Rationale, Justification]
+
+### Platform-Agnostic Design
+Code that works on multiple platforms (Windows, Mac, Linux). Achieved by separating game logic from platform-specific parts (rendering, input). [Cross-platform, Platform-independent, Portable]
+
+### Separate Concerns
+Grouping related code together and keeping unrelated code apart. Example: physics code separate from rendering code. [Separation of concerns, Modularity, Organization]
+
+### Junior Developer Learning Focus
+The project prioritizes learning over speed. Means: ask questions before deciding, explain options, add extra comments, go slow, review frequently. [Teaching approach, Educational focus, Mentoring style]
+
+---
+
 ## Game Domain Terms
 
 ### Entity
