@@ -658,6 +658,111 @@ def check_player_boundaries(player, field):
 | **FPS** | Frame rate, Refresh rate | FPS = common; frame rate = formal | None |
 | **Config** | Settings, Constants file | Config = tweakable; constants = fixed | Distinguish from constants.py |
 | **Methods** | Functions, Behaviors | Method = OOP term; function = generic | In OOP context, say "method" |
+| **Power-Up** | Collectible, Drop, Pickup, Buff | Power-up = canonical; drop = spawn context | Avoid "buff" (MMO terminology) |
+| **Power-Up Manager** | Drop manager, Power-up controller | Manager = matches existing codebase pattern | None |
+| **Power-Up Effects** | Effect system, Buff system | Effects = module name; system = generic | None |
+| **Non-Stacking** | Single-effect, Exclusive activation | Non-stacking = design constraint | None |
+| **Spawn Chance** | Drop rate, Spawn probability | Spawn chance = in-game; drop rate = loot context | None |
+| **Weighted Rarity** | Loot table, Weighted random | Rarity = power-up context; loot table = generic | None |
+| **Expiration Warning** | Expiry warning, Timeout flicker | Warning = user-facing; flicker = visual | None |
+
+---
+
+## Power-Up System Terms (Phase 7+)
+
+### Power-Up Entity
+**Definition:** A collectible game object that spawns at a destroyed ball's position, falls with gravity, and grants a temporary effect when the player collides with it.  
+**Context:** Extends the entity pattern used by Player, Ball, and Field. Has position, velocity, type, lifetime, and collected state.  
+**Properties:** x, y, type, velocity_y, lifetime (10s), collected (bool), spawn_time  
+**Methods:** `update(delta_time)`, `render(renderer)`, `collect()`, `is_expired()`  
+**Implementation:** `src/entities/power_up.py`  
+**Synonyms:** Power-up, Collectible, Drop, Pickup  
+**Example:** "Power-up entity spawns at ball's death position with ±10px offset and falls at 200 px/s²."  
+**Related Terms:** [[Entity]], [[Power-Up Manager]], [[Power-Up Effects]]
+
+### Power-Up Manager
+**Definition:** Orchestrator component that owns the power-up lifecycle: spawn decisions, active tracking, collection detection, and expiration management.  
+**Context:** Follows the same manager pattern as `BallManager` and `LevelManager`. Called from the game loop each frame via `update()`.  
+**Properties:** active_power_up (type or None), active_duration_remaining, power_ups (list), unlocked_types  
+**Methods:** `update(delta_time, player)`, `spawn_from_ball(ball)`, `collect(power_up)`, `get_spawn_chance(level)`, `is_type_unlocked(type, level)`  
+**Implementation:** `src/entities/power_up_manager.py`  
+**Synonyms:** Power-up controller, Power-up system, Drop manager  
+**Example:** "Power-up manager checks spawn chance (20%) when ball destroyed at level 4, then selects weighted type."  
+**Related Terms:** [[Power-Up Entity]], [[Power-Up Effects]], [[Ball Manager]], [[Level Manager]]
+
+### Power-Up Effects
+**Definition:** Dedicated module that applies and removes temporary modifications to player, rope, and ball systems when power-ups are collected or expire.  
+**Context:** Separates effect logic from entity logic (separation of concerns). The effects module knows about players, ropes, and balls, but those entities don't need to know about power-up states.  
+**Methods:** `apply_effect(type, player, ball_manager, ...)`, `remove_effect(type, player, ball_manager, ...)`, `remove_all_effects()`  
+**Implementation:** `src/entities/power_up_effects.py`  
+**Synonyms:** Effect system, Ability modifier, Buff system  
+**Example:** "Power-up effects module applies speed boost by setting player.speed_modifier = 1.5."  
+**Related Terms:** [[Power-Up Manager]], [[Non-Stacking]], [[Expiration Warning]]
+
+### Power-Up UI / UI Renderer
+**Definition:** HUD overlay module that displays active power-up status — icon indicator, duration timer bar, collection burst, and expiration warning effects.  
+**Context:** Rendered as a separate layer on top of gameplay, not affected by camera shake. Follows the explicit render order: field → power-ups → player → ropes → particles → UI → text.  
+**Implementation:** `src/rendering/ui_renderer.py`  
+**Synonyms:** HUD overlay, Power-up HUD, Status display  
+**Example:** "UI renderer draws active shield icon in top-right corner with a shrinking yellow timer bar."  
+**Related Terms:** [[Renderer]], [[Render Phase]], [[Camera Shake]]
+
+### Non-Stacking
+**Definition:** Design constraint that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current effect.  
+**Context:** Prevents exponential complexity from combining effects (7 types → 127 possible combinations). Creates strategic choice for the player.  
+**Implementation:** Manager tracks single `active_power_up` field; `collect()` calls `remove_effect()` on current before `apply_effect()` on new.  
+**Synonyms:** Single-effect, Exclusive activation, Effect replacement  
+**Example:** "Non-stacking rule means collecting Speed Boost while Shield is active removes Shield first."  
+**Related Terms:** [[Power-Up Manager]], [[Power-Up Effects]]
+
+### Level-Based Unlock
+**Definition:** System where power-up types become available progressively as the player advances through levels.  
+**Context:** Multi-Rope unlocks at level 3, each subsequent type at higher levels (5, 7, 9, 11, 13, 15). The spawn weighted selection only includes unlocked types.  
+**Implementation:** `is_type_unlocked(type, level)` checks type's `unlock_level` against current level.  
+**Synonyms:** Progressive unlock, Level gate, Unlock threshold  
+**Example:** "At level 7, Shield becomes available in the spawn pool alongside Multi-Rope and Speed Boost."  
+**Related Terms:** [[Power-Up Manager]], [[Spawn Chance]], [[Weighted Rarity]]
+
+### Spawn Chance
+**Definition:** Probability that a destroyed ball produces a power-up entity, scaling with the current level.  
+**Context:** Base rates: 15% (levels 1–2), 20% (levels 3–5), 25% (levels 6–8), 30% (level 9+). When triggered, a specific type is chosen via weighted rarity.  
+**Implementation:** `get_spawn_chance(level)` returns float; compared against random roll in `spawn_from_ball()`.  
+**Synonyms:** Drop rate, Spawn probability, Drop chance  
+**Example:** "Spawn chance at level 6 is 25%; if roll succeeds, weighted rarity selects from unlocked types."  
+**Related Terms:** [[Weighted Rarity]], [[Level-Based Unlock]], [[Power-Up Manager]]
+
+### Weighted Rarity
+**Definition:** Selection algorithm that chooses a power-up type from unlocked types based on each type's `spawn_weight` (rarity tier).  
+**Context:** Tiers: Common (30–40%), Uncommon (10–15%), Rare (0.9–4%), Ultra-Rare (0.1%). Weights are normalized across currently unlocked types.  
+**Implementation:** Sum unlocked weights, generate random value, iterate types accumulating weight until threshold crossed.  
+**Synonyms:** Weighted random selection, Rarity system, Loot table  
+**Example:** "At level 9, weighted rarity pool includes Multi-Rope (40%), Speed Boost (30%), Shield (15%), Piercing (10%)."  
+**Related Terms:** [[Spawn Chance]], [[Level-Based Unlock]], [[Power-Up Manager]]
+
+### Expiration Warning
+**Definition:** Visual feedback system that alerts the player when an active power-up is about to expire — icon/timer flicker 3 times during the last 1.5 seconds, timer bar turns red and pulses.  
+**Context:** Prevents surprise effect removal; gives player time to adjust strategy before losing ability.  
+**Implementation:** UI renderer checks `active_duration_remaining < 1.5` and toggles visibility on/off for flicker.  
+**Synonyms:** Expiry warning, Duration alert, Timeout flicker  
+**Example:** "Shield timer bar turns red and pulses 3 times in the last 1.5 seconds before Shield expires."  
+**Related Terms:** [[Power-Up UI]], [[Power-Up Effects]], [[Non-Stacking]]
+
+### Bobbing Animation
+**Definition:** Gentle vertical oscillation applied to uncollected power-up entities as they rest, using sine wave motion.  
+**Context:** Makes power-ups visually distinct from static entities and draws player attention.  
+**Parameters:** Amplitude: 3px, Frequency: 2.0 Hz  
+**Formula:** `offset_y = BOB_AMPLITUDE * sin(time * BOB_FREQUENCY * 2π)`  
+**Synonyms:** Float animation, Hover effect, Oscillation  
+**Example:** "Uncollected power-up bobs ±3px vertically at 2 Hz to attract player attention."  
+**Related Terms:** [[Power-Up Entity]], [[Visual Feedback]]
+
+### Spawn Offset
+**Definition:** Random horizontal displacement (±10px) applied when spawning a power-up from a destroyed ball's position.  
+**Context:** Prevents power-ups from stacking directly on top of each other when multiple balls are destroyed in quick succession.  
+**Implementation:** `random.uniform(-10, 10)` added to ball's x-position for power-up spawn.  
+**Synonyms:** Position jitter, Random offset, Displacement  
+**Example:** "Power-up spawns at ball.x + random(-10, 10) to avoid visual overlap with other drops."  
+**Related Terms:** [[Power-Up Entity]], [[Power-Up Manager]]
 
 ---
 
@@ -702,6 +807,6 @@ When implementing new features or phases:
 4. **Add to Glossary:** Insert alphabetically in appropriate section
 5. **Update Tasks.md:** Add "Update GLOSSARY.md" checkbox to Phase task validation
 
-**Last Updated:** Phase 4 Complete  
-**By:** Initial project setup and Phase 1-4 retrospective  
-**Next Update:** During Phase 5 planning
+**Last Updated:** Phase 7 Power-Ups specification  
+**By:** Phase 1-7 retrospective  
+**Next Update:** During Phase 7 implementation

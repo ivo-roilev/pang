@@ -8,13 +8,20 @@ The player has the option to 'shoot' at the balls. The player shoots a rope that
 
 At first level, the game starts with a single, medium-sized ball that moves slowly. Every level up, the game becomes harder, having more, bigger and/or different sized balls.
 
-## Power-ups (Future Expansion)
+## Power-ups
 
-The game could be extended with power-ups where when a ball is hit with the rope, it may drop one of two bonus chests:
-a) second rope. When the player picks that chest, the user may fire two normal ropes simultaneously.
-b) hooked rope. The player can fire only one rope, but when the rope hits the ceiling, it does not disappear but remains there until a ball hits it.
+Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Only one power-up can be active at a time — collecting a new one replaces the current effect.
 
-This would be implemented after Phase 7 as additional content.
+Seven power-up types unlock progressively through levels:
+- **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously
+- **Speed Boost** (level 5): 50% faster movement
+- **Shield** (level 7): Temporary invincibility
+- **Piercing Rope** (level 9): Rope passes through multiple balls
+- **Anchor Rope** (level 11): Rope stays at ceiling until a ball hits it
+- **Slow Time** (level 13): Balls move at 25% speed
+- **Freeze** (level 15): Balls stop completely for 3 seconds
+
+Spawn chance increases with level (15% → 30%), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effects last 5 seconds with a flicker warning in the last 1.5 seconds.
 
 ---
 
@@ -101,17 +108,20 @@ This would be implemented after Phase 7 as additional content.
 
 ---
 
-### Phase 7: Scoring & Progression
-**Learning:** Game management, persistence
+### Phase 7: Power-Ups
+**Learning:** Effect systems, manager orchestration, progressive unlocks
 
-- Score system (points per action)
-- Lives system (e.g., 3 lives)
-- Sound effects (hit, split, death)
-- Game Over when lives = 0
-- Display HUD (score, level, lives)
-- High score persistence
+- Seven power-up types: Multi-Rope, Speed Boost, Shield, Piercing Rope, Anchor Rope, Slow Time, Freeze
+- Power-ups drop from destroyed balls, fall with gravity, auto-despawn after 10 seconds
+- One active power-up at a time (non-stacking; new replaces current)
+- Level-based unlocks (Multi-Rope at level 3 through Freeze at level 15)
+- Spawn chance scales with level (15% → 30%), weighted rarity selection
+- Expiration warning: icon/timer flicker in last 1.5 seconds
+- Power-Up UI: active icon, duration timer bar, collection particle burst
+- Rope enhancements: multiple simultaneous ropes, piercing, anchoring
+- Ball effect states: slow (25% speed) and freeze (complete stop)
 
-**Not included:** Power-ups (future expansion)
+**Not included:** Scoring, lives system, sound effects, persistence
 
 ---
 

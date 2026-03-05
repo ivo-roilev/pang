@@ -57,19 +57,35 @@ Explosive particle effects that burst across the screen during level completion 
 Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
 ### Power-Up (Phase 7)
-Temporary ability enhancement that drops from destroyed balls and grants strategic advantages when collected. Examples include multi-rope shooting, speed boost, shield, and special rope types. Each power-up lasts 5 seconds with visual warnings before expiration.
+A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can be active at a time — collecting a new one replaces the current effect. Power-ups auto-despawn after 10 seconds if not collected.
 
 ### Power-Up Types (Phase 7)
-- **Multi-Rope**: Shoot 2-3 ropes simultaneously (unlocked at level 3)
-- **Speed Boost**: 50% increased movement speed (unlocked at level 5)
-- **Shield**: Temporary invincibility to ball collisions (unlocked at level 7)
-- **Piercing Rope**: Rope passes through multiple balls (unlocked at level 9)
-- **Anchor Rope**: Rope attaches to ceiling until ball hit (unlocked at level 11)
-- **Slow Time**: All balls move at 25% speed (unlocked at level 13)
-- **Freeze**: All balls stop completely (unlocked at level 15)
+Seven distinct power-up types, each unlocked at a specific level:
+- **Multi-Rope**: Shoot up to 3 ropes simultaneously (unlocked at level 3, common)
+- **Speed Boost**: 50% increased movement speed (unlocked at level 5, common)
+- **Shield**: Temporary invincibility to ball collisions (unlocked at level 7, uncommon)
+- **Piercing Rope**: Rope passes through multiple balls without disappearing (unlocked at level 9, uncommon)
+- **Anchor Rope**: Rope stays attached to the ceiling until a ball hits it (unlocked at level 11, rare)
+- **Slow Time**: All balls move at 25% speed (unlocked at level 13, rare)
+- **Freeze**: All balls stop completely for 3 seconds (unlocked at level 15, ultra-rare)
+
+### Power-Up Duration (Phase 7)
+Most power-ups last 5 seconds. Exceptions: Freeze lasts 3 seconds; Piercing Rope and Anchor Rope are shot-based (one use). During the last 1.5 seconds, the power-up indicator flickers 3 times to warn the player of impending expiration.
+
+### Non-Stacking (Phase 7)
+The rule that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current one. This prevents exponential complexity from combining multiple effects and creates strategic choices (keep current effect or grab a different one).
 
 ### Rarity (Phase 7)
-Power-up spawn frequency classification - common (40%), uncommon (15%), rare (4%), ultra-rare (0.1%). Higher levels have more balls destroyed, creating more spawn opportunities.
+Power-up spawn frequency classification that controls how often each type appears. Tiers: Common (30–40%), Uncommon (10–15%), Rare (0.9–4%), Ultra-Rare (0.1%). Higher rarity power-ups are more powerful. The spawn chance itself scales with level (15% at levels 1–2, up to 30% at level 9+).
+
+### Level-Based Unlock (Phase 7)
+Power-up types become available progressively as the player advances through levels. Multi-Rope unlocks first at level 3; Freeze unlocks last at level 15. This gives players new tools as difficulty increases and creates a sense of discovery.
+
+### Spawn Chance (Phase 7)
+The probability that a destroyed ball drops a power-up. Scales with level: 15% at levels 1–2, 20% at levels 3–5, 25% at levels 6–8, and 30% at level 9+. When a power-up does spawn, the specific type is chosen by weighted rarity from the unlocked types.
+
+### Expiration Warning (Phase 7)
+A visual flicker effect that plays during the last 1.5 seconds of an active power-up. The active power-up icon and timer bar flash 3 times to alert the player that the effect is about to end. The timer bar also turns red and pulses.
 
 ### Message Skip / Countdown Skip (Phase 6)
 Player ability to advance through countdown sequences (welcome intro, level ready, level complete celebration) by pressing the space key. Each press advances exactly one message and resets the timer, allowing players to skip delays without waiting. Skips are **one-way only** — you cannot go back to previous messages. Rapid successive presses skip multiple messages in sequence.
@@ -89,9 +105,6 @@ Points you earn for destroying hazards and winning levels. Higher scores are bet
 
 ### Sound Effects (Phase 5)
 Audio for game events: bounces, rope firing, ball splitting, game over, winning.
-
-### Power-Up (Phase 7)
-Temporary bonus that gives the player special abilities. Examples: move faster, temporary shield, slow down ball, etc.
 
 ---
 

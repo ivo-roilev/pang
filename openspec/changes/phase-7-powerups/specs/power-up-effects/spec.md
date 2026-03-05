@@ -45,7 +45,7 @@ The shield power-up SHALL prevent the player from dying on ball collision for 5 
 ---
 
 ### Requirement: Piercing rope effect passes through multiple balls
-The piercing rope power-up SHALL cause the next rope fired to continue traveling upward after hitting a ball, destroying all balls it contacts along its path. The effect applies to one rope shot (not time-based).
+The piercing rope power-up SHALL cause the next rope fired to continue traveling upward after hitting a ball, destroying all balls it contacts along its path. The effect applies to one rope shot (not time-based). The effect SHALL be implemented by setting an `is_piercing` flag on the player that the rope system checks.
 
 #### Scenario: Piercing rope hits multiple balls
 - **WHEN** piercing rope effect is active AND rope collides with a ball
@@ -56,12 +56,12 @@ The piercing rope power-up SHALL cause the next rope fired to continue traveling
 #### Scenario: Piercing rope reaches ceiling
 - **WHEN** piercing rope reaches the ceiling boundary
 - **THEN** the rope is removed normally
-- **AND** the piercing effect is consumed (player returns to normal rope)
+- **AND** the piercing effect is consumed (player's `is_piercing` flag is cleared)
 
 ---
 
 ### Requirement: Anchor rope effect attaches to ceiling
-The anchor rope power-up SHALL cause the next rope fired to attach to the ceiling when it reaches it, remaining as a persistent vertical barrier until a ball collides with it. The effect applies to one rope shot.
+The anchor rope power-up SHALL cause the next rope fired to attach to the ceiling when it reaches it, remaining as a persistent vertical barrier until a ball collides with it. The effect applies to one rope shot. The effect SHALL be implemented by setting an `is_anchor` flag on the player that the rope system checks.
 
 #### Scenario: Anchor rope reaches ceiling and stays
 - **WHEN** anchor rope effect is active AND rope reaches the ceiling
@@ -72,6 +72,7 @@ The anchor rope power-up SHALL cause the next rope fired to attach to the ceilin
 - **WHEN** a ball collides with an anchored rope
 - **THEN** the ball is destroyed (triggers splitting if applicable)
 - **AND** the anchored rope is removed
+- **AND** the player's `is_anchor` flag is cleared
 
 ---
 
@@ -82,6 +83,11 @@ The slow time power-up SHALL reduce all ball movement speeds to 25% of normal fo
 - **WHEN** slow time effect is active
 - **THEN** all balls move at 25% of their normal speed
 - **AND** ball trajectories remain correct (just slower)
+
+#### Scenario: Newly split balls are also slowed
+- **WHEN** slow time effect is active AND a ball splits into smaller balls
+- **THEN** the newly created balls also move at 25% speed
+- **AND** the slow time multiplier applies to all balls regardless of when they were created
 
 #### Scenario: Slow time effect expires
 - **WHEN** slow time duration reaches 0
@@ -96,6 +102,11 @@ The freeze power-up SHALL completely stop all ball movement for 3 seconds. Balls
 - **WHEN** freeze effect is active
 - **THEN** all balls have zero velocity (no movement at all)
 - **AND** balls display a visual ice crystal overlay
+
+#### Scenario: Newly split balls during freeze are also frozen
+- **WHEN** freeze effect is active AND a frozen ball is destroyed by a rope and splits
+- **THEN** the newly created child balls start frozen (zero velocity)
+- **AND** their initial split velocities are stored as pre-freeze velocities for restoration on expiry
 
 #### Scenario: Freeze effect expires
 - **WHEN** freeze duration reaches 0
@@ -119,27 +130,43 @@ All time-based power-up effects SHALL display a flicker warning during the last 
 ---
 
 ### Requirement: All effects can be removed cleanly at once
-The effects system SHALL provide a `remove_all_effects(player, balls)` method that clears ALL active power-up modifications from all entities. This SHALL be used on level transitions, game resets, and when replacing an active effect.
+The effects system SHALL provide a `remove_all_effects(player, balls)` method that clears ALL active power-up modifications from all entities. This SHALL be used on level transitions, game resets, and when replacing an active effect. Internally, `remove_all_effects` SHALL delegate to the individual remove methods for each effect type.
 
 #### Scenario: Remove all effects on level transition
 - **WHEN** `remove_all_effects(player, balls)` is called
-- **THEN** player speed multiplier returns to 1.0, invincibility is removed, rope limit returns to 1
+- **THEN** player speed multiplier returns to 1.0, invincibility is removed, `is_piercing` and `is_anchor` flags are cleared, rope limit returns to 1
 - **AND** all ball speed multipliers return to 1.0, frozen balls resume movement
 - **AND** all power-up visual effects on entities are cleared
+
+#### Scenario: Remove all effects during effect replacement
+- **WHEN** player collects a new power-up while another is active
+- **THEN** `remove_all_effects` is called before the new effect is applied
+- **AND** entity states are fully restored to defaults before the new effect modifies them
 
 ---
 
 ### Requirement: Effects system exposes typed apply/remove methods
-The effects module SHALL expose individual apply methods per effect type, each accepting the target entities and duration. This allows the manager to activate specific effects by name. Each apply method SHALL have a corresponding removal path via `remove_all_effects`.
+The effects module SHALL expose individual apply and remove methods per effect type, each accepting the target entities. Apply methods activate an effect; remove methods clean up all modifications for that effect. The manager can activate and deactivate specific effects by name.
 
-#### Scenario: Effect methods have correct signatures
-- **WHEN** the effects module is used by the power-up manager
-- **THEN** the following methods SHALL be available:
-- **AND** `apply_multi_rope(player, duration)` — enables 2–3 rope shooting
+#### Scenario: Apply methods have correct signatures
+- **WHEN** the effects module is used by the power-up manager to activate an effect
+- **THEN** the following apply methods SHALL be available:
+- **AND** `apply_multi_rope(player, duration)` — sets `max_ropes` to 3 for simultaneous rope shooting
 - **AND** `apply_speed_boost(player, duration)` — increases movement speed by 50%
 - **AND** `apply_shield(player, duration)` — grants invincibility with visual aura
-- **AND** `apply_piercing_rope(player)` — enables rope to pass through multiple balls (shot-based)
-- **AND** `apply_anchor_rope(player)` — enables ceiling-attached rope (shot-based)
+- **AND** `apply_piercing_rope(player)` — sets `is_piercing` flag for next rope (shot-based)
+- **AND** `apply_anchor_rope(player)` — sets `is_anchor` flag for next rope (shot-based)
 - **AND** `apply_slow_time(balls, duration)` — reduces ball speed to 25%
 - **AND** `apply_freeze(balls, duration)` — stops all ball movement with ice visual
-- **AND** `remove_all_effects(player, balls)` — clears all active modifications
+
+#### Scenario: Remove methods have correct signatures
+- **WHEN** the effects module is used by the power-up manager to deactivate an effect
+- **THEN** the following remove methods SHALL be available:
+- **AND** `remove_multi_rope(player)` — restores `max_ropes` to 1
+- **AND** `remove_speed_boost(player)` — restores speed multiplier to 1.0
+- **AND** `remove_shield(player)` — removes invincibility and visual indicator
+- **AND** `remove_piercing_rope(player)` — clears `is_piercing` flag
+- **AND** `remove_anchor_rope(player)` — clears `is_anchor` flag
+- **AND** `remove_slow_time(balls)` — restores all ball speed multipliers to 1.0
+- **AND** `remove_freeze(balls)` — restores pre-freeze velocities and removes ice visual
+- **AND** `remove_all_effects(player, balls)` — delegates to all individual remove methods
