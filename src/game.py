@@ -65,8 +65,8 @@ class Game:
             self.update(delta_time)
             self.render()
             
-            # Cap at 60 FPS
-            clock.tick(60)
+            # Cap at target FPS
+            clock.tick(CONFIG["TARGET_FPS"])
         
         pygame.quit()
 
