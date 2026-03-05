@@ -16,7 +16,7 @@ class Ball:
     and bounces off boundaries. The player dies on contact with the ball.
     """
     
-    def __init__(self, x, y, radius):
+    def __init__(self, x, y, radius, x_direction=1):
         """
         Initialize the ball.
         
@@ -24,9 +24,13 @@ class Ball:
             x: Initial X position (pixels)
             y: Initial Y position (pixels)
             radius: Ball radius (pixels)
+            x_direction: Horizontal direction (+1 right, -1 left)
         """
         self.position = {"x": x, "y": y}
-        self.velocity = {"x": CONFIG["BALL_SPEED_X"], "y": CONFIG["BALL_SPEED_Y"]}
+        self.velocity = {
+            "x": CONFIG["BALL_SPEED_X"] * x_direction,
+            "y": CONFIG["BALL_SPEED_Y"]
+        }
         self.radius = radius
         self.size_category = self._determine_size_category()
     

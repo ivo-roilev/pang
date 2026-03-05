@@ -245,20 +245,20 @@ class TestRopeIntegration(unittest.TestCase):
         # Shoot rope
         game.shoot()
         
-        # Verify both rope and ball exist
+        # Verify rope and balls exist
         self.assertIsNotNone(game.rope)
-        self.assertIsNotNone(game.ball)
+        self.assertGreater(game.ball_manager.get_ball_count(), 0)
         
-        # Trigger collision handler
-        game.handle_rope_ball_collision()
+        # Trigger collision handler on first ball
+        hit_ball = game.ball_manager.get_all_balls()[0]
+        game.handle_rope_ball_collision_with_ball(hit_ball)
         
-        # Verify both removed
+        # Verify rope removed
         self.assertIsNone(game.rope)
-        self.assertIsNone(game.ball)
         self.assertFalse(game.is_rope_active())
 
     def test_game_over_on_ball_destroyed(self):
-        """Test game over state when ball is destroyed."""
+        """Test game over state when all balls are destroyed."""
         from game import Game
         
         game = Game()
@@ -266,13 +266,14 @@ class TestRopeIntegration(unittest.TestCase):
         
         self.assertEqual(game.state, "playing")
         
-        # Remove ball
-        game.remove_ball()
+        # Remove all balls via ball_manager
+        for ball in list(game.ball_manager.get_all_balls()):
+            game.ball_manager.remove_ball(ball)
         
-        # Update game (should detect ball is None and trigger game over)
+        # Update game (should detect no balls and trigger level_win)
         game.update(0.016)
         
-        self.assertEqual(game.state, "game_over")
+        self.assertEqual(game.state, "level_win")
 
 
 if __name__ == "__main__":
