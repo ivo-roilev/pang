@@ -58,10 +58,12 @@ class Game:
             radius=CONFIG["BALL_RADIUS"]
         )
         
-        # Phase 3: Initialize rope at player center (stationary for Task 1)
+        # Phase 3: Initialize rope at ground level with initial extent = player height
+        # Rope is anchored at ground; initial length equals player height (from ground to player head)
         self.rope = Rope(
             x=self.player.position["x"] + CONFIG["PLAYER_WIDTH"] // 2,
-            y=self.player.position["y"]
+            ground_y=self.field.get_ground_y(),
+            initial_extent=CONFIG["PLAYER_HEIGHT"]
         )
 
     def start(self):

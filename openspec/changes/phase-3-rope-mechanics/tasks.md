@@ -27,9 +27,9 @@
 - Rope instance created and managed by Game
 
 **Acceptance Criteria:**
-- [x] Rope class created with position, extent (length), and active state
+- [x] Rope class created with position (ground anchor), extent (initial = player height), and active state
 - [x] Rope has update() and render() methods (update does nothing yet)
-- [x] Rope renders at game start (stationary, at player center, extending upward)
+- [x] Rope renders at game start (anchored at ground, initial extent = player height, extending upward)
 - [x] Rope renders on top layer (never hidden by player or ball)
 - [x] Rope doesn't interfere with existing player/ball gameplay
 - [x] All methods have docstrings

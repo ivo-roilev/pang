@@ -12,21 +12,22 @@ class Rope:
     """
     Represents a rope projectile.
     
-    The rope starts at the player and extends upward at constant velocity.
-    It has a position (base x, base y) and an extent (how far it has grown).
-    The rope is either active (visible, extending) or inactive (removed).
+    The rope is anchored at ground level with initial extent equal to player height.
+    It extends upward at constant velocity until reaching the ceiling or hitting the ball.
+    The rope anchor position is fixed at ground level; only the x-coordinate changes with player.
     """
     
-    def __init__(self, x, y):
+    def __init__(self, x, ground_y, initial_extent):
         """
-        Initialize a rope at the given position.
+        Initialize a rope anchored at ground level.
         
         Args:
-            x: Base X position (player center, pixels)
-            y: Base Y position (player position, pixels)
+            x: Anchor X position (player center, pixels)
+            ground_y: Ground Y position (where rope is anchored, pixels)
+            initial_extent: Initial rope length (e.g., player height, pixels)
         """
-        self.position = {"x": x, "y": y}
-        self.extent = 0  # Length of rope extending upward (pixels)
+        self.position = {"x": x, "y": ground_y}  # Anchor point (ground level)
+        self.extent = initial_extent  # Length of rope extending upward from anchor
         self.active = True  # Whether rope is currently active
     
     def update(self, delta_time):

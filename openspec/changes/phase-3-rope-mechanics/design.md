@@ -76,20 +76,26 @@
 
 ---
 
-### 3. Rope Origin: From Player Center vs. Player Top vs. Variable Position
-**Decision:** Rope originates from player's center position (x-coordinate).
+### 3. Rope Origin: Ground Anchor with Player Height
+**Decision:** Rope is anchored at ground level (where player stands) with initial extent equal to player height.
 
 **Why:**
-- Consistent: Always predictable where rope appears
-- Center of player is already tracked for collisions
-- Simple to implement: No need to calculate offset or player hitbox
-- Fair: Player doesn't have to worry about precise positioning to shoot
+- Visual metaphor: Rope appears to shoot from player's head (at ground + player_height)
+- Mechanical clarity: Rope anchor is fixed at ground level, independent of player position
+- Gameplay feel: Players sees rope extend from their feet to above their head initially, then continue upward
+- Consistent y-coordinate: All ropes anchor at same ground level; only x-position varies with player
+
+**Rope Position Model:**
+- Anchor point: `(player.x + player.width/2, field.ground_y)`
+- Initial extent: `player.height` (rope from ground to player's head)
+- Each frame: extent increases by `ROPE_SPEED * delta_time`
+- Rope renders from anchor upward by extent distance
 
 **Alternatives Considered:**
-- From player top: Slightly more realistic but requires offsetting; no gameplay benefit
-- From variable position: Too complex; requires additional positioning input
+- From player center at player's current position: Rope would follow player up/down with jump mechanics (not in Phase 3)
+- From fixed height: Adds complexity; ground anchor is simpler
 
-**Trade-off:** Rope origin is slightly lower than a "real" shooting point would be, but gameplay is more forgiving.
+**Trade-off:** Rope origin doesn't change if player moves left/right; simplifies interaction and visual clarity.
 
 ---
 

@@ -13,19 +13,21 @@ The player SHALL be able to fire a rope weapon upward from their current positio
 **Acceptance Criteria:**
 - Rope is visible when active (rendered as a line or shape)
 - Rope moves upward at constant speed
-- Rope originates from player center
+- Rope originates from ground level, anchored beneath player (at player's feet)
+- Rope has initial length equal to player height (extends from ground to above player head)
 - Player can move independently while rope is active
 - Player cannot shoot another rope while one is in flight
 
 #### Scenario: Player shoots rope with spacebar
 - **WHEN** player presses spacebar
-- **THEN** a rope appears at the player's center position
+- **THEN** a rope appears anchored at ground level, starting from below player
+- **AND** rope has initial length equal to player height
 - **AND** rope begins extending upward toward the ceiling
 
 #### Scenario: Rope continues to extend while player moves
 - **WHEN** rope is active and player moves left or right
 - **THEN** rope continues extending upward unaffected by player movement
-- **AND** rope remains anchored at its starting horizontal position
+- **AND** rope remains anchored at its starting position (ground level, fixed x-coordinate)
 
 #### Scenario: Player cannot shoot while rope is active
 - **WHEN** rope is already active in flight
