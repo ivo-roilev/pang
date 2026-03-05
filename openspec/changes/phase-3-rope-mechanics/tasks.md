@@ -6,12 +6,12 @@
 
 ## Prerequisites
 
-- [ ] Phase 1 complete (player movement, field boundaries working)
-- [ ] Phase 2 complete (ball physics, collision detection, game over state)
-- [ ] Game loop running smoothly at 60 FPS
-- [ ] DECISION: Rope movement speed (e.g., 800 pixels/second)
-- [ ] DECISION: Rope rendering style (line, thick line, or other)
-- [ ] DECISION: Rope color (e.g., white, yellow, light gray)
+- [x] Phase 1 complete (player movement, field boundaries working)
+- [x] Phase 2 complete (ball physics, collision detection, game over state)
+- [x] Game loop running smoothly at 60 FPS
+- [x] DECISION: Rope movement speed (e.g., 800 pixels/second)
+- [x] DECISION: Rope rendering style (line, thick line, or other)
+- [x] DECISION: Rope color (e.g., white, yellow, light gray)
 
 ---
 
