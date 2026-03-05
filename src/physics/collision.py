@@ -77,12 +77,12 @@ class Collision:
         
         # Left wall collision - bounce back
         if ball_bounds["left"] < left_bound:
-            ball.velocity["x"] = abs(ball.velocity["x"]) * CONFIG["BOUNCE_DAMPING"]
+            ball.velocity["x"] = abs(ball.velocity["x"])
             ball.position["x"] = left_bound + ball.radius
         
         # Right wall collision - bounce back
         if ball_bounds["right"] > right_bound:
-            ball.velocity["x"] = -abs(ball.velocity["x"]) * CONFIG["BOUNCE_DAMPING"]
+            ball.velocity["x"] = -abs(ball.velocity["x"])
             ball.position["x"] = right_bound - ball.radius
         
         # Ceiling boundary - clamp without bounce (gravity prevents reaching it)

@@ -168,12 +168,12 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Related Terms:** [[Damping]], [[Collision]], [[Ceiling]]
 
 ### Damping / Bounce Damping
-**Definition:** Coefficient (0-1) that reduces energy on each bounce to simulate realistic energy loss.  
-**Context:** Optional for Phase 2, makes bounces gradually lower.  
+**Definition:** Coefficient (0-1) that reduces vertical energy on ground bounce to simulate realistic energy loss.  
+**Context:** Optional for Phase 2, makes vertical bounces gradually lower. Horizontal speed remains constant to ensure balls always chase the player and never come to a complete stop.  
 **Current Value:** 0.95 (Phase 2)  
-**Formula:** `velocity *= BOUNCE_DAMPING` (applied with velocity reversal)  
-**Synonyms:** Energy loss, Friction coefficient, Restitution (physics term)  
-**Example:** "Bounce damping of 0.95 means each bounce retains 95% of energy."  
+**Formula:** `velocity_y *= BOUNCE_DAMPING` (applied with vertical velocity reversal on ground collision only)  
+**Synonyms:** Energy loss, Vertical friction coefficient, Restitution (physics term)  
+**Example:** "Bounce damping of 0.95 means each ground bounce retains 95% of vertical energy while horizontal speed stays constant."  
 **Related Terms:** [[Bounce]], [[Velocity]], [[Config]]
 
 ### Acceleration

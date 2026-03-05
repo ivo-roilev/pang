@@ -142,7 +142,7 @@ Game parameters can be tuned in `src/config.py`:
 - `BALL_RADIUS`: Ball size in pixels (default: 15)
 - `BALL_SPEED_X`: Initial horizontal velocity (default: 200 px/s)
 - `BALL_SPEED_Y`: Initial vertical velocity (default: 0 px/s - starts at rest, gravity takes over)
-- `BOUNCE_DAMPING`: Energy retention on bounce (default: 0.95 - 5% energy loss per collision)
+- `BOUNCE_DAMPING`: Energy retention on vertical bounce only (default: 0.95 - 5% energy loss per ground collision)
 
 **Phase 4 - Ball Splitting:**
 - `MIN_BALL_RADIUS`: Minimum ball size before disappearing (default: 5px)
@@ -157,10 +157,10 @@ Game parameters can be tuned in `src/config.py`:
 - Position updates from velocity ensuring smooth motion
 
 **Collision Response:**
-- **Left/Right Walls:** Ball reverses horizontal velocity and bounces back with damping
+- **Left/Right Walls:** Ball reverses horizontal velocity (no damping - horizontal speed remains constant)
 - **Ceiling:** Ball position is clamped (no bounce) - gravity pulls it down before reaching physical boundary
 - **Ground:** Ball reverses vertical velocity and bounces upward with damping
-- All wall collisions apply 95% damping (0.95x of previous speed)
+- Only ground collisions apply 95% damping (0.95x of previous vertical speed)
 
 **Collision Detection:**
 - **Ball-to-walls:** AABB (Axis-Aligned Bounding Box) for boundary checks
