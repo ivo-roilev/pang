@@ -66,6 +66,14 @@ The system SHALL generate appropriate starting positions for balls based on leve
 - **WHEN** level has multiple balls
 - **THEN** balls are distributed across field width with appropriate spacing
 
-#### Scenario: Opposite direction setup
-- **WHEN** consecutive balls are created
-- **THEN** their horizontal velocities are set in opposite directions
+#### Scenario: Opposite direction setup for split balls
+- **WHEN** a ball is split via rope collision
+- **THEN** the two new smaller balls receive opposite horizontal velocities
+
+#### Scenario: Opposite direction setup for generated balls
+- **WHEN** level configuration is generated with multiple balls
+- **THEN** consecutive balls recursively alternate their horizontal directions during generation
+- **AND** the first (largest) ball's direction is based on its size_level parity
+- **AND** each subsequent smaller ball receives the negated direction of its predecessor
+
+Example: Level 2 generates [Medium(+1), Small(-1)] → Level 5 generates [Large(+1), Medium(-1)]

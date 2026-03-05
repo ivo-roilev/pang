@@ -22,6 +22,8 @@
 ## 4. Level Management System
 
 - [x] 4.1 Implement size-based level progression algorithm
+  - [x] 4.1a Binary decomposition for level-to-configuration mapping
+  - [x] 4.1b Recursive direction alternation for consecutive generated balls
 - [x] 4.2 Add level configuration generation
 - [x] 4.3 Create ball positioning logic for multiple balls
 - [x] 4.4 Implement level tracking and state management

@@ -45,9 +45,31 @@ The existing ball system uses a simple two-tier approach (large → small) with 
 ### Level Progression Algorithm
 **Decision:** Use size-based progression pattern starting with Medium ball (Level 1: 1 Medium, Level 2: 1 Medium + 1 Small, Level 3: 1 Large, etc.).
 
-**Rationale:** Starting with Medium ball provides immediate splitting action - players can hit the Medium ball and see it split into 2 Small balls that disappear. This creates immediate engagement with the multi-tier system.
+**Implementation:** Level generation uses recursive binary decomposition:
+1. Convert level number to a value (level + 1) to offset Small/Medium skipping
+2. Find the largest power of 2 that fits within this value
+3. Create a ball with size_level = power + 1
+4. Recursively generate remaining balls with leftover size value
+
+Example: Level 5 → value 6 → largest power of 2 is 4 → creates size_level 3 (Large) + recursively generates remaining size 2 (Medium)
+
+**Rationale:** Starting with Medium ball provides immediate splitting action - players can hit the Medium ball and see it split into 2 Small balls that disappear. This creates immediate engagement with the multi-tier system. Binary decomposition ensures efficient progression without arbitrary configurations.
 
 **Alternative Considered:** Starting with Large ball. Rejected because would require 2+ hits to see any splitting action, making initial gameplay less engaging.
+
+### Recursive Direction Alternation
+**Decision:** Generated balls at level start alternate their initial horizontal directions recursively during binary decomposition.
+
+**Implementation:** Each recursively-generated ball receives the opposite x_direction of its parent:
+- First ball (largest) uses direction based on its size_level parity
+- Each subsequent smaller ball uses negated direction of previous generation
+- Applied during `_generate_mathematical_level()` via recursive parameter passing
+
+Example: Level 5 generates [Large(+1), Medium(-1)] with opposite directions
+
+**Rationale:** Supports the game design requirement "Consecutive balls move in opposite horizontal directions" established in Phase 4. During gameplay, when larger balls split into 2 smaller balls via rope hit, they receive opposite directions. This pattern begins at level spawn, creating visual variety and gameplay complexity early.
+
+**Alternative Considered:** Static direction assignment based solely on size_level parity. Rejected because wouldn't guarantee opposite directions for consecutive generated balls, only for split results.
 
 ### Ball Size Configuration
 **Decision:** Define ball sizes as radius multiples of base size with clear visual distinction.
@@ -103,7 +125,8 @@ The existing ball system uses a simple two-tier approach (large → small) with 
 
 ## Open Questions
 
-- **What are the exact radius values for each ball size tier?** Smallest balls are 5px radius, each size is double the smaller one.
+- **What are the exact radius values for each ball size tier?** Smallest balls are 5px radius, each size is double the smaller one (5px, 10px, 20px, 40px, 80px, ...).
+- **How does direction alternation work for level-generated balls?** Each recursively-generated ball during level composition receives the opposite x_direction of its predecessor, ensuring consecutive balls move in opposite directions.
 - **Should there be visual indicators (colors, patterns) for different ball sizes?** Not now. Added todo item for Phase 6 polishing phase to consider that
 - **How should the countdown display be positioned and styled?** Similarly to the `GAME OVER` message (centered, prominent text)
 - **What happens if player loses during countdown - should it restart current level or go back?** During the countdown the game doesn't move. It starts movement after all the text disappears
