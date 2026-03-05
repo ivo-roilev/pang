@@ -1,23 +1,23 @@
 ## 1. Foundation Setup
 
 - [ ] 1.1 Create LevelManager class with basic structure
-- [ ] 1.2 Extend Ball class with multi-tier size support
-- [ ] 1.3 Update BallManager for multiple size categories
-- [ ] 1.4 Add ball size tier configuration to CONFIG
+- [x] 1.2 Extend Ball class with multi-tier size support
+- [x] 1.3 Update BallManager for multiple size categories
+- [x] 1.4 Add ball size tier configuration to CONFIG
 
 ## 2. Ball Size Hierarchy Implementation
 
-- [ ] 2.1 Define 5-tier ball size constants (XL, L, M, S, XS)
-- [ ] 2.2 Implement size tier identification methods
-- [ ] 2.3 Add size-based radius calculations
-- [ ] 2.4 Create hierarchy navigation utilities
+- [x] 2.1 Define 5-tier ball size constants (XL, L, M, S, XS)
+- [x] 2.2 Implement size tier identification methods
+- [x] 2.3 Add size-based radius calculations
+- [x] 2.4 Create hierarchy navigation utilities
 
 ## 3. Multi-tier Splitting Logic
 
-- [ ] 3.1 Extend Ball.split() for multi-tier behavior
-- [ ] 3.2 Implement size-based child ball creation
-- [ ] 3.3 Add opposite-direction velocity assignment
-- [ ] 3.4 Update collision detection for all size tiers
+- [x] 3.1 Extend Ball.split() for multi-tier behavior
+- [x] 3.2 Implement size-based child ball creation
+- [x] 3.3 Add opposite-direction velocity assignment
+- [x] 3.4 Update collision detection for all size tiers
 
 ## 4. Level Management System
 

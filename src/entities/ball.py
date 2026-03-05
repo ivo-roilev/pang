@@ -10,20 +10,20 @@ from config import CONFIG
 
 class Ball:
     """
-    Represents a ball with physics simulation.
+    Represents a ball with physics simulation and integer-based size system.
     
-    The ball has position, velocity, and radius. It is affected by gravity
+    The ball has position, velocity, and size level. It is affected by gravity
     and bounces off boundaries. The player dies on contact with the ball.
     """
     
-    def __init__(self, x, y, radius, x_direction=1):
+    def __init__(self, x, y, size_level, x_direction=1):
         """
         Initialize the ball.
         
         Args:
             x: Initial X position (pixels)
             y: Initial Y position (pixels)
-            radius: Ball radius (pixels)
+            size_level: Integer size level (1, 2, 3, etc.)
             x_direction: Horizontal direction (+1 right, -1 left)
         """
         self.position = {"x": x, "y": y}
@@ -31,8 +31,20 @@ class Ball:
             "x": CONFIG["BALL_SPEED_X"] * x_direction,
             "y": CONFIG["BALL_SPEED_Y"]
         }
-        self.radius = radius
-        self.size_category = self._determine_size_category()
+        self.size_level = size_level
+        self.radius = self._calculate_radius()
+    
+    def _calculate_radius(self):
+        """
+        Calculate radius from size level.
+        
+        Size level 1 = smallest ball
+        Each level doubles the previous radius
+        
+        Returns:
+            int: Radius in pixels
+        """
+        return CONFIG["MIN_BALL_RADIUS"] * (2 ** (self.size_level - 1))
     
     def update(self, delta_time):
         """
@@ -76,20 +88,6 @@ class Ball:
             "bottom": self.position["y"] + self.radius,
         }
     
-    def _determine_size_category(self):
-        """
-        Determine size category based on radius.
-        
-        Returns:
-            str: "large", "medium", or "small"
-        """
-        if self.radius > CONFIG["BALL_RADIUS"]:
-            return "large"
-        elif self.radius > CONFIG["MIN_BALL_RADIUS"]:
-            return "medium"
-        else:
-            return "small"
-    
     def can_split(self):
         """
         Check if this ball can split (is larger than minimum size).
@@ -97,22 +95,22 @@ class Ball:
         Returns:
             bool: True if ball can split, False if it should disappear
         """
-        return self.radius > CONFIG["MIN_BALL_RADIUS"]
+        return self.size_level > 1
     
     def split(self):
         """
         Split this ball into two smaller balls.
         
         Returns:
-            list[Ball]: Two new balls with half the radius, or empty list if cannot split
+            list[Ball]: Two new balls with size level-1, or empty list if cannot split
         """
         if not self.can_split():
             return []
         
-        new_radius = self.radius // 2
+        next_size = self.size_level - 1
         x, y = self.position["x"], self.position["y"]
         
         return [
-            Ball(x, y, new_radius, x_direction=-1),
-            Ball(x, y, new_radius, x_direction=1),
+            Ball(x, y, next_size, x_direction=-1),
+            Ball(x, y, next_size, x_direction=1),
         ]

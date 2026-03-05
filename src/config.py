@@ -27,11 +27,13 @@ CONFIG = {
     
     # Physics - Gravity & Ball
     "GRAVITY": 400,  # pixels/s² (acceleration downward)
-    "BALL_RADIUS": 15,  # pixels
     "MIN_BALL_RADIUS": 5,  # pixels - balls at or below this size disappear instead of splitting
     "BALL_SPEED_X": 100,  # horizontal speed (pixels/s)
     "BALL_SPEED_Y": -150,  # initial vertical speed (upward kick on spawn)
     "BOUNCE_DAMPING": 0.95,  # energy retention after bounce (0.0-1.0)
+    
+    # Phase 5 - Multi-tier Ball Size System
+    # Size progression: 5->10->20->40->80->160 etc (starting from MIN_BALL_RADIUS)
     
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)

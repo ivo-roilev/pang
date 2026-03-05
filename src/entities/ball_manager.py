@@ -29,6 +29,23 @@ class BallManager:
         """
         self.balls.append(ball)
     
+    def create_ball(self, x, y, size_level, x_direction=1):
+        """
+        Create a ball of a specific size level.
+        
+        Args:
+            x: Initial X position (pixels)
+            y: Initial Y position (pixels)
+            size_level: Integer size level (1, 2, 3, etc.)
+            x_direction: Horizontal direction (+1 right, -1 left)
+            
+        Returns:
+            Ball: Created ball instance
+        """
+        ball = Ball(x, y, size_level, x_direction)
+        self.add_ball(ball)
+        return ball
+    
     def remove_ball(self, ball):
         """
         Remove a ball from the manager.
