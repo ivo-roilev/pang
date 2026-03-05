@@ -58,11 +58,6 @@ class Game:
             y=CONFIG["FIELD_HEIGHT"] // 3,
             radius=CONFIG["BALL_RADIUS"]
         )
-        
-        # Phase 3: Initialize rope at player center x-position.
-        # Task 4 enforces one-rope-at-a-time through this state-aware creator.
-        player_center_x = self.player.position["x"] + CONFIG["PLAYER_WIDTH"] // 2
-        self.create_rope(player_center_x)
 
     def is_rope_active(self):
         """
@@ -179,8 +174,12 @@ class Game:
                 if Collision.check_rope_ball_collision(self.rope, self.ball):
                     self.handle_rope_ball_collision()
             
-            # Check for player-ball collision (game over condition)
+            # Check for player-ball collision (game over condition - loss)
             if self.ball is not None and Collision.check_player_ball_collision(self.player, self.ball):
+                self.state = "game_over"
+            
+            # Check if ball is destroyed (game over condition - win)
+            if self.ball is None:
                 self.state = "game_over"
 
     def render(self):

@@ -179,12 +179,12 @@
 - Proper ordering for visual layering and collision accuracy
 
 **Acceptance Criteria:**
-- [ ] Rope update called before collision checks
-- [ ] Rope collision checks called (both ceiling and ball)
-- [ ] Rope render called in correct order (after field/ball, before player)
-- [ ] Player can occlude rope while overlapping; rope fully visible when not overlapped
-- [ ] Game loop runs at consistent 60 FPS with rope active
-- [ ] All interactions (shooting, ceiling, ball collision) work end-to-end
+- [x] Rope update called before collision checks
+- [x] Rope collision checks called (both ceiling and ball)
+- [x] Rope render called in correct order (after field/ball, before player)
+- [x] Player can occlude rope while overlapping; rope fully visible when not overlapped
+- [x] Game loop runs at consistent 60 FPS with rope active
+- [x] All interactions (shooting, ceiling, ball collision) work end-to-end
 
 **Spec Reference:** Requirement: "Game loop includes rope update and render phases"
 
