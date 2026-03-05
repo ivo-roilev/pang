@@ -35,12 +35,12 @@ The state when the player loses because they touched a hazard. Game stops updati
 ### Collision
 When two things touch. If the player touches the ball, that's a collision that causes game over.
 
+### Rope (Phase 3+)
+A weapon the player shoots upward to destroy balls. Rope extends from the player's position toward the ceiling. When the rope touches a ball, both disappear.
+
 ---
 
 ## Future Game Terms (Planned for Later Phases)
-
-### Rope (Phase 3)
-A weapon the player uses to shoot at the ball. You aim and fire the rope to split the ball or destroy it.
 
 ### Splitting / Ball Splits (Phase 4)
 When a ball breaks into smaller balls. Two medium balls split into four smaller balls, and so on.

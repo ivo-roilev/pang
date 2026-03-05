@@ -25,7 +25,7 @@ You are working on **Pang**, an incremental game development project following s
 6. **Follow OpenSpec:** Use /opsx:explore, /opsx:apply, /opsx:propose, /opsx:archive
 7. **7-phase implementation:** Refer to GAME_DESIGN.md for phase breakdown
 8. **Platform-agnostic design:** Keep rendering/input abstracted, defer tech decisions
-9. **Cascading branches:** Each phase branches from previous, all commits are task-scoped
+9. **Cascading branches:** Each phase branches from previous, all commits are task-scoped. Create a new branch when starting a new phase (e.g., `phase-2` branches from `phase-1`).
 10. **Separate files by concern:** Group by `entities/`, `physics/`, `rendering/`, `input/` (not one class per file)
 
 ### Key Files to Reference

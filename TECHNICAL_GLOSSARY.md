@@ -231,6 +231,37 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Example:** "Player-ball collision uses circle-rectangle algorithm to avoid corner false positives."  
 **Related Terms:** [[AABB]], [[Collision Detection]], [[Bounds]]
 
+### Rope Head Collision (Phase 3+)
+**Definition:** Point-to-circle collision detection between the rope's tip (a point) and the ball (a circle).  
+**Context:** Detects when the rope tip reaches the ball during upward flight.  
+**Algorithm:** `distance² = (rope.x - ball.x)² + (rope.y_head - ball.y)² < radius²` (Pythagorean distance)  
+**Accuracy:** Perfect for detecting rope tip touches  
+**Synonyms:** Tip collision, Head-ball collision  
+**Example:** "Rope head collision uses Pythagorean distance formula to detect precise contacts."  
+**Related Terms:** [[Rope Side Collision]], [[Rope Ball Collision]], [[Circle-Rectangle Collision]]
+
+### Rope Side Collision (Phase 3+)
+**Definition:** Line-to-circle collision detection between the rope's shaft (a vertical line) and the ball (a circle).  
+**Context:** Detects when the rope passes through the ball's column as rope extends upward.  
+**Algorithm:** Check if `ball.left < rope.x < ball.right` AND vertical bounds overlap  
+**Accuracy:** Catches collisions when rope shaft passes beside ball  
+**Synonyms:** Shaft collision, Side-ball collision, Line collision  
+**Example:** "Rope side collision checks if rope's X is within ball's left/right boundaries."  
+**Related Terms:** [[Rope Head Collision]], [[Rope Ball Collision]], [[Bounds]]
+
+### Rope Ball Collision (Phase 3+)
+**Definition:** Unified collision check between rope and ball that internally uses both head and side collision detection.  
+**Context:** Public interface for rope-ball collision; returns true if either head or side collision occurs.  
+**Algorithm:** 
+  1. Check rope head collision first (priority)  
+  2. Check rope side collision if head didn't hit  
+  3. Return true if either collision detected  
+**Purpose:** Complete coverage of all rope-ball contact scenarios  
+**Implementation:** Single public function; two private helper functions  
+**Synonyms:** Rope collision detection, Combined collision  
+**Example:** "Single check_rope_ball_collision() function handles both head and side collisions."  
+**Related Terms:** [[Rope Head Collision]], [[Rope Side Collision]], [[Collision Detection]]
+
 ### Bounds / Bounding Box
 **Definition:** Geometric representation (AABB) of an entity used for collision detection.  
 **Context:** Simplified shape enclosing entity; stored as left, right, top, bottom coordinates.  
