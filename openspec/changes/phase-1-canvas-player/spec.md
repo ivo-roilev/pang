@@ -6,7 +6,7 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 
 ---
 
-## Functional Requirements
+## ADDED Requirements
 
 ### FR-1: Field Rendering
 
@@ -28,6 +28,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - Field renders once at initialization
 - Field never moves or changes during Phase 1
 
+#### Scenario: Field displays all boundaries
+When the game starts, the field must render with all four boundaries (left wall, right wall, ceiling, ground) clearly visible to the player. Each boundary should be visually distinct with appropriate colors (e.g., gray for walls/ceiling, green for ground).
+
+#### Scenario: Field dimensions are appropriate
+The field should have sensible dimensions for gameplay (e.g., 800x600 pixels) that allow the player character to move around without excessive clipping or wasted space.
+
 ---
 
 ### FR-2: Player Representation
@@ -44,6 +50,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - Player is visible and distinct from field
 - Player touches ground (no gap)
 - Player does not overlap walls at start position
+
+#### Scenario: Player appears centered on ground
+When the game starts, the player character appears as a blue rectangle, positioned on the ground and centered horizontally within the field boundaries. The player should be visible and distinct from the field boundaries.
+
+#### Scenario: Player positioning is correct
+The player character must be positioned exactly on the ground (no floating gaps) and must not overlap with the left or right walls at the starting position.
 
 ---
 
@@ -67,6 +79,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - No visual stuttering or lag
 - Movement speed feels reasonable (not too fast/slow)
 
+#### Scenario: Left arrow key triggers leftward movement
+When the user presses and holds the Left Arrow key, the player character moves leftward at a consistent speed. Movement continues as long as the key is held, and stops immediately upon release.
+
+#### Scenario: 'A' key triggers leftward movement
+When the user presses and holds the 'A' key, the player character moves leftward at a consistent speed, matching the behavior of the Left Arrow key.
+
 ---
 
 ### FR-4: Player Movement - Right
@@ -89,6 +107,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - No visual stuttering or lag
 - Movement feels symmetrical to left movement
 
+#### Scenario: Right arrow key triggers rightward movement
+When the user presses and holds the Right Arrow key, the player character moves rightward at a consistent speed matching the leftward movement speed. Movement continues as long as the key is held, and stops immediately upon release.
+
+#### Scenario: 'D' key triggers rightward movement
+When the user presses and holds the 'D' key, the player character moves rightward at a consistent speed, matching the behavior of the Right Arrow key.
+
 ---
 
 ### FR-5: Boundary Collision - Left Wall
@@ -106,6 +130,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - No visual overlap between player and wall
 - No gap between player and wall
 - Player can move away from wall normally
+
+#### Scenario: Player stops at left wall
+When the player moves left and reaches the left wall, the character stops precisely at the boundary without overlapping or creating a gap. Further leftward input has no effect while at the wall.
+
+#### Scenario: Player leaves left wall boundary
+While stopped at the left wall, if the player presses the right direction key, the character moves away from the wall normally, demonstrating that the boundary collision is not "sticky."
 
 ---
 
@@ -125,6 +155,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - No gap between player and wall
 - Player can move away from wall normally
 
+#### Scenario: Player stops at right wall
+When the player moves right and reaches the right wall, the character stops precisely at the boundary without overlapping or creating a gap. Further rightward input has no effect while at the wall.
+
+#### Scenario: Player leaves right wall boundary
+While stopped at the right wall, if the player presses the left direction key, the character moves away from the wall normally, demonstrating that the boundary collision is not "sticky."
+
 ---
 
 ### FR-7: Game Loop
@@ -142,6 +178,12 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 - Smooth animation (no visible frame drops)
 - Movement speed independent of frame rate
 - Game loop continues until user closes application
+
+#### Scenario: Game starts and runs continuously
+When the user launches the game, the game loop starts automatically. The field and player render, and the game continues running until the user closes the window.
+
+#### Scenario: Frame rate is consistent
+The game maintains approximately 60 FPS with no visible stuttering or frame drops, providing smooth movement and responsive controls.
 
 ---
 
@@ -166,14 +208,14 @@ Phase 1 implements the foundational game rendering and player control system. Wh
 **Requirement:** Code organized by concern in separate folders
 
 **Structure:**
-```
+`
 src/
-├─ entities/     (Field, Player)
-├─ input/        (InputHandler)
-├─ physics/      (Collision)
-├─ rendering/    (Renderer implementations)
-└─ Game.js       (orchestration)
-```
++- entities/     (Field, Player)
++- input/        (InputHandler)
++- physics/      (Collision)
++- rendering/    (Renderer implementations)
++- Game.js       (orchestration)
+`
 
 **Acceptance Criteria:**
 - No monolithic files (> 300 lines)
@@ -198,82 +240,10 @@ src/
 
 ---
 
-## User Interactions
-
-### Interaction 1: Start Game
-**Trigger:** User launches application  
-**System Response:** 
-1. Field renders
-2. Player appears on ground, centered
-3. Game loop starts
-4. Ready for input
-
----
-
-### Interaction 2: Move Left
-**Trigger:** User presses/holds Left Arrow or 'A'  
-**System Response:**
-1. Player velocity changes to negative X
-2. Player position updates leftward
-3. Player stops at left wall if reached
-4. Movement continues while key held
-
----
-
-### Interaction 3: Move Right
-**Trigger:** User presses/holds Right Arrow or 'D'  
-**System Response:**
-1. Player velocity changes to positive X
-2. Player position updates rightward
-3. Player stops at right wall if reached
-4. Movement continues while key held
-
----
-
-### Interaction 4: Stop Moving
-**Trigger:** User releases movement keys  
-**System Response:**
-1. Player velocity changes to zero
-2. Player position remains at current location
-3. Player remains visible and ready for input
-
----
-
-## Edge Cases
-
-### EC-1: Both Keys Pressed
-**Scenario:** User presses both left and right simultaneously
-
-**Expected Behavior:** Right takes precedence (or last pressed wins)
-
-**Alternative:** Player doesn't move (velocities cancel)
-
-**Decision:** Defer to implementation testing
-
----
-
-### EC-2: Rapid Key Tapping
-**Scenario:** User rapidly taps movement keys
-
-**Expected Behavior:** Player responds to each input without lag
-
-**Constraint:** Input polling/handling must be responsive
-
----
-
-### EC-3: Window Resize (if applicable)
-**Scenario:** User resizes game window
-
-**Phase 1 Behavior:** Fixed size, no resize support
-
-**Future:** May add responsive sizing in later phases
-
----
-
 ## Data Model
 
 ### Field
-```
+
 Field {
     width: number
     height: number
@@ -283,10 +253,9 @@ Field {
     getRightBoundary(): number
     getGroundY(): number
 }
-```
 
 ### Player
-```
+
 Player {
     position: { x: number, y: number }
     dimensions: { width: number, height: number }
@@ -295,16 +264,14 @@ Player {
     update(deltaTime: number, input: InputHandler): void
     render(renderer: Renderer): void
 }
-```
 
 ### InputHandler
-```
+
 InputHandler {
     isKeyPressed(key: string): boolean
     isLeftPressed(): boolean
     isRightPressed(): boolean
 }
-```
 
 ---
 
@@ -312,16 +279,16 @@ InputHandler {
 
 Phase 1 is complete when:
 
-- [ ] Field renders with all boundaries visible
-- [ ] Player renders on ground, centered horizontally
-- [ ] Left arrow/A moves player left smoothly
-- [ ] Right arrow/D moves player right smoothly
-- [ ] Player stops exactly at left wall
-- [ ] Player stops exactly at right wall
-- [ ] Game runs at target frame rate (60 FPS)
-- [ ] No visual glitches or stuttering
-- [ ] Code organized in proper folder structure
-- [ ] At least one unit test passes (e.g., collision check)
+- [x] Field renders with all boundaries visible
+- [x] Player renders on ground, centered horizontally
+- [x] Left arrow/A moves player left smoothly
+- [x] Right arrow/D moves player right smoothly
+- [x] Player stops exactly at left wall
+- [x] Player stops exactly at right wall
+- [x] Game runs at target frame rate (60 FPS)
+- [x] No visual glitches or stuttering
+- [x] Code organized in proper folder structure
+- [x] At least one unit test passes (e.g., collision check)
 
 ---
 
@@ -346,26 +313,5 @@ Phase 1 explicitly does NOT include:
 ## Dependencies
 
 **External:**
-- Rendering platform (to be decided: Canvas, Console, SDL, etc.)
-- Input library (if platform requires)
-
-**Internal:**
-- Game loop implementation
-- Renderer abstraction
-
----
-
-## Risks
-
-1. **Technology choice impacts timeline** - Selecting platform affects implementation complexity
-2. **Input responsiveness** - May need input buffering for smooth feel
-3. **Coordinate system confusion** - Top-left vs bottom-left origin can cause bugs
-
----
-
-## Success Metrics
-
-- Player can move from one wall to the other in < 3 seconds
-- Zero visible frame drops during normal play
-- Input lag < 100ms (imperceptible)
-- Code review shows clear separation of concerns
+- Rendering platform (Pygame)
+- Input library (Pygame)
