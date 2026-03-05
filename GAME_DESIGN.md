@@ -62,7 +62,7 @@ This would be implemented after Phase 7 as additional content.
 **Learning:** Complex interactions, level logic
 
 - Ball splits into 2 smaller balls
-- New balls have same initial upward velocity and opposite horizontal directions
+- All balls (including initial) have same initial upward velocity and opposite horizontal directions
 - Gravity affects vertical velocity over time as expected
 - Smallest ball disappears (no split)
 - Win when all balls gone
