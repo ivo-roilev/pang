@@ -24,6 +24,26 @@ This document captures architectural and process decisions made during project p
 
 ---
 
+### Terminology Consistency
+**Decision:** Maintain GLOSSARY.md as living artifact; update on every phase
+
+**Rationale:**
+- Prevents terminology drift across 7 phases
+- Catches inconsistencies between design docs and code
+- Clarifies synonyms used in different phases
+- Helps junior developer learn consistent technical language
+- Reduces confusion/contradictions in future phases
+
+**Process:**
+- GLOSSARY.md entry for every new concept/entity added
+- Synonym column captures how term is referred to across docs
+- Phase task checklists include "Update GLOSSARY.md" validation
+- Pre-commit check: Are new terms documented?
+
+**Reference:** [GLOSSARY.md](GLOSSARY.md)
+
+---
+
 ### Branch Strategy
 **Decision:** Cascading branches per phase
 

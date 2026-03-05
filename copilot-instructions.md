@@ -142,6 +142,40 @@ When implementing, if you make a **new decision**, add it to DECISIONS.md with:
 - Reference existing decisions in DECISIONS.md
 - If not documented, propose options with rationale and ask user to decide
 
+## Glossary Maintenance (AUTOMATIC REQUIREMENT)
+
+**Why:** Prevents terminology drift across phases and documentation.
+
+**When to Update:**
+- Introducing any new game concept or entity (e.g., "rope," "power-up")
+- Finding synonyms being used inconsistently (document in "Synonyms" column)
+- Clarifying ambiguous terminology
+
+**How to Update:**
+1. Add new term to [GLOSSARY.md](GLOSSARY.md) in appropriate section
+2. Include: Definition, context, current synonyms, and usage example
+3. Note any phase-specific terminology
+
+**Quality Check Before Committing:**
+- [ ] All new terms from this phase's tasks documented?
+- [ ] Synonyms match actual usage in docs/code?
+- [ ] Examples clear and match implementation?
+- [ ] Added to correct section (Physics, Collision, State, Architecture, etc.)?
+
+**Example Entry:**
+```markdown
+### Term Name
+**Definition:** Clear 1-2 sentence definition.  
+**Context:** When/how this term is used.  
+**Synonyms:** Alternative names used in documentation.  
+**Example:** Usage example in a sentence.  
+**Related Terms:** [[Link]] to related entries
+```
+
+**Reference in Every Phase Task Checklist:**
+Each phase's tasks.md validation section should include:
+> - [ ] All new terminology documented in GLOSSARY.md
+
 ## Communication Style
 
 - **Explain choices:** Don't just write code, explain *why*

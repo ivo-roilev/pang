@@ -11,5 +11,5 @@ d) proceed slowly, 1 step at a time. After accomplishing a task - stop, submit a
 6. Follow openspec
 7. Implement the game in 7 phases. Suggest proper phase separation with increasing complexity. Keep in mind that in the future we may revisit some of the complete phases. Update all related documents.
 8. Have the solution platform-agnostic. Decide on the language, the libraries and take the low-level decisions as late as possible. Allow for multiple platforms.
-9. Have separate branches and separate openspec changes for every phase. Auto commit on every change in the appropriate branch, having a reasonable commit message.
+9. Have separate branches and separate openspec changes for every phase. Prepare a commit on every change in the appropriate branch, having a reasonable commit message.
 10. Have separate functionality, 'classes' and behavior in separate code files.
