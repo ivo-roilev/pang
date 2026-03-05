@@ -29,15 +29,14 @@ class Game:
         self.level_manager = None  # Phase 5: LevelManager for level progression
         self.rope = None  # Phase 3: Rope entity
         self.rope_active = False  # Phase 3: Track whether rope is currently active
-        self.state = "level_countdown"  # Phase 5: Start with countdown
+        self.state = "initial_welcome"  # Phase 5: Start with welcome screen
         self.last_time = 0
         self.running = True
         
         # Phase 5: Countdown system
+        self.welcome_start_time = 0
         self.countdown_start_time = 0
-        self.countdown_messages = CONFIG["COUNTDOWN_MESSAGES"]
-        self.current_countdown_index = 0
-        self.level_complete_message = ""
+        self.current_message_index = 0
         self.level_complete_start_time = 0
 
     def init(self):
@@ -68,8 +67,8 @@ class Game:
         self.level_manager = LevelManager()
         self.ball_manager = BallManager()
         
-        # Start countdown for first level
-        self.start_level_countdown()
+        # Start with initial welcome screen
+        self.start_initial_welcome()
 
     def is_rope_active(self):
         """
@@ -198,6 +197,10 @@ class Game:
             if self.ball_manager.check_win_condition():
                 self.start_level_complete_pause()
         
+        elif self.state == "initial_welcome":
+            # Phase 5: Update initial welcome sequence
+            self.update_initial_welcome()
+        
         elif self.state == "level_countdown":
             # Phase 5: Update countdown during countdown state
             self.update_countdown()
@@ -220,14 +223,14 @@ class Game:
         # Render player after rope so player appears on top.
         self.player.render(self.renderer)
         
-        # Phase 5: Render countdown messages
-        if self.state == "level_countdown":
+        # Phase 5: Render state-specific overlays
+        if self.state == "initial_welcome":
+            self.render_initial_welcome()
+        elif self.state == "level_countdown":
             self.render_countdown()
         elif self.state == "level_complete_pause":
             self.render_level_complete()
-        
-        # Show game over message if in game over state
-        if self.state == "game_over":
+        elif self.state == "game_over":
             self.renderer.draw_text(
                 CONFIG["GAME_OVER_MESSAGE"],
                 CONFIG["FIELD_WIDTH"] // 2,
@@ -238,21 +241,42 @@ class Game:
         
         self.renderer.present()
     
+    def start_initial_welcome(self):
+        """Start the initial welcome sequence (first time only)."""
+        self.state = "initial_welcome"
+        self.welcome_start_time = time.time()
+        self.current_message_index = 0
+    
     def start_level_countdown(self):
-        """Start the countdown for the current level."""
+        """Start the countdown before a level starts (2, 1, Start)."""
         self.state = "level_countdown"
         self.countdown_start_time = time.time()
-        self.current_countdown_index = 0
+        self.current_message_index = 0
     
     def start_level_complete_pause(self):
         """Start the pause after level completion."""
         self.state = "level_complete_pause"
         self.level_complete_start_time = time.time()
-        current_level = self.level_manager.get_current_level()
-        self.level_complete_message = f"You won level {current_level}!"
+    
+    def update_initial_welcome(self):
+        """Update initial welcome sequence."""
+        if self.state != "initial_welcome":
+            return
+        
+        current_time = time.time()
+        elapsed = current_time - self.welcome_start_time
+        
+        # Each message lasts 1 second
+        message_index = int(elapsed)
+        
+        if message_index < len(CONFIG["WELCOME_MESSAGES"]):
+            self.current_message_index = message_index
+        else:
+            # Welcome finished, start level 1 countdown
+            self.start_level_countdown()
     
     def update_countdown(self):
-        """Update countdown state and timing."""
+        """Update level countdown state (2, 1, Start)."""
         if self.state != "level_countdown":
             return
         
@@ -262,8 +286,8 @@ class Game:
         # Each message lasts 1 second
         message_index = int(elapsed)
         
-        if message_index < len(self.countdown_messages):
-            self.current_countdown_index = message_index
+        if message_index < len(CONFIG["LEVEL_COUNTDOWN_MESSAGES"]):
+            self.current_message_index = message_index
         else:
             # Countdown finished, start playing
             self.start_playing_level()
@@ -276,7 +300,7 @@ class Game:
         current_time = time.time()
         elapsed = current_time - self.level_complete_start_time
         
-        # Wait for level complete duration
+        # Wait for victory message duration
         if elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
             # Advance to next level and start countdown
             self.level_manager.advance_level()
@@ -293,15 +317,34 @@ class Game:
             ball_manager=self.ball_manager
         )
     
+    def render_initial_welcome(self):
+        """Render the initial welcome message."""
+        if self.current_message_index < len(CONFIG["WELCOME_MESSAGES"]):
+            message = CONFIG["WELCOME_MESSAGES"][self.current_message_index]
+            self.renderer.draw_text(
+                message,
+                CONFIG["FIELD_WIDTH"] // 2,
+                CONFIG["FIELD_HEIGHT"] // 2,
+                color="cyan",
+                size=48
+            )
+    
     def render_countdown(self):
-        """Render the countdown message."""
-        if self.current_countdown_index < len(self.countdown_messages):
-            message = self.countdown_messages[self.current_countdown_index]
+        """Render the level countdown message (2, 1, Start)."""
+        if self.current_message_index < len(CONFIG["LEVEL_COUNTDOWN_MESSAGES"]):
+            message = CONFIG["LEVEL_COUNTDOWN_MESSAGES"][self.current_message_index]
             
-            # Add level number to Ready! message
-            if message == "Ready!":
+            # Show level number with first message
+            if self.current_message_index == 0:
                 current_level = self.level_manager.get_current_level()
-                message = f"Level {current_level}!"
+                level_text = f"Level {current_level}"
+                self.renderer.draw_text(
+                    level_text,
+                    CONFIG["FIELD_WIDTH"] // 2,
+                    CONFIG["FIELD_HEIGHT"] // 2 - 60,
+                    color="white",
+                    size=36
+                )
             
             self.renderer.draw_text(
                 message,
@@ -312,30 +355,22 @@ class Game:
             )
     
     def render_level_complete(self):
-        """Render the level complete message and countdown."""
-        current_time = time.time()
-        elapsed = current_time - self.level_complete_start_time
+        """Render the level complete message."""
+        current_level = self.level_manager.get_current_level()
+        message = f"You won level {current_level}!"
+        sub_message = "Congratulations!"
         
-        if elapsed < 1:
-            # Show level complete message for first second
-            self.renderer.draw_text(
-                self.level_complete_message,
-                CONFIG["FIELD_WIDTH"] // 2,
-                CONFIG["FIELD_HEIGHT"] // 2,
-                color="green",
-                size=48
-            )
-        else:
-            # Show countdown after first second
-            countdown_elapsed = elapsed - 1
-            message_index = int(countdown_elapsed)
-            
-            if message_index < len(self.countdown_messages):
-                message = self.countdown_messages[message_index]
-                self.renderer.draw_text(
-                    message,
-                    CONFIG["FIELD_WIDTH"] // 2,
-                    CONFIG["FIELD_HEIGHT"] // 2,
-                    color="white",
-                    size=48
-                )
+        self.renderer.draw_text(
+            message,
+            CONFIG["FIELD_WIDTH"] // 2,
+            CONFIG["FIELD_HEIGHT"] // 2 - 30,
+            color="green",
+            size=48
+        )
+        self.renderer.draw_text(
+            sub_message,
+            CONFIG["FIELD_WIDTH"] // 2,
+            CONFIG["FIELD_HEIGHT"] // 2 + 30,
+            color="yellow",
+            size=36
+        )

@@ -36,9 +36,11 @@ CONFIG = {
     # Size progression: 5->10->20->40->80->160 etc (starting from MIN_BALL_RADIUS)
     
     # Phase 5 - Countdown System
-    "COUNTDOWN_MESSAGES": ["Ready!", "5", "4", "3", "2", "1", "Start"],
-    "COUNTDOWN_DURATION": 6,  # 5 seconds + 1 second for "Start"
-    "LEVEL_COMPLETE_DURATION": 6,  # 1 second message + 5 second countdown
+    "WELCOME_MESSAGES": ["Welcome to Pang!", "Ready!", "5", "4", "3"],
+    "LEVEL_COUNTDOWN_MESSAGES": ["2", "1", "Start"],
+    "WELCOME_DURATION": 5,  # 5 seconds for initial welcome
+    "LEVEL_COUNTDOWN_DURATION": 3,  # 3 seconds for level start countdown
+    "LEVEL_COMPLETE_DURATION": 2,  # 2 seconds for victory message
     
     # Game Messages
     "GAME_OVER_MESSAGE": "GAME OVER",
