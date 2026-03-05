@@ -53,8 +53,8 @@ class LevelManager:
         if level is None:
             level = self.current_level
         
-        # Skip levels 1-2 (Small balls) and start mathematical progression from level 3
-        return self._generate_mathematical_level(level + 2)
+        # Skip levels 0-1 (Small balls) and start mathematical progression from level 2
+        return self._generate_mathematical_level(level + 1)
     
     def _generate_mathematical_level(self, level):
         """

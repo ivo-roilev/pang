@@ -43,7 +43,7 @@ CONFIG = {
     # Game Messages
     "GAME_OVER_MESSAGE": "GAME OVER",
     "LEVEL_COMPLETE_MESSAGE": "LEVEL COMPLETE!",
-    "GAME_TITLE": "Pang - Phase 5"
+    "GAME_TITLE": "Pang - Phase 5",
     
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)
