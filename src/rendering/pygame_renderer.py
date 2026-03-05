@@ -45,6 +45,25 @@ class PygameRenderer(Renderer):
             color = COLORS.get(color, COLORS["white"])
         
         pygame.draw.rect(self.display, color, (x, y, width, height))
+    
+    def draw_text(self, text, x, y, color="white", size=36):
+        """
+        Draw text on screen.
+        
+        Args:
+            text: Text string to display
+            x: X coordinate (center)
+            y: Y coordinate (center)
+            color: Color name (string) or RGB tuple
+            size: Font size in pixels
+        """
+        if isinstance(color, str):
+            color = COLORS.get(color, COLORS["white"])
+        
+        font = pygame.font.Font(None, size)
+        text_surface = font.render(text, True, color)
+        text_rect = text_surface.get_rect(center=(x, y))
+        self.display.blit(text_surface, text_rect)
 
     def present(self):
         """Update display to show rendered frame."""

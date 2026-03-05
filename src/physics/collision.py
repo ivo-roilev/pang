@@ -94,3 +94,44 @@ class Collision:
         if ball_bounds["bottom"] > ground:
             ball.velocity["y"] = -abs(ball.velocity["y"]) * CONFIG["BOUNCE_DAMPING"]
             ball.position["y"] = ground - ball.radius
+    
+    @staticmethod
+    def check_player_ball_collision(player, ball):
+        """
+        Detect collision between player and ball.
+        
+        Uses AABB (Axis-Aligned Bounding Box) collision detection
+        to check if player rectangle overlaps with ball circle's bounds.
+        
+        Args:
+            player: Player instance with position and dimensions
+            ball: Ball instance with position and radius
+        
+        Returns:
+            bool: True if collision detected, False otherwise
+        """
+        player_bounds = {
+            "left": player.position["x"],
+            "right": player.position["x"] + player.dimensions["width"],
+            "top": player.position["y"],
+            "bottom": player.position["y"] + player.dimensions["height"]
+        }
+        
+        ball_bounds = ball.get_bounds()
+        
+        # AABB collision: no overlap if separated on any axis
+        # If player is completely to the right of ball
+        if player_bounds["left"] > ball_bounds["right"]:
+            return False
+        # If player is completely to the left of ball
+        if player_bounds["right"] < ball_bounds["left"]:
+            return False
+        # If player is completely below ball
+        if player_bounds["top"] > ball_bounds["bottom"]:
+            return False
+        # If player is completely above ball
+        if player_bounds["bottom"] < ball_bounds["top"]:
+            return False
+        
+        # No separation on any axis = collision detected
+        return True

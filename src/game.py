@@ -22,6 +22,7 @@ class Game:
         self.field = None
         self.player = None
         self.ball = None
+        self.state = "playing"  # "playing" or "game_over"
         self.last_time = 0
         self.running = True
 
@@ -80,12 +81,20 @@ class Game:
 
     def update(self, delta_time):
         """Update game state."""
-        self.input_handler.update()
-        self.player.update(delta_time, self.input_handler)
-        Collision.check_player_boundaries(self.player, self.field)
-        self.ball.update(delta_time)
-        Collision.apply_gravity(self.ball, delta_time)
-        Collision.check_ball_boundaries(self.ball, self.field)
+        if self.state == "playing":
+            # Only update input and player during playing state
+            self.input_handler.update()
+            self.player.update(delta_time, self.input_handler)
+            Collision.check_player_boundaries(self.player, self.field)
+            
+            # Update ball physics
+            self.ball.update(delta_time)
+            Collision.apply_gravity(self.ball, delta_time)
+            Collision.check_ball_boundaries(self.ball, self.field)
+            
+            # Check for player-ball collision (game over condition)
+            if Collision.check_player_ball_collision(self.player, self.ball):
+                self.state = "game_over"
 
     def render(self):
         """Render game state."""
@@ -93,4 +102,15 @@ class Game:
         self.field.render(self.renderer)
         self.ball.render(self.renderer)
         self.player.render(self.renderer)
+        
+        # Show game over message if in game over state
+        if self.state == "game_over":
+            self.renderer.draw_text(
+                "GAME OVER",
+                CONFIG["FIELD_WIDTH"] // 2,
+                CONFIG["FIELD_HEIGHT"] // 2,
+                color="red",
+                size=48
+            )
+        
         self.renderer.present()
