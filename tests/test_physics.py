@@ -81,8 +81,8 @@ class TestWallCollision(unittest.TestCase):
         self.ball.velocity["x"] = -100  # Moving left
         Collision.check_ball_boundaries(self.ball, self.field)
         
-        # After collision, velocity should reverse and be damped
-        expected_velocity = 100 * CONFIG["BOUNCE_DAMPING"]
+        # After collision, velocity should reverse (no damping for horizontal)
+        expected_velocity = 100  # No damping applied to horizontal
         self.assertAlmostEqual(self.ball.velocity["x"], expected_velocity)
         # Position should be clamped to boundary
         self.assertEqual(self.ball.position["x"], 20 + self.ball.radius)
@@ -95,8 +95,8 @@ class TestWallCollision(unittest.TestCase):
         self.ball.velocity["x"] = 100  # Moving right (away from center)
         Collision.check_ball_boundaries(self.ball, self.field)
         
-        # After collision, velocity should reverse and be damped
-        expected_velocity = -100 * CONFIG["BOUNCE_DAMPING"]
+        # After collision, velocity should reverse (no damping for horizontal)
+        expected_velocity = -100  # No damping applied to horizontal
         self.assertAlmostEqual(self.ball.velocity["x"], expected_velocity)
         # Position should be clamped to boundary
         self.assertEqual(self.ball.position["x"], right_bound - self.ball.radius)

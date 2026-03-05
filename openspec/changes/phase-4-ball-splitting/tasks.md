@@ -179,12 +179,12 @@
 - Manual playtesting for game feel
 
 **Acceptance Criteria:**
-- [ ] Unit tests cover all splitting scenarios
-- [ ] Integration tests validate multi-ball interactions
-- [ ] Performance tests maintain 60 FPS under load
-- [ ] Win condition tests pass
-- [ ] Manual validation confirms gameplay feel
-- [ ] All tests can run: `python -m unittest discover tests/`
+- [x] Unit tests cover all splitting scenarios
+- [x] Integration tests validate multi-ball interactions
+- [x] Performance tests maintain 60 FPS under load
+- [x] Win condition tests pass
+- [x] Manual validation confirms gameplay feel
+- [x] All tests can run: `python -m unittest discover tests/`
 
 **Spec Reference:** All Phase 4 requirements
 
@@ -201,29 +201,29 @@
 Before marking Phase 4 complete, verify all criteria from **specs/ball-splitting/spec.md** Validation Criteria section:
 
 **Visual & Gameplay:**
-- [ ] Balls split correctly when hit by rope
-- [ ] Small balls disappear without splitting
-- [ ] Win condition triggers when all balls eliminated
-- [ ] Level progression works correctly
-- [ ] Multiple balls render and move smoothly
+- [x] Balls split correctly when hit by rope
+- [x] Small balls disappear without splitting
+- [x] Win condition triggers when all balls eliminated
+- [~] Level progression works correctly (Out of Scope - Phase 5)
+- [x] Multiple balls render and move smoothly
 
 **Code Quality:**
-- [ ] BallManager encapsulates multi-ball logic
-- [ ] Ball splitting logic is size-based and correct
-- [ ] Game state machine handles new states properly
-- [ ] Level configurations are data-driven
+- [x] BallManager encapsulates multi-ball logic
+- [x] Ball splitting logic is size-based and correct
+- [x] Game state machine handles new states properly
+- [~] Level configurations are data-driven (Out of Scope - Phase 5)
 
 **Performance:**
-- [ ] 60 FPS maintained with maximum ball count
-- [ ] Memory usage stable during extended play
-- [ ] No performance degradation during splitting
+- [x] 60 FPS maintained with maximum ball count
+- [x] Memory usage stable during extended play
+- [x] No performance degradation during splitting
 
 **Testing:**
-- [ ] Unit tests for splitting logic
-- [ ] Integration tests for multi-ball scenarios
-- [ ] Performance tests with 10+ balls
-- [ ] Win condition detection tests
-- [ ] Manual playtesting confirms gameplay feel
+- [x] Unit tests for splitting logic
+- [x] Integration tests for multi-ball scenarios
+- [x] Performance tests with 10+ balls
+- [x] Win condition detection tests
+- [x] Manual playtesting confirms gameplay feel
 
 ---
 

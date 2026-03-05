@@ -68,6 +68,71 @@ class TestBallSplitting(unittest.TestCase):
         # Minimum size ball should not split
         small_ball = Ball(100, 100, CONFIG["MIN_BALL_RADIUS"])
         self.assertFalse(small_ball.can_split(), "Minimum size ball should not be able to split")
+    
+    def test_split_balls_spawn_at_same_position(self):
+        """Test that split balls spawn at the same position as original."""
+        original_ball = Ball(100, 100, 20)
+        
+        new_balls = original_ball.split()
+        
+        # Both new balls should spawn at original position
+        for ball in new_balls:
+            self.assertEqual(ball.position["x"], 100, "New ball should spawn at original X position")
+            self.assertEqual(ball.position["y"], 100, "New ball should spawn at original Y position")
+    
+    def test_split_velocity_configuration(self):
+        """Test that split velocities use correct config values."""
+        large_ball = Ball(100, 100, 20)
+        
+        new_balls = large_ball.split()
+        
+        # Verify velocities match config exactly
+        expected_upward = CONFIG["BALL_SPEED_Y"]
+        expected_horizontal = CONFIG["BALL_SPEED_X"]
+        
+        self.assertEqual(new_balls[0].velocity["y"], expected_upward, "Left ball should have configured upward velocity")
+        self.assertEqual(new_balls[1].velocity["y"], expected_upward, "Right ball should have configured upward velocity")
+        self.assertEqual(new_balls[0].velocity["x"], -expected_horizontal, "Left ball should move left with configured speed")
+        self.assertEqual(new_balls[1].velocity["x"], expected_horizontal, "Right ball should move right with configured speed")
+    
+    def test_initial_ball_velocity_pattern(self):
+        """Test that initial ball follows same velocity pattern as split balls."""
+        # Test ball moving left (negative x_direction)
+        left_ball = Ball(100, 100, 20, x_direction=-1)
+        self.assertEqual(left_ball.velocity["x"], -CONFIG["BALL_SPEED_X"], "Initial ball should move left with configured speed")
+        self.assertEqual(left_ball.velocity["y"], CONFIG["BALL_SPEED_Y"], "Initial ball should have configured upward velocity")
+        
+        # Test ball moving right (positive x_direction)
+        right_ball = Ball(100, 100, 20, x_direction=1)
+        self.assertEqual(right_ball.velocity["x"], CONFIG["BALL_SPEED_X"], "Initial ball should move right with configured speed")
+        self.assertEqual(right_ball.velocity["y"], CONFIG["BALL_SPEED_Y"], "Initial ball should have configured upward velocity")
+    
+    def test_very_small_ball_cannot_split(self):
+        """Test that ball smaller than minimum radius cannot split."""
+        tiny_ball = Ball(100, 100, CONFIG["MIN_BALL_RADIUS"] - 1)
+        
+        self.assertFalse(tiny_ball.can_split(), "Ball smaller than minimum should not split")
+        self.assertEqual(len(tiny_ball.split()), 0, "Tiny ball split should return empty list")
+    
+    def test_medium_ball_splitting(self):
+        """Test splitting behavior for medium-sized balls."""
+        # Create a ball between MIN_BALL_RADIUS and BALL_RADIUS
+        medium_radius = (CONFIG["MIN_BALL_RADIUS"] + CONFIG["BALL_RADIUS"]) // 2
+        medium_ball = Ball(100, 100, medium_radius)
+        
+        self.assertEqual(medium_ball.size_category, "medium", "Should be categorized as medium")
+        self.assertTrue(medium_ball.can_split(), "Medium ball should be able to split")
+        
+        new_balls = medium_ball.split()
+        self.assertEqual(len(new_balls), 2, "Medium ball should split into 2 balls")
+        self.assertEqual(new_balls[0].radius, medium_radius // 2, "New balls should have half radius")
+    
+    def test_large_ball_categorization(self):
+        """Test that balls larger than BALL_RADIUS are categorized as large."""
+        large_ball = Ball(100, 100, CONFIG["BALL_RADIUS"] + 5)
+        
+        self.assertEqual(large_ball.size_category, "large", "Ball larger than BALL_RADIUS should be large")
+        self.assertTrue(large_ball.can_split(), "Large ball should be able to split")
 
 
 if __name__ == '__main__':
