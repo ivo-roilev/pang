@@ -15,7 +15,6 @@
 - Ball splitting when hit by rope (creates 2 smaller balls)
 - Size-based splitting logic (smallest balls disappear)
 - Win condition when all balls eliminated
-- Level progression system
 - Multiple ball management
 - Visual feedback for level completion
 
@@ -27,17 +26,19 @@
 
 **Goals:**
 - Implement ball splitting mechanics with size reduction
-- Add win condition detection and level progression
+- Add win condition detection
 - Support multiple simultaneous balls in playfield
 - Maintain 60 FPS performance with multiple entities
 - Provide clear visual feedback for game state changes
 
 **Non-Goals:**
+- Game restart functionality
+- Level progression system
 - Sound effects or audio feedback
 - Scoring system or points tracking
 - Lives system or game over beyond level failure
 - Power-ups or special abilities
-- Complex level configurations (basic progression only)
+- Complex level configurations
 
 ---
 
@@ -94,27 +95,25 @@
 ---
 
 ### 3. Win Condition Detection: Immediate vs. Delayed
-**Decision:** Immediate level transition when all balls eliminated.
+**Decision:** Immediate level completion when all balls eliminated.
 
 **Why:**
-- Clear feedback loop (action → result → new level)
+- Clear feedback loop (action → result → completion)
 - Maintains game momentum
 - Simple implementation (check ball count == 0 each frame)
 - Player can see immediate result of their actions
 
 **Win Flow:**
 1. All balls eliminated → Set state to LEVEL_WIN
-2. Show "LEVEL COMPLETE!" message for 2 seconds
-3. Transition to LEVEL_TRANSITION state
-4. Load next level configuration
-5. Return to PLAYING state with new balls
+2. Show "LEVEL COMPLETE!" message
+3. Game remains in LEVEL_WIN state (no automatic progression)
 
 **Alternatives Considered:**
 - Delayed transition with timer: Adds unnecessary waiting
 - Manual "next level" input: Breaks game flow
-- No transition (endless play): Defeats purpose of progression
+- No transition (endless play): Defeats purpose of win condition
 
-**Trade-off:** Immediate transition keeps game engaging and clear.
+**Trade-off:** Immediate completion keeps game engaging and clear.
 
 ---
 
@@ -141,26 +140,27 @@
 
 ---
 
-### 5. Level Progression: Configuration-Based vs. Algorithmic
-**Decision:** Configuration-based progression with predefined level setups.
+### 5. Game Restart: Manual vs. Automatic
+**Decision:** No automatic game restart upon level completion.
 
 **Why:**
-- Controlled difficulty curve (designer specifies challenge)
-- Simple implementation (load level config, spawn balls)
-- Playtestable (each level can be tuned individually)
-- Extensible for Phase 5 (more complex configurations)
+- Clear separation between Phase 4 (win condition) and Phase 5 (progression)
+- Simpler implementation for current phase
+- Player can choose when to restart
+- Focus on core mechanics before adding progression
 
-**Level Config Structure:**
-- Level 1: 1 medium ball, slow speed
-- Level 2+: More balls, varied sizes, faster speeds
-- Each level defined in configuration files or data structures
+**Completion Flow:**
+1. All balls eliminated → Set state to LEVEL_WIN
+2. Show "LEVEL COMPLETE!" message
+3. Game waits in LEVEL_WIN state
+4. Player must manually restart to play again
 
 **Alternatives Considered:**
-- Algorithmic difficulty (balls = level * 2 + 1): Hard to balance
-- Random generation: Unfair difficulty spikes
-- Player choice of difficulty: Complex for current scope
+- Automatic restart: Could be jarring for players
+- Automatic level progression: Belongs in Phase 5
+- Menu system: Overkill for current scope
 
-**Trade-off:** Configuration-based progression requires manual level design but ensures balanced difficulty.
+**Trade-off:** Manual restart keeps Phase 4 focused on core mechanics.
 
 ---
 
@@ -171,7 +171,7 @@
 | **Performance with many balls** | Limit maximum ball count, test with 10+ balls, optimize collision detection |
 | **Ball splitting edge cases** | Handle boundary collisions during split, ensure new balls spawn in valid positions |
 | **Win condition false positives** | Double-check ball count removal, ensure all balls are properly eliminated |
-| **Level transition bugs** | Test state machine transitions, ensure proper cleanup between levels |
+| **LEVEL_WIN state bugs** | Test state machine transitions, ensure proper cleanup in win state |
 | **Memory leaks with ball creation** | Proper object cleanup in BallManager, test with extended play sessions |
 
 ---
@@ -189,7 +189,7 @@ src/
 ├─ physics/
 │  └─ collision.py       (extend with ball splitting collision)
 ├─ game.py               (extend with multi-ball state machine)
-└─ config.py             (add level progression constants)
+└─ config.py             (add ball size constants)
 ```
 
 ---
@@ -198,7 +198,7 @@ src/
 
 1. **Minimum ball size:** What's the smallest ball size before it disappears instead of splitting?
 2. **Maximum ball count:** Should we limit total balls to prevent performance issues?
-3. **Level transition duration:** How long should "LEVEL COMPLETE!" message display?
+3. **LEVEL_WIN state duration:** How should the win state be handled (no restart)?
 4. **Ball size reduction formula:** Should balls split exactly in half, or use different ratio?
 5. **Visual feedback for splitting:** Should there be particle effects or just instant split?
 
@@ -210,7 +210,6 @@ src/
 2. **Ball Manager System** — Create BallManager for multi-ball tracking
 3. **Splitting Collision Detection** — Rope-ball collision that triggers splitting
 4. **Win Condition Logic** — Detect when all balls eliminated
-5. **Level Progression System** — Configuration loading and advancement
-6. **Game State Machine Extension** — Add LEVEL_WIN and LEVEL_TRANSITION states
-7. **Game Loop Integration** — Update loop for multiple balls and new states
-8. **Testing & Validation** — Unit tests and multi-ball performance testing
+5. **Game State Machine Extension** — Add LEVEL_WIN state
+6. **Game Loop Integration** — Update loop for multiple balls and new states
+7. **Testing & Validation** — Unit tests and multi-ball performance testing

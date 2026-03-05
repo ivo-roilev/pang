@@ -89,32 +89,17 @@ The game SHALL detect completion when no balls remain and trigger level-win beha
 
 ---
 
-### Requirement: Level progression loads next level configuration
-
-After a level is completed, the game SHALL load the next predefined level configuration.
-
-**Acceptance Criteria:**
-- Transition from Level N to Level N+1 occurs automatically
-- Next level ball setup is loaded from data/config, not hardcoded in update loop logic
-- Higher levels increase challenge via count, speed, or size composition
-
-#### Scenario: Advance from Level 1 to Level 2
-- **GIVEN** Level 1 is complete
-- **WHEN** transition delay finishes
-- **THEN** Level 2 configuration is loaded
-- **AND** gameplay resumes with Level 2 ball setup
-
----
-
 ## Phase Boundaries
 
 Phase 4 includes:
 - Ball splitting
 - Minimum-size destruction behavior
 - Multi-ball runtime handling
-- Win/level completion and progression
+- Win condition detection
 
 Phase 4 does not include:
+- No game restart upon level completion
+- Level progression system
 - Scoring system
 - Audio feedback
 - Power-ups
