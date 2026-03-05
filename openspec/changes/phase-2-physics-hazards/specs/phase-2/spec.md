@@ -1,0 +1,111 @@
+# Specification: Phase 2 - Physics & Hazards (Delta Format)
+
+## ADDED Requirements
+
+This section contains delta headers and scenarios for OpenSpec validation.
+
+### FR-1: Ball Entity
+
+**Requirement:** Display a ball that moves continuously
+
+#### Scenario: Ball appears in field
+When the game starts, a ball appears in the middle of the field, clearly visible and distinct from the player character.
+
+#### Scenario: Ball has proper dimensions
+The ball has a sensible radius and is visually proportional to the field size.
+
+---
+
+### FR-2: Gravity
+
+**Requirement:** Ball accelerates downward due to gravity
+
+#### Scenario: Ball falls due to gravity
+When the game starts, the ball begins falling downward, accelerating continuously.
+
+#### Scenario: Gravity is frame-independent
+The ball's fall speed is consistent regardless of frame rate, using delta_time correctly.
+
+---
+
+### FR-3: Wall Collision - Left
+
+**Requirement:** Ball bounces off the left wall
+
+#### Scenario: Ball bounces left wall
+When a ball moving left hits the left wall, it reverses its horizontal velocity and continues downward.
+
+#### Scenario: No wall penetration
+Ball position stays outside the wall boundary without gaps or overlap.
+
+---
+
+### FR-4: Wall Collision - Right
+
+**Requirement:** Ball bounces off the right wall
+
+#### Scenario: Ball bounces right wall
+When a ball moving right hits the right wall, it reverses its horizontal velocity and continues downward.
+
+#### Scenario: Symmetric behavior
+Right wall bouncing behaves identically to left wall bouncing.
+
+---
+
+### FR-5: Ceiling Collision
+
+**Requirement:** Ball bounces off the ceiling
+
+#### Scenario: Ball bounces ceiling
+When a ball moving upward hits the ceiling, it reverses its vertical velocity and continues horizontally.
+
+#### Scenario: Natural trajectory
+After bouncing ceiling, ball rises/falls with gravity applied normally.
+
+---
+
+### FR-6: Ground Collision
+
+**Requirement:** Ball bounces off the ground and continues upward
+
+#### Scenario: Ball bounces ground
+When a ball moving downward hits the ground, it reverses and rises, eventually falling again due to gravity.
+
+#### Scenario: Continuous bounce cycle
+Ball establishes a predictable bounce pattern: down → bounce → up → peak → down → repeat.
+
+---
+
+### FR-7: Player-Ball Collision
+
+**Requirement:** Player dies when touching the ball (game over)
+
+#### Scenario: Player touches ball - game ends
+When the player character touches the ball, the game immediately enters "Game Over" state.
+
+#### Scenario: Game over feedback
+Visual indication (color change, message, or freeze) clearly shows the game has ended.
+
+---
+
+### FR-8: Game Over State
+
+**Requirement:** Game reaches an end state and can be restarted
+
+#### Scenario: Game ends after collision
+After player-ball collision, movement input stops working and game is frozen.
+
+#### Scenario: Restart capability
+Game can be restarted by closing and relaunching the application.
+
+---
+
+### FR-9: Game Loop Integration
+
+**Requirement:** Ball physics update each frame alongside player and field
+
+#### Scenario: All systems update together
+Ball physics, player input, and collision checks all execute each frame in proper order at 60 FPS.
+
+#### Scenario: No missed calculations
+Physics calculations happen consistently without skipping frames or losing data.
