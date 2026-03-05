@@ -56,12 +56,13 @@ class LevelManager:
         # Skip levels 0-1 (Small balls) and start mathematical progression from level 2
         return self._generate_mathematical_level(level + 1)
     
-    def _generate_mathematical_level(self, level):
+    def _generate_mathematical_level(self, level, x_direction=1):
         """
         Generate level using mathematical progression based on powers of 2.
         
         Args:
             level: Level number
+            x_direction: Direction for the current ball being generated (-1 for left, 1 for right)
             
         Returns:
             list[dict]: List of ball configurations
@@ -73,12 +74,6 @@ class LevelManager:
         ball_size = 0
         while 2 ** (ball_size + 1) <= level:
             ball_size += 1
-
-        # Ensure level-spawned balls always move horizontally.
-        if ball_size % 2 == 1:
-            x_direction = 1  # 1 means the ball starts moving to the right.
-        else:
-            x_direction = -1  # -1 means the ball starts moving to the left.
         
         # Add the main ball
         configurations.append({
@@ -88,10 +83,10 @@ class LevelManager:
             "x_direction": x_direction
         })
 
-        # Add smaller balls, recursively
+        # Add smaller balls, recursively. Change direction for the next one
         remaining_size = level - (2 ** ball_size)
         if remaining_size > 0:
-            configurations.extend(self._generate_mathematical_level(remaining_size))
+            configurations.extend(self._generate_mathematical_level(remaining_size, -x_direction))
         
         return configurations
     

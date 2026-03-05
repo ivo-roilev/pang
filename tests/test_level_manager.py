@@ -142,14 +142,16 @@ class TestLevelManager(unittest.TestCase):
         self.assertGreater(len(configs_high), 0)  # Should produce some balls
     
     def test_direction_alternation(self):
-        """Test that ball directions alternate properly."""
+        """Test that ball directions alternate properly based on ball order."""
         configs = self.level_manager.generate_level_configuration(5)
         
-        # Check that directions are always horizontal and parity-based.
-        for config in configs:
-            size = config["size_level"]
-            expected_direction = 1 if ((size - 1) % 2 == 1) else -1
-            self.assertEqual(config["x_direction"], expected_direction)
+        # Check that directions alternate based on recursive generation
+        # First ball gets x_direction=1 (right), second gets -1 (left), etc.
+        expected_directions = [1, -1, 1, -1, 1]  # Alternating pattern
+        actual_directions = [config["x_direction"] for config in configs]
+        
+        self.assertEqual(actual_directions, expected_directions[:len(configs)],
+                       f"Directions should alternate: expected {expected_directions[:len(configs)]}, got {actual_directions}")
 
 
 if __name__ == "__main__":
