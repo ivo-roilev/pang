@@ -30,6 +30,7 @@
 - [x] Rope class created with position, extent (length), and active state
 - [x] Rope has update() and render() methods (update does nothing yet)
 - [x] Rope renders at game start (stationary, at player center, extending upward)
+- [x] Rope renders on top layer (never hidden by player or ball)
 - [x] Rope doesn't interfere with existing player/ball gameplay
 - [x] All methods have docstrings
 
@@ -180,7 +181,8 @@
 **Acceptance Criteria:**
 - [ ] Rope update called before collision checks
 - [ ] Rope collision checks called (both ceiling and ball)
-- [ ] Rope render called in correct order (after ball, so rope appears on top)
+- [ ] Rope render called in correct order (last, after field/ball/player)
+- [ ] Rope rendering layer ensures rope always visible (never hidden)
 - [ ] Game loop runs at consistent 60 FPS with rope active
 - [ ] All interactions (shooting, ceiling, ball collision) work end-to-end
 

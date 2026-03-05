@@ -11,6 +11,7 @@ The player currently has no way to interact with the hazardous ball—they can o
 - **Rope-ceiling collision** that retracts/removes the rope when it hits the top boundary
 - **Shooting state management** preventing the player from shooting while a rope is already active
 - **New input binding** for the rope action (e.g., spacebar)
+- **Rendering layer management** ensures rope is always visible on top of the player (never hidden)
 - Ball behavior remains the same (gravity, wall bounces, etc.)
 
 ## Capabilities
