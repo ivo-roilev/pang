@@ -8,11 +8,13 @@ This section contains delta headers and scenarios for OpenSpec validation.
 
 **Requirement:** Display a ball that moves continuously
 
+**Implementation:** Ball renders as a red circle using `renderer.draw_circle()` method
+
 #### Scenario: Ball appears in field
-When the game starts, a ball appears in the middle of the field, clearly visible and distinct from the player character.
+When the game starts, a ball appears in the middle of the field, clearly visible as a red circle distinct from the player rectangle.
 
 #### Scenario: Ball has proper dimensions
-The ball has a sensible radius and is visually proportional to the field size.
+The ball has a sensible radius (15 pixels) and is visually proportional to the field size, rendered as a true circle.
 
 ---
 
@@ -86,11 +88,17 @@ Ball establishes a predictable bounce pattern: down → bounce → up → peak �
 
 **Requirement:** Player dies when touching the ball (game over)
 
+**Implementation:** Circle-rectangle collision detection
+- Finds closest point on player rectangle to ball's center
+- Calculates distance from ball center to closest point
+- Collision occurs when distance < ball radius
+- More accurate than AABB - no false positives in corner gaps
+
 #### Scenario: Player touches ball - game ends
-When the player character touches the ball, the game immediately enters "Game Over" state.
+When the player rectangle touches the ball circle, the game immediately enters "Game Over" state. This uses accurate circle-rectangle collision, so the player's corners can safely be near (but not touching) the ball without triggering game over.
 
 #### Scenario: Game over feedback
-Visual indication (color change, message, or freeze) clearly shows the game has ended.
+Visual indication ("GAME OVER" red text) clearly shows the game has ended.
 
 ---
 
