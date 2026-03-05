@@ -5,7 +5,7 @@ This is Phase 1 specific - can be replaced with CanvasRenderer, RustRenderer, et
 
 import pygame
 from rendering.renderer import Renderer
-from constants import COLORS
+from config import COLORS
 
 
 class PygameRenderer(Renderer):

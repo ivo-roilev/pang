@@ -105,24 +105,10 @@ class Ball:
         if not self.can_split():
             return []
         
-        # Create two new balls with half the radius
         new_radius = self.radius // 2
+        x, y = self.position["x"], self.position["y"]
         
-        # Both balls use constant velocities (same pattern for all balls)
-        left_ball = Ball(
-            x=self.position["x"],
-            y=self.position["y"],
-            radius=new_radius
-        )
-        left_ball.velocity["x"] = -CONFIG["SPLIT_HORIZONTAL_VELOCITY"]
-        left_ball.velocity["y"] = CONFIG["SPLIT_UPWARD_VELOCITY"]
-        
-        right_ball = Ball(
-            x=self.position["x"],
-            y=self.position["y"],
-            radius=new_radius
-        )
-        right_ball.velocity["x"] = CONFIG["SPLIT_HORIZONTAL_VELOCITY"]
-        right_ball.velocity["y"] = CONFIG["SPLIT_UPWARD_VELOCITY"]
-        
-        return [left_ball, right_ball]
+        return [
+            Ball(x, y, new_radius, x_direction=-1),
+            Ball(x, y, new_radius, x_direction=1),
+        ]

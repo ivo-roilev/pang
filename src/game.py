@@ -56,15 +56,11 @@ class Game:
         
         # Initialize BallManager and create starting ball
         self.ball_manager = BallManager()
-        initial_ball = Ball(
+        self.ball_manager.add_ball(Ball(
             x=CONFIG["FIELD_WIDTH"] // 2,
             y=CONFIG["FIELD_HEIGHT"] // 3,
             radius=CONFIG["BALL_RADIUS"]
-        )
-        # Set initial ball velocity to follow same pattern
-        initial_ball.velocity["x"] = CONFIG["SPLIT_HORIZONTAL_VELOCITY"]
-        initial_ball.velocity["y"] = CONFIG["SPLIT_UPWARD_VELOCITY"]
-        self.ball_manager.add_ball(initial_ball)
+        ))
 
     def is_rope_active(self):
         """

@@ -12,14 +12,7 @@ class TestBallSplitting(unittest.TestCase):
     
     def test_large_ball_splits_into_two_smaller_balls(self):
         """Test that large ball splits into two smaller balls."""
-        # Create a large ball (radius > MIN_BALL_RADIUS) using normal constructor
         large_ball = Ball(100, 100, 20)
-        
-        # Verify initial ball has standard velocities
-        self.assertEqual(large_ball.velocity["x"], CONFIG["BALL_SPEED_X"], 
-                           f"Initial ball should have BALL_SPEED_X {CONFIG['BALL_SPEED_X']}")
-        self.assertEqual(large_ball.velocity["y"], CONFIG["BALL_SPEED_Y"], 
-                           f"Initial ball should have BALL_SPEED_Y {CONFIG['BALL_SPEED_Y']}")
         
         # Split the ball
         new_balls = large_ball.split()
@@ -31,18 +24,15 @@ class TestBallSplitting(unittest.TestCase):
         for ball in new_balls:
             self.assertEqual(ball.radius, 10, "New balls should have half the radius")
         
-        # Check that both balls have constant velocities (not inherited from parent)
-        for ball in new_balls:
-            self.assertEqual(ball.velocity["x"], CONFIG["SPLIT_HORIZONTAL_VELOCITY"], 
-                           f"Split balls should have constant horizontal velocity {CONFIG['SPLIT_HORIZONTAL_VELOCITY']}")
-            self.assertEqual(ball.velocity["y"], CONFIG["SPLIT_UPWARD_VELOCITY"], 
-                           f"Split balls should have constant upward velocity {CONFIG['SPLIT_UPWARD_VELOCITY']}")
-        
-        # Check that balls have opposite horizontal directions
-        self.assertEqual(new_balls[0].velocity["x"], -CONFIG["SPLIT_HORIZONTAL_VELOCITY"], 
-                           f"Left ball should have negative horizontal velocity {-CONFIG['SPLIT_HORIZONTAL_VELOCITY']}")
-        self.assertEqual(new_balls[1].velocity["x"], CONFIG["SPLIT_HORIZONTAL_VELOCITY"], 
-                           f"Right ball should have positive horizontal velocity {CONFIG['SPLIT_HORIZONTAL_VELOCITY']}")
+        # Check velocities use unified config values
+        self.assertEqual(new_balls[0].velocity["x"], -CONFIG["BALL_SPEED_X"],
+                           "Left ball should move left")
+        self.assertEqual(new_balls[0].velocity["y"], CONFIG["BALL_SPEED_Y"],
+                           "Left ball should have upward kick")
+        self.assertEqual(new_balls[1].velocity["x"], CONFIG["BALL_SPEED_X"],
+                           "Right ball should move right")
+        self.assertEqual(new_balls[1].velocity["y"], CONFIG["BALL_SPEED_Y"],
+                           "Right ball should have upward kick")
     
     def test_minimum_size_ball_disappears(self):
         """Test that minimum size ball disappears without splitting."""
