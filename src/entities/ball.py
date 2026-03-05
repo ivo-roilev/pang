@@ -108,22 +108,21 @@ class Ball:
         # Create two new balls with half the radius
         new_radius = self.radius // 2
         
-        # Left ball: negative horizontal velocity
+        # Both balls use constant velocities (same pattern for all balls)
         left_ball = Ball(
             x=self.position["x"],
             y=self.position["y"],
             radius=new_radius
         )
-        left_ball.velocity["x"] = -abs(self.velocity["x"])
-        left_ball.velocity["y"] = self.velocity["y"]
+        left_ball.velocity["x"] = -CONFIG["SPLIT_HORIZONTAL_VELOCITY"]
+        left_ball.velocity["y"] = CONFIG["SPLIT_UPWARD_VELOCITY"]
         
-        # Right ball: positive horizontal velocity
         right_ball = Ball(
             x=self.position["x"],
             y=self.position["y"],
             radius=new_radius
         )
-        right_ball.velocity["x"] = abs(self.velocity["x"])
-        right_ball.velocity["y"] = self.velocity["y"]
+        right_ball.velocity["x"] = CONFIG["SPLIT_HORIZONTAL_VELOCITY"]
+        right_ball.velocity["y"] = CONFIG["SPLIT_UPWARD_VELOCITY"]
         
         return [left_ball, right_ball]
