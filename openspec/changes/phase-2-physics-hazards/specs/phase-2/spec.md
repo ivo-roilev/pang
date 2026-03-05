@@ -52,15 +52,21 @@ Right wall bouncing behaves identically to left wall bouncing.
 
 ---
 
-### FR-5: Ceiling Collision
+### FR-5: Ceiling Boundary Limit
 
-**Requirement:** Ball bounces off the ceiling
+**Requirement:** Ball never reaches the ceiling - gravity pulls it down before reaching the threshold
 
-#### Scenario: Ball bounces ceiling
-When a ball moving upward hits the ceiling, it reverses its vertical velocity and continues horizontally.
+**Behavior:**
+- Ceiling acts as a hard limit (ball.y - radius ≥ ceiling_y)
+- Ball's upward momentum is spent by gravity before reaching ceiling
+- If ball position would exceed ceiling, clamp to ceiling boundary
+- No bounce occurs - ball just stops moving upward, gravity pulls it down
 
-#### Scenario: Natural trajectory
-After bouncing ceiling, ball rises/falls with gravity applied normally.
+#### Scenario: Ball reaches ceiling zone
+If a ball's upward velocity carries it very high, it approaches the ceiling zone but does not collide/bounce. Instead, gravity decelerates it, it peaks before reaching the boundary, and falls back down naturally.
+
+#### Scenario: Ceiling acts as hard boundary
+If physics allows the ball to reach the very top (within ball-radius of ceiling), the position is clamped but no bounce occurs. Gravity simply pulls it downward again.
 
 ---
 

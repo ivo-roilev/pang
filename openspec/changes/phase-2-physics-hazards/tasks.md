@@ -85,25 +85,26 @@
 
 ---
 
-## Task 4: Ceiling Collision
+## Task 4: Ceiling Boundary Limit
 
-**Goal:** Implement ball bouncing off ceiling
+**Goal:** Prevent ball from reaching the ceiling - gravity pulls it down first
 
-**Inputs:** Ball entity, Field ceiling boundary
+**Inputs:** Ball entity, Field ceiling boundary, gravity physics
 
 **Outputs:**
-- Ceiling collision detection
-- Vertical velocity reversal
+- Ceiling boundary check in collision.py
+- Ball position clamping to ceiling (no bounce)
 
 **Acceptance Criteria:**
-- [ ] Ball bounces off ceiling when moving upward
-- [ ] Velocity.y is reversed (becomes downward)
-- [ ] Ball position clamped to ceiling boundary
-- [ ] Ball continues moving horizontally during bounce
+- [ ] Ball never reaches ceiling boundary (position clamped if it tries)
+- [ ] Gravity pulls ball down before reaching ceiling
+- [ ] Ball position stays at or below ceiling boundary
+- [ ] No bounce occurs at ceiling - just gravity pulls it back down
+- [ ] If ball reaches max height, it naturally falls again
 
-**Spec Reference:** FR-5 (Ceiling Collision)
+**Spec Reference:** FR-5 (Ceiling Boundary Limit)
 
-**Commit:** `feat: Add ceiling collision physics`
+**Commit:** `feat: Add ceiling boundary limit to prevent ball escape`
 
 ---
 
@@ -234,6 +235,7 @@ Before marking Phase 2 complete, verify:
 - [ ] Ball renders and moves smoothly
 - [ ] Ball falls due to gravity
 - [ ] Ball bounces off all walls naturally
+- [ ] Ball reaches high but never hits ceiling (gravity pulls it down)
 - [ ] Ball bounces ground and rises
 - [ ] Player dies on ball contact
 - [ ] Game over state is obvious

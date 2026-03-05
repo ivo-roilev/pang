@@ -42,9 +42,9 @@ Game Loop
 
 **Add to existing Collision class:**
 - `apply_gravity(ball, delta_time)` - Update ball velocity downward
-- `check_ball_boundaries(ball, field)` - Bounce off walls/ceiling
+- `check_ball_boundaries(ball, field)` - Handle wall bounces and ceiling limit
 - `check_player_ball_collision(player, ball)` - Player dies
-- `bounce_ball_elastic(ball, boundary_type)` - Calculate bounce velocity
+- `bounce_ball_elastic(ball, boundary_type)` - Calculate bounce velocity (walls & ground only)
 
 **Physics Constants (in config):**
 - `GRAVITY`: 9.8 (pixels/s² or adjustable)
@@ -107,10 +107,19 @@ velocity_x *= -1  # Reverse direction
 velocity_x *= damping  # Loss of energy (optional)
 ```
 
-When ball hits floor:
+When ball hits ground:
 ```
 velocity_y *= -1  # Reverse direction
 velocity_y *= damping  # Loss of energy
+```
+
+When ball reaches ceiling boundary:
+```
+# Gravity naturally pulls it down - no bounce needed
+# Just clamp position to prevent escaping
+if ball.y - radius < ceiling_y:
+    ball.y = ceiling_y + radius
+# Gravity continues pulling downward next frame
 ```
 
 ### AABB Collision (Simple Approach)
