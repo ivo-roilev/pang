@@ -78,5 +78,5 @@
 - [x] 10.4 Add unit tests for player integration — speed multiplier, invincibility, multi-rope limit
 - [x] 10.5 Add unit tests for rope enhancements — multi-rope tracking, piercing behavior, anchor persistence
 - [x] 10.6 Add unit tests for ball enhancements — speed multiplier, freeze/restore velocity
-- [ ] 10.7 Manual playtest for balance and feel — verify spawn rates, effect durations, visual clarity, strategic depth
-- [ ] 10.8 Update GLOSSARY.md and TECHNICAL_GLOSSARY.md with power-up terminology
+- [x] 10.7 Manual playtest for balance and feel — verify spawn rates, effect durations, visual clarity, strategic depth
+- [x] 10.8 Update GLOSSARY.md and TECHNICAL_GLOSSARY.md with power-up terminology
