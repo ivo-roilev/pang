@@ -131,12 +131,9 @@ class Game:
         )
         
         # Apply power-up effects to new rope
-        if self.player.piercing_rope:
-            new_rope.is_piercing = True
-            self.player.piercing_rope = False  # Consume piercing effect
-        elif self.player.anchor_rope:
+        if self.player.anchor_rope:
             new_rope.is_anchor = True
-            self.player.anchor_rope = False  # Consume anchor effect
+            # Anchor effect persists - all ropes are anchor ropes until effect is replaced
         
         self.ropes.append(new_rope)
         self.rope_active = True
@@ -177,11 +174,7 @@ class Game:
         self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
         
         # Handle special rope behaviors
-        if rope.is_piercing:
-            # Piercing rope destroys ball but keeps rope alive
-            self.ball_manager.split_ball(hit_ball)
-            # Don't remove piercing rope - it continues upward
-        elif rope.is_anchor:
+        if rope.is_anchor:
             # Anchor rope persists at ceiling until ball collision
             self.ball_manager.split_ball(hit_ball)
             self.remove_rope(rope)  # Remove anchor rope after ball hit

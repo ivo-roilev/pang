@@ -24,8 +24,6 @@ class PowerUpEffects:
             PowerUpEffects._apply_speed_boost(player)
         elif effect_type == PowerUpType.SHIELD:
             PowerUpEffects._apply_shield(player)
-        elif effect_type == PowerUpType.PIERCING_ROPE:
-            PowerUpEffects._apply_piercing_rope(player)
         elif effect_type == PowerUpType.ANCHOR_ROPE:
             PowerUpEffects._apply_anchor_rope(player)
         elif effect_type == PowerUpType.SLOW_TIME:
@@ -48,8 +46,6 @@ class PowerUpEffects:
             PowerUpEffects._remove_speed_boost(player)
         elif effect_type == PowerUpType.SHIELD:
             PowerUpEffects._remove_shield(player)
-        elif effect_type == PowerUpType.PIERCING_ROPE:
-            PowerUpEffects._remove_piercing_rope(player)
         elif effect_type == PowerUpType.ANCHOR_ROPE:
             PowerUpEffects._remove_anchor_rope(player)
         elif effect_type == PowerUpType.SLOW_TIME:
@@ -69,7 +65,6 @@ class PowerUpEffects:
         PowerUpEffects._remove_multi_rope(player)
         PowerUpEffects._remove_speed_boost(player)
         PowerUpEffects._remove_shield(player)
-        PowerUpEffects._remove_piercing_rope(player)
         PowerUpEffects._remove_anchor_rope(player)
         
         # Remove all ball effects
@@ -108,17 +103,6 @@ class PowerUpEffects:
     def _remove_shield(player) -> None:
         """Remove shield effect - make player vulnerable."""
         player.is_invincible = False
-    
-    # Piercing Rope Effect
-    @staticmethod
-    def _apply_piercing_rope(player) -> None:
-        """Apply piercing rope effect - enable rope piercing."""
-        player.piercing_rope = True
-    
-    @staticmethod
-    def _remove_piercing_rope(player) -> None:
-        """Remove piercing rope effect - disable rope piercing."""
-        player.piercing_rope = False
     
     # Anchor Rope Effect
     @staticmethod

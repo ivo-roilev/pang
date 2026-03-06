@@ -96,7 +96,7 @@ CONFIG = {
         "MULTI_ROPE": {
             "unlock_level": 3,
             "rarity": "common",       # 40% of spawns
-            "duration": 5.0,
+            "duration": None,          # Permanent until replaced
             "spawn_weight": 0.40,
             "color": (255, 200, 0),    # Orange
             "shape": "star"
@@ -117,24 +117,16 @@ CONFIG = {
             "color": (255, 255, 0),    # Yellow
             "shape": "shield"
         },
-        "PIERCING_ROPE": {
-            "unlock_level": 9,
-            "rarity": "uncommon",     # 10% of spawns
-            "duration": None,          # Until ceiling reached
-            "spawn_weight": 0.10,
-            "color": (255, 0, 255),    # Magenta
-            "shape": "triangle"
-        },
         "ANCHOR_ROPE": {
-            "unlock_level": 11,
+            "unlock_level": 9,
             "rarity": "rare",         # 4% of spawns
-            "duration": None,          # Until ball hit
+            "duration": None,          # Permanent until replaced
             "spawn_weight": 0.04,
             "color": (128, 128, 128),  # Gray
             "shape": "anchor"
         },
         "SLOW_TIME": {
-            "unlock_level": 13,
+            "unlock_level": 11,
             "rarity": "rare",         # 0.9% of spawns
             "duration": 5.0,
             "spawn_weight": 0.009,
@@ -142,7 +134,7 @@ CONFIG = {
             "shape": "clock"
         },
         "FREEZE": {
-            "unlock_level": 15,
+            "unlock_level": 13,
             "rarity": "ultra_rare",   # 0.1% of spawns
             "duration": 3.0,
             "spawn_weight": 0.001,

@@ -31,7 +31,6 @@ class Rope:
         self.active = True  # Whether rope is currently active
         
         # Power-up special behavior flags
-        self.is_piercing = False  # Piercing rope - passes through balls
         self.is_anchor = False  # Anchor rope - persists at ceiling
     
     def update(self, delta_time):
@@ -64,9 +63,7 @@ class Rope:
             return
         
         # Determine rope color based on special type
-        if self.is_piercing:
-            color = "magenta"
-        elif self.is_anchor:
+        if self.is_anchor:
             color = "gray"
         else:
             color = CONFIG["ROPE_COLOR"]

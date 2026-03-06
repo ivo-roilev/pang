@@ -19,19 +19,8 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
     
     def test_rope_initialization_with_power_up_flags(self):
         """Test rope initializes with power-up flags."""
-        self.assertFalse(self.rope.is_piercing)
         self.assertFalse(self.rope.is_anchor)
         self.assertTrue(self.rope.active)
-    
-    def test_piercing_rope_flag(self):
-        """Test piercing rope flag functionality."""
-        # Set piercing flag
-        self.rope.is_piercing = True
-        self.assertTrue(self.rope.is_piercing)
-        
-        # Clear piercing flag
-        self.rope.is_piercing = False
-        self.assertFalse(self.rope.is_piercing)
     
     def test_anchor_rope_flag(self):
         """Test anchor rope flag functionality."""
@@ -43,25 +32,13 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
         self.rope.is_anchor = False
         self.assertFalse(self.rope.is_anchor)
     
-    def test_rope_can_have_both_flags_false(self):
-        """Test rope can have both special flags as normal rope."""
-        self.rope.is_piercing = False
+    def test_rope_can_have_anchor_flag_false(self):
+        """Test rope can have anchor flag as normal rope."""
         self.rope.is_anchor = False
         
-        self.assertFalse(self.rope.is_piercing)
         self.assertFalse(self.rope.is_anchor)
         # Should still be a normal rope
         self.assertTrue(self.rope.active)
-    
-    def test_piercing_and_anchor_mutually_exclusive_in_practice(self):
-        """Test that piercing and anchor flags are used mutually exclusively in practice."""
-        # Set both flags (though this shouldn't happen in normal use)
-        self.rope.is_piercing = True
-        self.rope.is_anchor = True
-        
-        self.assertTrue(self.rope.is_piercing)
-        self.assertTrue(self.rope.is_anchor)
-        # Both can be true, but game logic should handle one at a time
     
     def test_rope_position_unaffected_by_flags(self):
         """Test power-up flags don't affect rope position."""
@@ -70,7 +47,6 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
         initial_extent = self.rope.extent
         
         # Set flags
-        self.rope.is_piercing = True
         self.rope.is_anchor = True
         
         # Position should be unchanged
@@ -81,8 +57,7 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
     def test_rope_movement_unaffected_by_flags(self):
         """Test power-up flags don't affect rope movement."""
         # Set flags
-        self.rope.is_piercing = True
-        self.rope.is_anchor = False
+        self.rope.is_anchor = True
         
         initial_extent = self.rope.extent
         
@@ -96,7 +71,6 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
     def test_rope_deactivation_unaffected_by_flags(self):
         """Test power-up flags don't affect rope deactivation."""
         # Set flags
-        self.rope.is_piercing = True
         self.rope.is_anchor = True
         
         # Deactivate rope
@@ -104,7 +78,6 @@ class TestRopePowerUpEnhancements(unittest.TestCase):
         
         # Should be inactive but flags preserved
         self.assertFalse(self.rope.active)
-        self.assertTrue(self.rope.is_piercing)
         self.assertTrue(self.rope.is_anchor)
 
 
@@ -254,28 +227,10 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         self.real_game.ball_manager = self.game.ball_manager
         self.real_game.particle_system = self.game.particle_system
     
-    def test_piercing_rope_not_removed_on_collision(self):
-        """Test piercing rope is not removed on ball collision."""
-        # Create piercing rope
-        rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
-        rope.is_piercing = True
-        rope.active = True
-        
-        # Mock ball manager split_ball method
-        self.real_game.ball_manager = Mock()
-        
-        # Handle collision
-        self.real_game.handle_rope_ball_collision_with_ball(self.ball1, rope)
-        
-        # Rope should still be active (not removed)
-        self.assertTrue(rope.active)
-        self.real_game.ball_manager.split_ball.assert_called_once_with(self.ball1)
-    
     def test_normal_rope_removed_on_collision(self):
         """Test normal rope is removed on ball collision."""
         # Create normal rope
         rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
-        rope.is_piercing = False
         rope.is_anchor = False
         rope.active = True
         
@@ -294,7 +249,6 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         # Create anchor rope
         rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
         rope.is_anchor = True
-        rope.is_piercing = False
         rope.active = True
         
         # Mock ball manager split_ball method
@@ -310,7 +264,7 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
     def test_rope_creation_applies_power_up_effects(self):
         """Test rope creation applies power-up effects from player."""
         # Set player power-up flags
-        self.real_game.player.piercing_rope = True
+        self.real_game.player.anchor_rope = True
         
         # Create rope
         result = self.real_game.create_rope(100)
@@ -318,12 +272,12 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         self.assertTrue(result)
         self.assertEqual(len(self.real_game.ropes), 1)
         
-        # Check rope has piercing effect
+        # Check rope has anchor effect
         rope = self.real_game.ropes[0]
-        self.assertTrue(rope.is_piercing)
+        self.assertTrue(rope.is_anchor)
         
-        # Player flag should be consumed
-        self.assertFalse(self.real_game.player.piercing_rope)
+        # Player flag should NOT be consumed (permanent effect)
+        self.assertTrue(self.real_game.player.anchor_rope)
     
     def test_rope_creation_applies_anchor_effect(self):
         """Test rope creation applies anchor effect from player."""
@@ -340,30 +294,26 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope = self.real_game.ropes[0]
         self.assertTrue(rope.is_anchor)
         
-        # Player flag should be consumed
-        self.assertFalse(self.real_game.player.anchor_rope)
+        # Player flag should NOT be consumed (permanent effect)
+        self.assertTrue(self.real_game.player.anchor_rope)
     
-    def test_rope_creation_prioritizes_piercing_over_anchor(self):
-        """Test rope creation applies piercing when both flags are set."""
-        # Set both flags
-        self.real_game.player.piercing_rope = True
+    def test_multiple_anchor_ropes_while_effect_active(self):
+        """Test multiple ropes are all anchor ropes while effect is active."""
+        # Set player to have multi-rope and anchor
+        self.real_game.player.max_ropes = 3
         self.real_game.player.anchor_rope = True
         
-        # Create rope
-        result = self.real_game.create_rope(100)
+        # Create multiple ropes
+        self.real_game.create_rope(100)
+        self.real_game.create_rope(200)
         
-        self.assertTrue(result)
-        self.assertEqual(len(self.real_game.ropes), 1)
+        # Both ropes should be anchor ropes
+        self.assertEqual(len(self.real_game.ropes), 2)
+        self.assertTrue(self.real_game.ropes[0].is_anchor)
+        self.assertTrue(self.real_game.ropes[1].is_anchor)
         
-        rope = self.real_game.ropes[0]
-        
-        # Should have piercing (applied first) and not anchor
-        self.assertTrue(rope.is_piercing)
-        self.assertFalse(rope.is_anchor)
-        
-        # Piercing flag should be consumed, anchor flag should remain
-        self.assertFalse(self.real_game.player.piercing_rope)
-        self.assertTrue(self.real_game.player.anchor_rope)  # Still True since not consumed
+        # Effect should still be active
+        self.assertTrue(self.real_game.player.anchor_rope)
 
 
 if __name__ == '__main__':

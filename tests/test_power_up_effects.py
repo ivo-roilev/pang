@@ -18,7 +18,6 @@ class TestPowerUpEffects(unittest.TestCase):
         self.player.speed_multiplier = 1.0
         self.player.is_invincible = False
         self.player.max_ropes = 1
-        self.player.piercing_rope = False
         self.player.anchor_rope = False
         
         self.ball1 = Mock()
@@ -89,24 +88,6 @@ class TestPowerUpEffects(unittest.TestCase):
         
         self.assertFalse(self.player.is_invincible)
     
-    def test_piercing_rope_effect_application(self):
-        """Test piercing rope effect enables piercing."""
-        PowerUpEffects.apply_effect(PowerUpType.PIERCING_ROPE, self.player, self.balls)
-        
-        self.assertTrue(self.player.piercing_rope)
-        
-        # Other attributes unchanged
-        self.assertFalse(self.player.anchor_rope)
-        self.assertEqual(self.player.max_ropes, 1)
-    
-    def test_piercing_rope_effect_removal(self):
-        """Test piercing rope effect disables piercing."""
-        # Apply effect first
-        self.player.piercing_rope = True
-        PowerUpEffects.remove_effect(PowerUpType.PIERCING_ROPE, self.player, self.balls)
-        
-        self.assertFalse(self.player.piercing_rope)
-    
     def test_anchor_rope_effect_application(self):
         """Test anchor rope effect enables anchoring."""
         PowerUpEffects.apply_effect(PowerUpType.ANCHOR_ROPE, self.player, self.balls)
@@ -114,7 +95,6 @@ class TestPowerUpEffects(unittest.TestCase):
         self.assertTrue(self.player.anchor_rope)
         
         # Other attributes unchanged
-        self.assertFalse(self.player.piercing_rope)
         self.assertEqual(self.player.max_ropes, 1)
     
     def test_anchor_rope_effect_removal(self):
@@ -197,7 +177,6 @@ class TestPowerUpEffects(unittest.TestCase):
         self.player.speed_multiplier = 1.5
         self.player.is_invincible = True
         self.player.max_ropes = 3
-        self.player.piercing_rope = True
         self.player.anchor_rope = True
         
         for ball in self.balls:
@@ -213,7 +192,6 @@ class TestPowerUpEffects(unittest.TestCase):
         self.assertEqual(self.player.speed_multiplier, 1.0)
         self.assertFalse(self.player.is_invincible)
         self.assertEqual(self.player.max_ropes, 1)
-        self.assertFalse(self.player.piercing_rope)
         self.assertFalse(self.player.anchor_rope)
         
         # Check all ball effects removed
@@ -248,7 +226,6 @@ class TestPowerUpEffects(unittest.TestCase):
             PowerUpType.MULTI_ROPE,
             PowerUpType.SPEED_BOOST,
             PowerUpType.SHIELD,
-            PowerUpType.PIERCING_ROPE,
             PowerUpType.ANCHOR_ROPE,
             PowerUpType.SLOW_TIME,
             PowerUpType.FREEZE

@@ -25,7 +25,6 @@ class TestPlayerPowerUpIntegration(unittest.TestCase):
         self.assertEqual(self.player.speed_multiplier, 1.0)
         self.assertFalse(self.player.is_invincible)
         self.assertEqual(self.player.max_ropes, 1)
-        self.assertFalse(self.player.piercing_rope)
         self.assertFalse(self.player.anchor_rope)
     
     def test_speed_multiplier_affects_movement(self):
@@ -112,19 +111,6 @@ class TestPlayerPowerUpIntegration(unittest.TestCase):
         self.player.max_ropes = 1
         self.assertEqual(self.player.max_ropes, 1)
     
-    def test_piercing_rope_flag(self):
-        """Test piercing rope flag functionality."""
-        # Initially not piercing
-        self.assertFalse(self.player.piercing_rope)
-        
-        # Set piercing
-        self.player.piercing_rope = True
-        self.assertTrue(self.player.piercing_rope)
-        
-        # Clear piercing
-        self.player.piercing_rope = False
-        self.assertFalse(self.player.piercing_rope)
-    
     def test_anchor_rope_flag(self):
         """Test anchor rope flag functionality."""
         # Initially not anchor
@@ -144,14 +130,13 @@ class TestPlayerPowerUpIntegration(unittest.TestCase):
         self.player.speed_multiplier = 1.5
         self.player.is_invincible = True
         self.player.max_ropes = 3
-        self.player.piercing_rope = True
+        self.player.anchor_rope = True
         
         # All should be active
         self.assertEqual(self.player.speed_multiplier, 1.5)
         self.assertTrue(self.player.is_invincible)
         self.assertEqual(self.player.max_ropes, 3)
-        self.assertTrue(self.player.piercing_rope)
-        self.assertFalse(self.player.anchor_rope)  # Still false
+        self.assertTrue(self.player.anchor_rope)
     
     def test_power_up_state_persistence(self):
         """Test power-up states persist across updates."""

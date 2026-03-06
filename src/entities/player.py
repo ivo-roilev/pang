@@ -34,7 +34,6 @@ class Player:
         self.speed_multiplier = 1.0
         self.is_invincible = False
         self.max_ropes = 1
-        self.piercing_rope = False
         self.anchor_rope = False
     
     def update(self, delta_time, input_handler):

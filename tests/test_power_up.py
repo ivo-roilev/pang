@@ -101,7 +101,6 @@ class TestPowerUp(unittest.TestCase):
             (PowerUpType.MULTI_ROPE, "star", (255, 200, 0)),
             (PowerUpType.SPEED_BOOST, "circle", (0, 255, 255)),
             (PowerUpType.SHIELD, "shield", (255, 255, 0)),
-            (PowerUpType.PIERCING_ROPE, "triangle", (255, 0, 255)),
             (PowerUpType.ANCHOR_ROPE, "anchor", (128, 128, 128)),
             (PowerUpType.SLOW_TIME, "clock", (100, 200, 255)),
             (PowerUpType.FREEZE, "snowflake", (200, 255, 255))
