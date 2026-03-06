@@ -85,21 +85,35 @@ class PygameRenderer(Renderer):
         y += self._offset_y
         pygame.draw.rect(self.display, color, (x, y, width, height))
     
-    def draw_circle(self, x, y, radius, color):
+    def draw_circle(self, x, y, radius, color, width=0):
         """
-        Draw a filled circle.
+        Draw a circle.
         
         Args:
             x: X coordinate (center)
             y: Y coordinate (center)
             radius: Circle radius
             color: Color name (string) or RGB tuple
+            width: Line width (0 = filled, >0 = outline)
         """
         color = self._resolve_color(color)
         # Apply camera offset
         x += self._offset_x
         y += self._offset_y
-        pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius))
+        pygame.draw.circle(self.display, color, (int(x), int(y)), int(radius), int(width))
+    
+    def draw_polygon(self, points, color):
+        """
+        Draw a filled polygon.
+        
+        Args:
+            points: List of (x, y) tuples defining polygon vertices
+            color: Color name (string) or RGB tuple
+        """
+        color = self._resolve_color(color)
+        # Apply camera offset to all points
+        offset_points = [(int(px + self._offset_x), int(py + self._offset_y)) for px, py in points]
+        pygame.draw.polygon(self.display, color, offset_points)
     
     def draw_line(self, x1, y1, x2, y2, color, width=1):
         """

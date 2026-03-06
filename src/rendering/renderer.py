@@ -29,14 +29,26 @@ class Renderer(ABC):
         pass
 
     @abstractmethod
-    def draw_circle(self, x, y, radius, color):
+    def draw_circle(self, x, y, radius, color, width=0):
         """
-        Draw a filled circle.
+        Draw a circle.
         
         Args:
             x: X coordinate (center)
             y: Y coordinate (center)
             radius: Circle radius
+            color: Color (format depends on implementation)
+            width: Line width (0 = filled, >0 = outline)
+        """
+        pass
+
+    @abstractmethod
+    def draw_polygon(self, points, color):
+        """
+        Draw a filled polygon.
+        
+        Args:
+            points: List of (x, y) tuples defining polygon vertices
             color: Color (format depends on implementation)
         """
         pass
