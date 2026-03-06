@@ -68,9 +68,9 @@ class PygameRenderer(Renderer):
         """Clear the screen with black background."""
         self.display.fill(COLORS["black"])
 
-    def draw_rect(self, x, y, width, height, color):
+    def draw_rect(self, x, y, width, height, color, border_width=0):
         """
-        Draw a filled rectangle.
+        Draw a rectangle.
         
         Args:
             x: X coordinate (top-left)
@@ -78,12 +78,13 @@ class PygameRenderer(Renderer):
             width: Rectangle width
             height: Rectangle height
             color: Color name (string) or RGB tuple
+            border_width: Line thickness (0 = filled, >0 = outline only)
         """
         color = self._resolve_color(color)
         # Apply camera offset
         x += self._offset_x
         y += self._offset_y
-        pygame.draw.rect(self.display, color, (x, y, width, height))
+        pygame.draw.rect(self.display, color, (x, y, width, height), border_width)
     
     def draw_circle(self, x, y, radius, color, width=0):
         """

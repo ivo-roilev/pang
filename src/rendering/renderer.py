@@ -15,9 +15,9 @@ class Renderer(ABC):
         pass
 
     @abstractmethod
-    def draw_rect(self, x, y, width, height, color):
+    def draw_rect(self, x, y, width, height, color, border_width=0):
         """
-        Draw a filled rectangle.
+        Draw a rectangle.
         
         Args:
             x: X coordinate (top-left)
@@ -25,6 +25,7 @@ class Renderer(ABC):
             width: Rectangle width
             height: Rectangle height
             color: Color (format depends on implementation)
+            border_width: Line thickness (0 = filled, >0 = outline only)
         """
         pass
 

@@ -80,7 +80,7 @@ class Player:
                 self.dimensions["width"] + aura_margin * 2,
                 self.dimensions["height"] + aura_margin * 2,
                 "yellow",
-                width=3
+                border_width=3
             )
         
         # Draw speed trail effect if speed boosted
