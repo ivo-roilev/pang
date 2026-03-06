@@ -10,7 +10,7 @@ At first level, the game starts with a single, medium-sized ball that moves slow
 
 ## Power-ups
 
-Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Only one power-up can be active at a time — collecting a new one replaces the current effect.
+Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Only one power-up can exist at a time — either on the field (falling or on ground) or active as an effect on the player. Collecting a new one replaces the current effect. Power-ups bob gently while falling but rest still on the ground, and flicker 5 times in the last 1.5 seconds before despawning.
 
 Seven power-up types unlock progressively through levels:
 - **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously
@@ -102,7 +102,8 @@ Spawn chance increases with level (15% → 30%), and rarity tiers control type d
 - Enhanced visual indicators
 - Screen shake on impacts
 - Improved visual hierarchy
-- Countdown skip: Player can press space during welcome intro, level countdown, and level complete pause to advance to the next message instantly (skips delays, one-way only)
+- Countdown skip: Player can press any key during welcome intro, level countdown, and level complete pause to advance to the next message instantly (skips delays, one-way only)
+- Mouse cursor hidden over the game window
 
 **Not included:** Scoring or progression systems
 

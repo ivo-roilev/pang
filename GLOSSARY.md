@@ -57,7 +57,7 @@ Explosive particle effects that burst across the screen during level completion 
 Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
 ### Power-Up (Phase 7)
-A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can be active at a time — collecting a new one replaces the current effect. Power-ups auto-despawn after 10 seconds if not collected.
+A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can exist at a time — either falling, sitting on the ground, or active as an effect on the player. Collecting a new one replaces the current effect. Power-ups auto-despawn after 10 seconds if not collected, flickering 5 times in the last 1.5 seconds as a visual warning before disappearing. Power-ups bob gently while falling but rest still once they land on the ground.
 
 ### Power-Up Types (Phase 7)
 Seven distinct power-up types, each unlocked at a specific level:
@@ -70,7 +70,7 @@ Seven distinct power-up types, each unlocked at a specific level:
 - **Freeze**: All balls stop completely for 3 seconds (unlocked at level 15, ultra-rare)
 
 ### Power-Up Duration (Phase 7)
-Most power-ups last 5 seconds. Exceptions: Freeze lasts 3 seconds; Piercing Rope and Anchor Rope are shot-based (one use). During the last 1.5 seconds, the power-up indicator flickers 3 times to warn the player of impending expiration.
+Most power-ups last 5 seconds. Exceptions: Freeze lasts 3 seconds; Piercing Rope and Anchor Rope are shot-based (one use). During the last 1.5 seconds, the HUD power-up indicator flickers 3 times to warn the player of impending expiration. Meanwhile, uncollected power-ups on the ground flicker 5 times before despawning.
 
 ### Non-Stacking (Phase 7)
 The rule that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current one. This prevents exponential complexity from combining multiple effects and creates strategic choices (keep current effect or grab a different one).
@@ -85,10 +85,10 @@ Power-up types become available progressively as the player advances through lev
 The probability that a destroyed ball drops a power-up. Scales with level: 15% at levels 1–2, 20% at levels 3–5, 25% at levels 6–8, and 30% at level 9+. When a power-up does spawn, the specific type is chosen by weighted rarity from the unlocked types.
 
 ### Expiration Warning (Phase 7)
-A visual flicker effect that plays during the last 1.5 seconds of an active power-up. The active power-up icon and timer bar flash 3 times to alert the player that the effect is about to end. The timer bar also turns red and pulses.
+Two distinct visual warnings: (1) For active effects, the HUD icon and timer bar flash 3 times during the last 1.5 seconds, with the timer bar turning red and pulsing. (2) For uncollected power-ups on the field, the power-up entity itself blinks 5 times (alternating visible/invisible) during the last 1.5 seconds before auto-despawn.
 
 ### Message Skip / Countdown Skip (Phase 6)
-Player ability to advance through countdown sequences (welcome intro, level ready, level complete celebration) by pressing the space key. Each press advances exactly one message and resets the timer, allowing players to skip delays without waiting. Skips are **one-way only** — you cannot go back to previous messages. Rapid successive presses skip multiple messages in sequence.
+Player ability to advance through countdown sequences (welcome intro, level ready, level complete celebration) by pressing any key. Each press advances exactly one message and resets the timer, allowing players to skip delays without waiting. Skips are **one-way only** — you cannot go back to previous messages. Rapid successive presses skip multiple messages in sequence.
 
 ---
 

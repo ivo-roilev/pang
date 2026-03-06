@@ -78,12 +78,26 @@ class PowerUp:
         """
         if self.collected:
             return
+        
+        # Flicker 5 times before despawning (during expiry warning period)
+        expiry_warning = CONFIG["POWER_UP_EXPIRY_WARNING"]
+        if self.lifetime <= expiry_warning:
+            # 5 full blinks over the warning period (each blink = visible + invisible)
+            blink_progress = (expiry_warning - self.lifetime) / expiry_warning
+            blink_index = int(blink_progress * 5)
+            # Use fractional part to determine visible/invisible within each blink
+            blink_phase = (blink_progress * 5) - blink_index
+            if blink_phase >= 0.5:
+                return  # Invisible during second half of each blink
             
-        # Calculate bobbing offset for visual effect
-        current_time = time.time()
-        bob_offset = CONFIG["POWER_UP_BOB_AMPLITUDE"] * math.sin(
-            current_time * CONFIG["POWER_UP_BOB_FREQUENCY"] * 2 * math.pi
-        )
+        # Calculate bobbing offset while falling (stop bobbing once on ground)
+        if not self.on_ground:
+            current_time = time.time()
+            bob_offset = CONFIG["POWER_UP_BOB_AMPLITUDE"] * math.sin(
+                current_time * CONFIG["POWER_UP_BOB_FREQUENCY"] * 2 * math.pi
+            )
+        else:
+            bob_offset = 0
         
         # Render position includes bobbing offset (visual only)
         render_y = self.y + bob_offset

@@ -80,3 +80,11 @@
 - [x] 10.6 Add unit tests for ball enhancements — speed multiplier, freeze/restore velocity
 - [x] 10.7 Manual playtest for balance and feel — verify spawn rates, effect durations, visual clarity, strategic depth
 - [x] 10.8 Update GLOSSARY.md and TECHNICAL_GLOSSARY.md with power-up terminology
+
+## 11. Post-Implementation Gameplay Adjustments
+
+- [x] 11.1 Fix power-up floating — disable bobbing animation once power-up lands on ground (`on_ground` flag stops oscillation; bob only while falling)
+- [x] 11.2 Add despawn flicker — power-up blinks 5 times during the `POWER_UP_EXPIRY_WARNING` window before disappearing (alternating visible/invisible phases)
+- [x] 11.3 Hide mouse cursor — call `pygame.mouse.set_visible(False)` during game init to hide cursor over the game window
+- [x] 11.4 Any-key countdown skip — add `is_any_key_pressed()` edge-triggered method to InputHandler; replace `is_shoot_pressed()` in all three countdown states (`update_initial_welcome`, `update_countdown`, `update_level_complete_pause`)
+- [x] 11.5 One power-up at a time — guard `spawn_from_ball()` to skip spawning when any power-up entity exists on the field OR an effect is currently active on the player

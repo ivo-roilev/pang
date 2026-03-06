@@ -30,6 +30,8 @@ class InputHandler:
         self._shoot_just_pressed = False
         self._debug_was_pressed = False
         self._debug_just_pressed = False
+        self._any_key_was_pressed = False
+        self._any_key_just_pressed = False
     
     def update(self):
         """
@@ -47,6 +49,11 @@ class InputHandler:
         current_debug_pressed = bool(self.keys and self.keys[pygame.K_F3])
         self._debug_just_pressed = current_debug_pressed and not self._debug_was_pressed
         self._debug_was_pressed = current_debug_pressed
+
+        # Track any key press (edge-triggered) for countdown skipping
+        current_any_pressed = bool(self.keys and any(self.keys))
+        self._any_key_just_pressed = current_any_pressed and not self._any_key_was_pressed
+        self._any_key_was_pressed = current_any_pressed
     
     def is_left_pressed(self):
         """
@@ -92,3 +99,15 @@ class InputHandler:
             bool: True if F3 was just pressed this frame, False otherwise
         """
         return self._debug_just_pressed
+
+    def is_any_key_pressed(self):
+        """
+        Check if any key was just pressed this frame.
+
+        Returns True only on the key-down edge (press event), not while
+        a key is held continuously. Used for countdown skipping.
+
+        Returns:
+            bool: True if any key was just pressed this frame, False otherwise
+        """
+        return self._any_key_just_pressed

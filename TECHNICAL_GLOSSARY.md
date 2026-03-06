@@ -481,12 +481,12 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 ## Input and Interaction Terms (Phase 6+)
 
 ### Message Skip / Countdown Skip (Phase 6+)
-**Definition:** Player ability to advance countdown sequences instantly by pressing space key; each press advances exactly one message and resets the timer.  
+**Definition:** Player ability to advance countdown sequences instantly by pressing any key; each press advances exactly one message and resets the timer.  
 **Context:** Applied to welcome intro, level countdown, and level complete pause sequences; prevents waiting through delays.  
-**Behavior:** One-way progression only — pressing space cannot go back to previous messages. Rapid presses skip multiple messages in succession.  
-**Implementation:** Space press (`input_handler.is_shoot_pressed()`) increments message index and resets associated timer (`*_start_time`). Forward-only bounds checking prevents regression.  
+**Behavior:** One-way progression only — pressing a key cannot go back to previous messages. Rapid presses skip multiple messages in succession.  
+**Implementation:** Any-key press (`input_handler.is_any_key_pressed()`) increments message index and resets associated timer (`*_start_time`). Forward-only bounds checking prevents regression. The `is_any_key_pressed()` method is edge-triggered (fires once per press, not while held).  
 **Synonyms:** Instant advance, Message advance, Skip input  
-**Example:** "Pressing space twice during countdown advances from 'Ready!' to '5' to '4', skipping '3,2,1'."  
+**Example:** "Pressing Enter twice during countdown advances from 'Ready!' to '5' to '4', skipping delays."  
 **Related Terms:** [[Countdown System]], [[Input Handler]], [[Forward-only Progression]]
 
 ### Forward-only Progression (Phase 6+)
@@ -650,6 +650,7 @@ def check_player_boundaries(player, field):
 | **Game Loop** | Main loop, Event loop | Game loop = canonical | None |
 | **Countdown** | Level countdown, Transition timer | Countdown = canonical | None |
 | **Message Skip** | Instant advance, Skip input | Skip = intuitive; advance = descriptive | None |
+| **Despawn Flicker** | Blink animation, Entity flicker | Flicker = visual toggle; blink = common synonym | None |
 | **Forward-only** | Monotonic, One-way state, Non-regressive | Forward-only = implementation context | None |
 | **Timer Reset** | Time anchor, Reference reset | Reset = most common | None |
 | **Particle** | Visual particle, Effect sprite | Particle = standard term | Avoid "sprite" in 2D physics context |
@@ -708,11 +709,11 @@ def check_player_boundaries(player, field):
 **Related Terms:** [[Renderer]], [[Render Phase]], [[Camera Shake]]
 
 ### Non-Stacking
-**Definition:** Design constraint that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current effect.  
-**Context:** Prevents exponential complexity from combining effects (7 types → 127 possible combinations). Creates strategic choice for the player.  
-**Implementation:** Manager tracks single `active_power_up` field; `collect()` calls `remove_effect()` on current before `apply_effect()` on new.  
-**Synonyms:** Single-effect, Exclusive activation, Effect replacement  
-**Example:** "Non-stacking rule means collecting Speed Boost while Shield is active removes Shield first."  
+**Definition:** Design constraint that only one power-up can exist at a time — both on the field and as an active effect. Collecting a new power-up replaces the current effect, and no new power-up spawns while one exists on the field or an effect is active.  
+**Context:** Prevents clutter from multiple drops, eliminates combinatorial complexity (7 types → 127 combinations), and creates strategic collection choices.  
+**Implementation:** Manager tracks single `active_power_up` field; `spawn_from_ball()` guards with `len(power_ups) > 0 or current_effect_type is not None`; `collect()` calls `remove_effect()` on current before `apply_effect()` on new.  
+**Synonyms:** Single-effect, Exclusive activation, Effect replacement, One-at-a-time  
+**Example:** "No new power-up spawns while a star is sitting on the ground or Shield is active on the player."  
 **Related Terms:** [[Power-Up Manager]], [[Power-Up Effects]]
 
 ### Level-Based Unlock
@@ -740,29 +741,37 @@ def check_player_boundaries(player, field):
 **Related Terms:** [[Spawn Chance]], [[Level-Based Unlock]], [[Power-Up Manager]]
 
 ### Expiration Warning
-**Definition:** Visual feedback system that alerts the player when an active power-up is about to expire — icon/timer flicker 3 times during the last 1.5 seconds, timer bar turns red and pulses.  
-**Context:** Prevents surprise effect removal; gives player time to adjust strategy before losing ability.  
-**Implementation:** UI renderer checks `active_duration_remaining < 1.5` and toggles visibility on/off for flicker.  
+**Definition:** Two distinct visual feedback systems that alert the player about power-up expiry: (1) HUD flicker — icon/timer flash 3 times during the last 1.5 seconds of an active effect, timer bar turns red and pulses. (2) Entity flicker — uncollected power-ups on the field blink 5 times during the last 1.5 seconds before auto-despawn.  
+**Context:** Prevents surprise removal of active effects and signals impending despawn of uncollected power-ups.  
+**Implementation:** HUD: UI renderer checks `active_duration_remaining < 1.5` and toggles visibility. Entity: `render()` checks `self.lifetime <= POWER_UP_EXPIRY_WARNING` and divides warning period into 5 blink cycles.  
 **Synonyms:** Expiry warning, Duration alert, Timeout flicker  
-**Example:** "Shield timer bar turns red and pulses 3 times in the last 1.5 seconds before Shield expires."  
-**Related Terms:** [[Power-Up UI]], [[Power-Up Effects]], [[Non-Stacking]]
+**Example:** "Shield timer bar turns red and pulses 3 times before expiring; uncollected star on the ground blinks 5 times before vanishing."  
+**Related Terms:** [[Power-Up UI]], [[Power-Up Effects]], [[Despawn Flicker]]
 
 ### Bobbing Animation
-**Definition:** Gentle vertical oscillation applied to uncollected power-up entities as they rest, using sine wave motion.  
-**Context:** Makes power-ups visually distinct from static entities and draws player attention.  
+**Definition:** Gentle vertical oscillation applied to power-up entities while falling, using sine wave motion. Stops once the power-up lands on the ground.  
+**Context:** Makes falling power-ups visually distinct from static entities and draws player attention. Once on ground, power-ups rest still at their landed position.  
 **Parameters:** Amplitude: 3px, Frequency: 2.0 Hz  
-**Formula:** `offset_y = BOB_AMPLITUDE * sin(time * BOB_FREQUENCY * 2π)`  
+**Formula:** `offset_y = BOB_AMPLITUDE * sin(time * BOB_FREQUENCY * 2π)` when `not on_ground`, else `offset_y = 0`  
 **Synonyms:** Float animation, Hover effect, Oscillation  
-**Example:** "Uncollected power-up bobs ±3px vertically at 2 Hz to attract player attention."  
-**Related Terms:** [[Power-Up Entity]], [[Visual Feedback]]
+**Example:** "Power-up bobs ±3px while falling, then sits still on the ground."  
+**Related Terms:** [[Power-Up Entity]], [[Visual Feedback]], [[Despawn Flicker]]
 
 ### Spawn Offset
 **Definition:** Random horizontal displacement (±10px) applied when spawning a power-up from a destroyed ball's position.  
-**Context:** Prevents power-ups from stacking directly on top of each other when multiple balls are destroyed in quick succession.  
+**Context:** Provides slight variation in spawn position for visual variety.  
 **Implementation:** `random.uniform(-10, 10)` added to ball's x-position for power-up spawn.  
 **Synonyms:** Position jitter, Random offset, Displacement  
-**Example:** "Power-up spawns at ball.x + random(-10, 10) to avoid visual overlap with other drops."  
+**Example:** "Power-up spawns at ball.x + random(-10, 10) for slight positional variety."  
 **Related Terms:** [[Power-Up Entity]], [[Power-Up Manager]]
+
+### Despawn Flicker
+**Definition:** Visual blink animation applied to uncollected power-up entities during the last 1.5 seconds of their lifetime, consisting of 5 full blink cycles (visible/invisible alternation).  
+**Context:** Warns the player that an uncollected power-up is about to disappear, giving them a last chance to collect it.  
+**Implementation:** In `render()`, when `self.lifetime <= POWER_UP_EXPIRY_WARNING`, divide the warning period into 5 equal segments; render the power-up only during the first half of each segment (skip render during second half).  
+**Synonyms:** Despawn warning, Entity flicker, Blink animation  
+**Example:** "Star power-up on the ground blinks 5 times over 1.5 seconds, then vanishes."  
+**Related Terms:** [[Power-Up Entity]], [[Expiration Warning]], [[Bobbing Animation]]
 
 ---
 
@@ -807,6 +816,6 @@ When implementing new features or phases:
 4. **Add to Glossary:** Insert alphabetically in appropriate section
 5. **Update Tasks.md:** Add "Update GLOSSARY.md" checkbox to Phase task validation
 
-**Last Updated:** Phase 7 Power-Ups specification  
-**By:** Phase 1-7 retrospective  
-**Next Update:** During Phase 7 implementation
+**Last Updated:** Phase 7 post-playtest adjustments (bobbing fix, despawn flicker, any-key skip, one-at-a-time limit)  
+**By:** Phase 7 retrospective  
+**Next Update:** During next phase implementation

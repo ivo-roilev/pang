@@ -17,14 +17,20 @@ The system SHALL create a power-up entity at the position of a destroyed ball wh
 - **WHEN** a power-up has existed for 10 seconds (CONFIG `POWER_UP_LIFETIME`) without being collected
 - **THEN** it SHALL be removed from the game world
 
+#### Scenario: Power-up flickers before despawn
+- **WHEN** a power-up's remaining lifetime falls below the `POWER_UP_EXPIRY_WARNING` threshold (1.5 seconds)
+- **THEN** the power-up SHALL blink 5 times over the warning period (alternating visible and invisible)
+- **AND** each blink divides evenly into the warning duration (0.3 seconds per blink cycle)
+- **AND** the power-up is visible during the first half and invisible during the second half of each cycle
+
 #### Scenario: No power-up spawns when chance fails
 - **WHEN** a ball is destroyed AND the spawn chance roll fails
 - **THEN** no power-up entity is created
 
-#### Scenario: Multiple power-ups can exist simultaneously
-- **WHEN** multiple balls are destroyed in quick succession and spawn chance succeeds for each
-- **THEN** multiple power-up entities can exist on the field at the same time
-- **AND** each power-up falls and despawns independently
+#### Scenario: Only one power-up at a time
+- **WHEN** a ball is destroyed AND a power-up entity already exists on the field (falling or on ground) OR a power-up effect is currently active on the player
+- **THEN** no new power-up entity SHALL be created regardless of spawn chance
+- **AND** the next power-up can only spawn after the existing one is collected, despawns, or the active effect expires
 
 ---
 
@@ -88,5 +94,6 @@ Power-up entities SHALL display a gentle floating/bobbing motion (sinusoidal ver
 - **AND** the oscillation SHALL not affect collision detection (only visual)
 
 #### Scenario: Bobbing stops on ground
-- **WHEN** a power-up reaches the ground and stops falling
-- **THEN** the bobbing animation SHALL continue until the power-up despawns or is collected
+- **WHEN** a power-up reaches the ground and stops falling (`on_ground` is True)
+- **THEN** the bobbing animation SHALL stop (bob offset is 0)
+- **AND** the power-up renders at its actual ground position without oscillation

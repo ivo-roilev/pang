@@ -8,30 +8,30 @@ Allow player to advance through countdown sequences instantly by pressing space 
 ---
 
 ## Requirements
-### Requirement: Space key advances countdown messages
-During countdown transition sequences, the player SHALL be able to press the space key to advance to the next message instantly. Each space press SHALL advance exactly one message and reset the associated timer, giving that message a fresh 1-second window before auto-advancing. Skips are one-way only — pressing space cannot go back to previous messages.
+### Requirement: Any key advances countdown messages
+During countdown transition sequences, the player SHALL be able to press any key to advance to the next message instantly. Each key press SHALL advance exactly one message and reset the associated timer, giving that message a fresh 1-second window before auto-advancing. Skips are one-way only — pressing a key cannot go back to previous messages.
 
-#### Scenario: Space press advances one message
-- **WHEN** the game is in `level_countdown` state showing message "Ready!" and player presses space
+#### Scenario: Key press advances one message
+- **WHEN** the game is in `level_countdown` state showing message "Ready!" and player presses any key
 - **THEN** the game SHALL display the next message (e.g., "5") and reset the countdown timer
 
-#### Scenario: Rapid space presses skip multiple messages
-- **WHEN** the player presses space three times in rapid succession during `level_countdown`
+#### Scenario: Rapid key presses skip multiple messages
+- **WHEN** the player presses keys three times in rapid succession during `level_countdown`
 - **THEN** the game SHALL advance three messages consecutively, one per press
 
 #### Scenario: Cannot regress to previous message
-- **WHEN** a space press advances the message index and the next frame calculates elapsed time from reset timer
+- **WHEN** a key press advances the message index and the next frame calculates elapsed time from reset timer
 - **THEN** the game SHALL use forward-only bounds checking to ensure the message index stays at or advances beyond the current position, never regressing to previous messages
 
-### Requirement: Timer resets on space press
-When the player presses space during a countdown state, the associated timer (`welcome_start_time`, `countdown_start_time`, or `level_complete_start_time`) SHALL be reset to the current time. This ensures the new message has a full 1-second window before auto-advancing.
+### Requirement: Timer resets on key press
+When the player presses any key during a countdown state, the associated timer (`welcome_start_time`, `countdown_start_time`, or `level_complete_start_time`) SHALL be reset to the current time. This ensures the new message has a full 1-second window before auto-advancing.
 
 #### Scenario: Message appears for full duration after skip
-- **WHEN** space press changes message to "4" in countdown sequence
+- **WHEN** key press changes message to "4" in countdown sequence
 - **THEN** elapsed time from reset timer SHALL be ~0 seconds, and "4" SHALL display for approximately 1 second before auto-advancing to "3"
 
-#### Scenario: Multiple spaces don't accelerate auto-advance
-- **WHEN** player presses space twice to skip to third message, then neither presses space nor releases focus
+#### Scenario: Multiple key presses don't accelerate auto-advance
+- **WHEN** player presses keys twice to skip to third message, then neither presses a key nor releases focus
 - **THEN** the game SHALL wait the full 1-second interval before auto-advancing to the fourth message
 
 ### Requirement: Forward-only message index progression
@@ -45,11 +45,11 @@ Message index progression during countdown update SHALL only process calculated 
 - **WHEN** message has displayed for 1 second, next frame elapsed time = 1.5 seconds, calculated index = 1 (higher than current=0)
 - **THEN** bounds check passes (1 > 0 is true), index updates to 1 and message advances naturally
 
-### Requirement: Space key input reused from shooting
-The space key input for countdown message skip SHALL use the same `input_handler.is_shoot_pressed()` method that controls rope shooting during gameplay. No new key bindings or input handler modifications are required.
+### Requirement: Any-key input via dedicated input handler method
+The any-key input for countdown message skip SHALL use a dedicated `input_handler.is_any_key_pressed()` method that detects any key press (edge-triggered, one-shot per press). This is separate from the shoot input (`is_shoot_pressed()`) used during gameplay.
 
-#### Scenario: Space press detected by input handler
-- **WHEN** the game is in `level_countdown` state and `input_handler.is_shoot_pressed()` returns true (space key was pressed this frame)
+#### Scenario: Any key press detected by input handler
+- **WHEN** the game is in `level_countdown` state and `input_handler.is_any_key_pressed()` returns true (any key was pressed this frame)
 - **THEN** the message index SHALL increment and timer SHALL reset without special input setup
 
 ### Requirement: Skip applies to all three countdown states

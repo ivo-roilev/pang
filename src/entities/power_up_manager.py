@@ -54,6 +54,9 @@ class PowerUpManager:
     def spawn_from_ball(self, ball_x: float, ball_y: float) -> Optional[PowerUp]:
         """Attempt to spawn a power-up from a destroyed ball.
         
+        Only one power-up is allowed at a time — either falling, on the ground,
+        or active as an effect on the player. Spawn is skipped if any exists.
+        
         Args:
             ball_x: X position of the destroyed ball
             ball_y: Y position of the destroyed ball
@@ -61,6 +64,10 @@ class PowerUpManager:
         Returns:
             The spawned power-up if successful, None otherwise
         """
+        # Limit: only one power-up at a time (on field or active effect)
+        if len(self.power_ups) > 0 or self.current_effect_type is not None:
+            return None
+        
         # Check if spawn chance succeeds
         if not self._roll_spawn_chance():
             return None

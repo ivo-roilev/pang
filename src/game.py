@@ -65,6 +65,10 @@ class Game:
         )
         
         self.input_handler = InputHandler()
+        
+        # Hide mouse cursor when over the game window
+        pygame.mouse.set_visible(False)
+        
         self.field = Field(
             CONFIG["FIELD_WIDTH"],
             CONFIG["FIELD_HEIGHT"],
@@ -423,8 +427,8 @@ class Game:
         if self.state != "initial_welcome":
             return
         
-        # Check for skip input (space key) - advance to next message
-        if self.input_handler.is_shoot_pressed():
+        # Check for skip input (any key) - advance to next message
+        if self.input_handler.is_any_key_pressed():
             self.current_message_index += 1
             self.welcome_start_time = time.time()  # Reset timer for next message
         else:
@@ -448,8 +452,8 @@ class Game:
         if self.state != "level_countdown":
             return
         
-        # Check for skip input (space key) - advance to next message
-        if self.input_handler.is_shoot_pressed():
+        # Check for skip input (any key) - advance to next message
+        if self.input_handler.is_any_key_pressed():
             self.current_message_index += 1
             self.countdown_start_time = time.time()  # Reset timer for next message
         else:
@@ -496,8 +500,8 @@ class Game:
                     gravity=CONFIG["CONFETTI_GRAVITY"]
                 )
         
-        # Check for skip input (space key) or wait for victory message duration
-        if self.input_handler.is_shoot_pressed() or elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
+        # Check for skip input (any key) or wait for victory message duration
+        if self.input_handler.is_any_key_pressed() or elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
             # Advance to next level and start countdown
             self.level_manager.advance_level()
             self.start_level_countdown()

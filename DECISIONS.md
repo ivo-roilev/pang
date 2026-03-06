@@ -377,3 +377,10 @@ src/main.py
   - Phase 7: Scoring & Progression (complex game management as final feature)
   - Moved power-ups to future expansion category
   - Updated all documentation to reflect unified structure
+
+- **2026-03-06 (post-playtest adjustments):** Five gameplay refinements after Phase 7 playtesting
+  - **Power-up bobbing:** Bobbing animation now stops when power-up lands on ground (was floating in place)
+  - **Despawn flicker:** Power-ups blink 5 times during last 1.5s before despawn (visible expiry warning)
+  - **Hidden cursor:** Mouse cursor hidden over game window for cleaner visual presentation
+  - **Any-key countdown skip:** Changed countdown skip from space-only to any key via new `is_any_key_pressed()` input method
+  - **One power-up limit:** Only one power-up can exist at a time (on field or active effect); prevents clutter and encourages strategic collection
