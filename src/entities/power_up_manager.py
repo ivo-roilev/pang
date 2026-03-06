@@ -193,6 +193,20 @@ class PowerUpManager:
         self._recently_expired.clear()
         return expired
     
+    def force_expire_effect(self, effect_type: PowerUpType) -> None:
+        """Immediately remove a timed effect mid-duration.
+        
+        Used when an effect is consumed by a gameplay event rather than running
+        out of time (e.g. the shield absorbing a ball hit). Unlike normal expiry
+        this does NOT add the type to _recently_expired — the caller is responsible
+        for calling PowerUpEffects.remove_effect() directly to clean up entity state.
+        
+        Args:
+            effect_type: The timed effect to immediately remove
+        """
+        if effect_type in self.timed_effects:
+            del self.timed_effects[effect_type]
+    
     def get_rope_effect(self) -> Optional[PowerUpType]:
         """Return the active rope mode, or None if no rope power-up is active."""
         return self.rope_effect

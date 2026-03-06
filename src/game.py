@@ -18,6 +18,7 @@ from rendering.particle_system import ParticleSystem
 from rendering.ui_renderer import UIRenderer
 from entities.power_up_manager import PowerUpManager
 from entities.power_up_effects import PowerUpEffects
+from entities.power_up import PowerUpType
 from config import CONFIG
 
 
@@ -109,6 +110,23 @@ class Game:
             bool: True when at least one active rope exists, False otherwise
         """
         return len(self.ropes) > 0 and any(rope.active for rope in self.ropes)
+
+    def _consume_shield(self):
+        """Consume the shield power-up on a ball hit.
+        
+        The shield is single-use: it absorbs exactly one ball hit, even if its
+        timer still has time remaining. The shield HUD icon disappears immediately.
+        The player then flashes SHIELD_FLASH_COUNT times as a visual grace period
+        before becoming mortal again.
+        """
+        # Remove shield from manager state (does not go through the expiry queue—
+        # we handle entity cleanup here directly to avoid double-removal)
+        self.power_up_manager.force_expire_effect(PowerUpType.SHIELD)
+        # Remove entity-side effect (sets player.is_invincible = False)
+        PowerUpEffects.remove_effect(PowerUpType.SHIELD, self.player, self.ball_manager.get_all_balls())
+        # Start the flash grace period on the player
+        self.player.shield_flash_active = True
+        self.player.shield_flash_timer = 0.0
 
     def can_shoot_rope(self):
         """Return True when player is allowed to create a new rope.
@@ -297,11 +315,15 @@ class Game:
                     if hit_ball:
                         self.handle_rope_ball_collision_with_ball(hit_ball, rope)
             
-            # Check for player-ball collisions (game over condition - loss)
+            # Check for player-ball collisions (game over / shield consume)
             for ball in self.ball_manager.get_all_balls():
                 if Collision.check_player_ball_collision(self.player, ball):
-                    # Skip game over if player has shield power-up
-                    if not self.player.is_invincible:
+                    if self.player.is_invincible:
+                        # Shield absorbs the hit — consume it and start flash grace period
+                        self._consume_shield()
+                        break  # Only absorb one hit per frame
+                    elif not self.player.shield_flash_active:
+                        # No protection — game over
                         # Phase 6: Trigger camera shake before game over
                         self.camera.start_shake(CONFIG["SHAKE_INTENSITY"], CONFIG["SHAKE_DURATION"])
                         # Clear ropes and power-ups so they don't linger on game over screen

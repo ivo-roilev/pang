@@ -19,18 +19,22 @@ class TestPowerUpEffects(unittest.TestCase):
         self.player.is_invincible = False
         self.player.max_ropes = 1
         self.player.anchor_rope = False
+        self.player.shield_flash_active = False
+        self.player.shield_flash_timer = 0.0
         
         self.ball1 = Mock()
         self.ball1.speed_multiplier = 1.0
         self.ball1.frozen = False
-        self.ball1.velocity_x = 100
-        self.ball1.velocity_y = -150
+        self.ball1.velocity = {"x": 100, "y": -150}
+        self.ball1.stored_velocity_x = 0
+        self.ball1.stored_velocity_y = 0
         
         self.ball2 = Mock()
         self.ball2.speed_multiplier = 1.0
         self.ball2.frozen = False
-        self.ball2.velocity_x = -80
-        self.ball2.velocity_y = 120
+        self.ball2.velocity = {"x": -80, "y": 120}
+        self.ball2.stored_velocity_x = 0
+        self.ball2.stored_velocity_y = 0
         
         self.balls = [self.ball1, self.ball2]
     
@@ -81,12 +85,16 @@ class TestPowerUpEffects(unittest.TestCase):
         self.assertEqual(self.player.max_ropes, 1)
     
     def test_shield_effect_removal(self):
-        """Test shield effect makes player vulnerable."""
-        # Apply effect first
+        """Test shield effect makes player vulnerable and clears any flash state."""
+        # Apply effect first — also test that mid-flash removal is fully clean
         self.player.is_invincible = True
+        self.player.shield_flash_active = True
+        self.player.shield_flash_timer = 0.3
         PowerUpEffects.remove_effect(PowerUpType.SHIELD, self.player, self.balls)
         
         self.assertFalse(self.player.is_invincible)
+        self.assertFalse(self.player.shield_flash_active)
+        self.assertEqual(self.player.shield_flash_timer, 0.0)
     
     def test_anchor_rope_effect_application(self):
         """Test anchor rope effect enables anchoring."""
@@ -133,8 +141,8 @@ class TestPowerUpEffects(unittest.TestCase):
         
         for ball in self.balls:
             self.assertTrue(ball.frozen)
-            self.assertEqual(ball.velocity_x, 0)
-            self.assertEqual(ball.velocity_y, 0)
+            self.assertEqual(ball.velocity["x"], 0)
+            self.assertEqual(ball.velocity["y"], 0)
             # Should store original velocities
             self.assertEqual(ball.stored_velocity_x, 100 if ball == self.ball1 else -80)
             self.assertEqual(ball.stored_velocity_y, -150 if ball == self.ball1 else 120)
@@ -154,8 +162,8 @@ class TestPowerUpEffects(unittest.TestCase):
         for ball in self.balls:
             self.assertFalse(ball.frozen)
             # Should restore original velocities
-            self.assertEqual(ball.velocity_x, 100 if ball == self.ball1 else -80)
-            self.assertEqual(ball.velocity_y, -150 if ball == self.ball1 else 120)
+            self.assertEqual(ball.velocity["x"], 100 if ball == self.ball1 else -80)
+            self.assertEqual(ball.velocity["y"], -150 if ball == self.ball1 else 120)
     
     def test_freeze_does_not_overwrite_stored_velocities(self):
         """Test freeze effect doesn't overwrite already stored velocities."""
@@ -182,8 +190,7 @@ class TestPowerUpEffects(unittest.TestCase):
         for ball in self.balls:
             ball.speed_multiplier = 0.25
             ball.frozen = True
-            ball.velocity_x = 0
-            ball.velocity_y = 0
+            ball.velocity = {"x": 0, "y": 0}
         
         # Remove all effects
         PowerUpEffects.remove_all_effects(self.player, self.balls)
@@ -235,6 +242,18 @@ class TestPowerUpEffects(unittest.TestCase):
             # Should not raise any exceptions
             PowerUpEffects.apply_effect(power_type, self.player, self.balls)
             PowerUpEffects.remove_effect(power_type, self.player, self.balls)
+
+    def test_shield_removal_always_clears_flash_state(self):
+        """Test that _remove_shield resets flash state even when no shield is active.
+        
+        Called on level reset and restart, flash state must be clean regardless.
+        """
+        self.player.shield_flash_active = True
+        self.player.shield_flash_timer = 0.5
+        PowerUpEffects.remove_effect(PowerUpType.SHIELD, self.player, self.balls)
+        
+        self.assertFalse(self.player.shield_flash_active)
+        self.assertEqual(self.player.shield_flash_timer, 0.0)
 
 
 if __name__ == '__main__':

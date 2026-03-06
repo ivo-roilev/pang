@@ -63,13 +63,13 @@ A collectible item that drops from a destroyed ball, falls with gravity, and gra
 Six distinct power-up types, each unlocked at a specific level:
 - **Multi-Rope**: Shoot up to 3 ropes simultaneously (unlocked at level 3, common) — permanent until replaced
 - **Speed Boost**: 50% increased movement speed (unlocked at level 5, common)
-- **Shield**: Temporary invincibility to ball collisions (unlocked at level 7, uncommon)
+- **Shield**: Single-use invincibility — absorbs one ball hit, then the player flashes 3 times as a grace period before becoming mortal again. Consumed on impact even if the 5-second timer has not expired (unlocked at level 7, uncommon)
 - **Anchor Rope**: Every rope fired stays attached to the ceiling until a ball hits it (unlocked at level 9, rare) — permanent until replaced by another rope type or the level ends
 - **Slow Time**: All balls move at 25% speed (unlocked at level 11, rare)
 - **Freeze**: All balls stop completely for 3 seconds (unlocked at level 13, ultra-rare)
 
 ### Power-Up Duration (Phase 7)
-Timed effect durations: Speed Boost and Shield last 5 seconds; Slow Time lasts 10 seconds; Freeze lasts 3 seconds. Rope effects (Multi-Rope, Anchor Rope) have no timer — they are permanent until replaced by another rope type or the level ends. During the last 1.5 seconds of a timed effect, the HUD icon and timer bar flicker to warn the player. Uncollected power-ups on the ground flicker 5 times before despawning.
+Timed effect durations: Speed Boost lasts 5 seconds; Shield has a 5-second window but is consumed on the first ball hit (whichever comes first); Slow Time lasts 10 seconds; Freeze lasts 3 seconds. Rope effects (Multi-Rope, Anchor Rope) have no timer — they are permanent until replaced by another rope type or the level ends. During the last 1.5 seconds of a timed effect, the HUD icon and timer bar flicker to warn the player. Uncollected power-ups on the ground flicker 5 times before despawning.
 
 ### Effect Stacking (Phase 7)
 Timed effects (Speed Boost, Shield, Slow Time, Freeze) stack freely — all can be active at once, each with its own independent timer. Collecting the same type refreshes its timer. Rope effects (Multi-Rope, Anchor Rope) are mutually exclusive — only one rope mode can be active at a time; collecting a new rope type replaces the previous one and removes its entity-level modifications immediately.

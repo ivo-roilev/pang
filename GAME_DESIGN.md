@@ -15,12 +15,12 @@ Power-ups drop from destroyed balls as collectible items that fall with gravity.
 Six power-up types unlock progressively through levels:
 - **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously — permanent until replaced
 - **Speed Boost** (level 5): 50% faster movement
-- **Shield** (level 7): Temporary invincibility
+- **Shield** (level 7): Single-use invincibility — absorbs one ball hit, then the player flashes 3 times as a grace period before becoming mortal again. The shield is consumed on impact even if the timer has not expired.
 - **Anchor Rope** (level 9): Every rope fired stays at the ceiling until a ball hits it — permanent until replaced or level ends
 - **Slow Time** (level 11): Balls move at 25% speed
 - **Freeze** (level 13): Balls stop completely for 3 seconds
 
-Spawn chance increases with level (15% → 30%), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effect durations: Speed Boost and Shield last 5 seconds, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
+Spawn chance increases with level (15% → 30%), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
 
 ---
 

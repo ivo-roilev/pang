@@ -35,6 +35,11 @@ class Player:
         self.is_invincible = False
         self.max_ropes = 1
         self.anchor_rope = False
+        
+        # Shield flash state — after the shield absorbs a hit the player flashes
+        # for a brief grace period before becoming mortal again
+        self.shield_flash_active = False  # True while flashing post-hit
+        self.shield_flash_timer = 0.0     # Seconds elapsed since flash started
     
     def update(self, delta_time, input_handler):
         """
@@ -62,6 +67,13 @@ class Player:
         # Update position based on velocity and delta time
         # (frame-independent movement)
         self.position["x"] += self.velocity["x"] * delta_time
+        
+        # Advance shield flash grace period
+        if self.shield_flash_active:
+            self.shield_flash_timer += delta_time
+            if self.shield_flash_timer >= CONFIG["SHIELD_FLASH_DURATION"]:
+                self.shield_flash_active = False
+                self.shield_flash_timer = 0.0
     
     def render(self, renderer):
         """
@@ -70,6 +82,13 @@ class Player:
         Args:
             renderer: Renderer instance to draw with
         """
+        # During flash grace period: alternate player visibility (3 on/off cycles)
+        if self.shield_flash_active:
+            flash_period = CONFIG["SHIELD_FLASH_DURATION"] / CONFIG["SHIELD_FLASH_COUNT"]
+            visible = (self.shield_flash_timer % flash_period) < (flash_period / 2)
+            if not visible:
+                return  # Skip render during the hidden phase of a flash
+        
         # Draw shield aura if invincible
         if self.is_invincible:
             # Draw yellow shield outline around player

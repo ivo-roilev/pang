@@ -26,6 +26,8 @@ class TestPlayerPowerUpIntegration(unittest.TestCase):
         self.assertFalse(self.player.is_invincible)
         self.assertEqual(self.player.max_ropes, 1)
         self.assertFalse(self.player.anchor_rope)
+        self.assertFalse(self.player.shield_flash_active)
+        self.assertEqual(self.player.shield_flash_timer, 0.0)
     
     def test_speed_multiplier_affects_movement(self):
         """Test speed multiplier affects player movement calculation."""
@@ -195,6 +197,35 @@ class TestPlayerPowerUpIntegration(unittest.TestCase):
         expected_distance = CONFIG["PLAYER_SPEED"] * 10.0 * 0.1
         actual_distance = self.player.position["x"] - initial_x
         self.assertAlmostEqual(actual_distance, expected_distance, places=1)
+
+    def test_shield_flash_timer_advances_on_update(self):
+        """Test shield flash timer advances with each update call."""
+        input_handler = Mock()
+        input_handler.is_left_pressed.return_value = False
+        input_handler.is_right_pressed.return_value = False
+        
+        self.player.shield_flash_active = True
+        self.player.shield_flash_timer = 0.0
+        
+        self.player.update(0.1, input_handler)
+        
+        self.assertAlmostEqual(self.player.shield_flash_timer, 0.1, places=5)
+        self.assertTrue(self.player.shield_flash_active)  # not expired yet
+
+    def test_shield_flash_clears_after_full_duration(self):
+        """Test shield flash state clears automatically once duration elapses."""
+        input_handler = Mock()
+        input_handler.is_left_pressed.return_value = False
+        input_handler.is_right_pressed.return_value = False
+        
+        self.player.shield_flash_active = True
+        self.player.shield_flash_timer = 0.0
+        
+        # Advance past the full flash duration in one step
+        self.player.update(CONFIG["SHIELD_FLASH_DURATION"] + 0.01, input_handler)
+        
+        self.assertFalse(self.player.shield_flash_active)
+        self.assertEqual(self.player.shield_flash_timer, 0.0)
 
 
 if __name__ == '__main__':

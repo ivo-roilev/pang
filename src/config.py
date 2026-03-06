@@ -155,10 +155,12 @@ CONFIG = {
     "POWER_UP_BOB_FREQUENCY": 2.0,   # oscillations per second
     "POWER_UP_SPAWN_OFFSET": 10,     # ±px random horizontal offset from ball position
     "POWER_UP_EXPIRY_WARNING": 1.5,  # seconds before expiration to start flicker
+    "SHIELD_FLASH_COUNT": 3,          # flashes after shield is consumed by a ball hit
+    "SHIELD_FLASH_DURATION": 0.9,     # total flash grace-period duration (3 × 0.3 s)
 
     # Debug: Force a specific power-up to drop on every ball pop.
     # Set to a power-up type name (e.g. "MULTI_ROPE", "ANCHOR_ROPE") for 100% forced drops,
     # or None for normal spawn-chance / weighted-random behavior.
     # Valid values: None, "MULTI_ROPE", "SPEED_BOOST", "SHIELD", "ANCHOR_ROPE", "SLOW_TIME", "FREEZE"
-    "DEBUG_FORCE_POWER_UP": "SHIELD",
+    "DEBUG_FORCE_POWER_UP": "FREEZE",
 }

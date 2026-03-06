@@ -746,7 +746,7 @@ def check_player_boundaries(player, field):
 **Context:** Prevents surprise removal of active effects and signals impending despawn of uncollected power-ups.  
 **Implementation:** HUD: UI renderer calls `should_show_expiry_warning(type)` per active timed effect and toggles visibility of that effect's row independently. Entity: `render()` checks `self.lifetime <= POWER_UP_EXPIRY_WARNING` and divides warning period into 5 blink cycles.  
 **Synonyms:** Expiry warning, Duration alert, Timeout flicker  
-**Example:** "Shield timer bar turns red and pulses 3 times before expiring; uncollected star on the ground blinks 5 times before vanishing."  
+**Example:** "Shield timer bar turns red and pulses 3 times before its 5-second window expires; if a ball hits the player first, the shield is consumed immediately and the player flashes 3 times as a grace period before becoming mortal again; uncollected star on the ground blinks 5 times before vanishing."  
 **Related Terms:** [[Power-Up UI]], [[Power-Up Effects]], [[Despawn Flicker]]
 
 ### Bobbing Animation

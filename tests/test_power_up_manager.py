@@ -349,6 +349,33 @@ class TestPowerUpManager(unittest.TestCase):
         elapsed = time.time() - self.manager.timed_effects[PowerUpType.SPEED_BOOST]["start_time"]
         self.assertLess(elapsed, 0.5)
 
+    def test_force_expire_effect_removes_from_timed_effects(self):
+        """Test that force_expire_effect immediately removes a timed effect."""
+        self.manager.activate_effect(PowerUpType.SHIELD)
+        self.assertIn(PowerUpType.SHIELD, self.manager.get_timed_effects())
+        
+        self.manager.force_expire_effect(PowerUpType.SHIELD)
+        
+        self.assertNotIn(PowerUpType.SHIELD, self.manager.get_timed_effects())
+
+    def test_force_expire_effect_does_not_use_expiry_queue(self):
+        """Test force_expire_effect does not add the type to the expiry queue.
+        
+        The caller (game._consume_shield) handles entity cleanup directly to
+        avoid double-removal via the normal get_and_clear_expired_effects path.
+        """
+        self.manager.activate_effect(PowerUpType.SHIELD)
+        self.manager.force_expire_effect(PowerUpType.SHIELD)
+        
+        expired = self.manager.get_and_clear_expired_effects()
+        self.assertNotIn(PowerUpType.SHIELD, expired)
+
+    def test_force_expire_effect_is_safe_when_effect_not_active(self):
+        """Test force_expire_effect is a no-op when the effect is not active."""
+        # Should not raise
+        self.manager.force_expire_effect(PowerUpType.SHIELD)
+        self.assertNotIn(PowerUpType.SHIELD, self.manager.get_timed_effects())
+
 
 if __name__ == '__main__':
     unittest.main()

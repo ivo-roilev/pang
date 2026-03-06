@@ -101,8 +101,14 @@ class PowerUpEffects:
     
     @staticmethod
     def _remove_shield(player) -> None:
-        """Remove shield effect - make player vulnerable."""
+        """Remove shield effect - make player vulnerable.
+        
+        Also cancels any active flash grace period — ensures a clean state
+        on level transitions, restarts, or any other forced removal.
+        """
         player.is_invincible = False
+        player.shield_flash_active = False
+        player.shield_flash_timer = 0.0
     
     # Anchor Rope Effect
     @staticmethod
@@ -135,12 +141,12 @@ class PowerUpEffects:
         for ball in balls:
             # Store current velocities if not already frozen
             if not ball.frozen:
-                ball.stored_velocity_x = ball.velocity_x
-                ball.stored_velocity_y = ball.velocity_y
+                ball.stored_velocity_x = ball.velocity["x"]
+                ball.stored_velocity_y = ball.velocity["y"]
             
             # Set velocities to zero and mark as frozen
-            ball.velocity_x = 0
-            ball.velocity_y = 0
+            ball.velocity["x"] = 0
+            ball.velocity["y"] = 0
             ball.frozen = True
     
     @staticmethod
@@ -149,6 +155,6 @@ class PowerUpEffects:
         for ball in balls:
             if ball.frozen:
                 # Restore stored velocities
-                ball.velocity_x = getattr(ball, 'stored_velocity_x', 0)
-                ball.velocity_y = getattr(ball, 'stored_velocity_y', 0)
+                ball.velocity["x"] = getattr(ball, 'stored_velocity_x', 0)
+                ball.velocity["y"] = getattr(ball, 'stored_velocity_y', 0)
                 ball.frozen = False
