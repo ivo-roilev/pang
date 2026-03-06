@@ -207,6 +207,14 @@ class PowerUpManager:
         if effect_type in self.timed_effects:
             del self.timed_effects[effect_type]
     
+    def get_freeze_remaining(self) -> float:
+        """Return seconds remaining on the active Freeze effect, or 0.0 if not active."""
+        if PowerUpType.FREEZE not in self.timed_effects:
+            return 0.0
+        entry = self.timed_effects[PowerUpType.FREEZE]
+        remaining = entry["duration"] - (time.time() - entry["start_time"])
+        return max(0.0, remaining)
+
     def get_rope_effect(self) -> Optional[PowerUpType]:
         """Return the active rope mode, or None if no rope power-up is active."""
         return self.rope_effect

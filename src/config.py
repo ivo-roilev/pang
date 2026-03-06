@@ -143,12 +143,12 @@ CONFIG = {
         }
     },
     "POWER_UP_SPAWN_RATES": {
-        "level_1_2": 0.15,    # 15% chance per ball destroyed
+        "level_1_2": 0.0,    # 15% chance per ball destroyed
         "level_3_5": 0.20,    # 20% chance
-        "level_6_8": 0.25,    # 25% chance
-        "level_9_plus": 0.30  # 30% chance
+        "level_6_8": 0.50,    # 25% chance
+        "level_9_plus": 1  # 30% chance
     },
-    "POWER_UP_LIFETIME": 10.0,      # seconds before auto-despawn
+    "POWER_UP_LIFETIME": 5.0,      # seconds before auto-despawn
     "POWER_UP_SIZE": 20,             # 20x20px collectible icons
     "POWER_UP_GRAVITY": 200,         # pixels/s² fall acceleration
     "POWER_UP_BOB_AMPLITUDE": 3,     # pixels of sinusoidal oscillation
@@ -157,10 +157,19 @@ CONFIG = {
     "POWER_UP_EXPIRY_WARNING": 1.5,  # seconds before expiration to start flicker
     "SHIELD_FLASH_COUNT": 3,          # flashes after shield is consumed by a ball hit
     "SHIELD_FLASH_DURATION": 0.9,     # total flash grace-period duration (3 × 0.3 s)
+    "FREEZE_FLASH_COUNT": 3,          # flashes on frozen balls before freeze expires
+    "FREEZE_FLASH_DURATION": 0.9,     # seconds before freeze ends to start flashing
 
     # Debug: Force a specific power-up to drop on every ball pop.
     # Set to a power-up type name (e.g. "MULTI_ROPE", "ANCHOR_ROPE") for 100% forced drops,
     # or None for normal spawn-chance / weighted-random behavior.
     # Valid values: None, "MULTI_ROPE", "SPEED_BOOST", "SHIELD", "ANCHOR_ROPE", "SLOW_TIME", "FREEZE"
-    "DEBUG_FORCE_POWER_UP": "FREEZE",
+    # Debug: Force a specific power-up to drop on every ball pop.
+    # Set to a power-up type name (e.g. "MULTI_ROPE", "ANCHOR_ROPE") for 100% forced drops,
+    # or None for normal spawn-chance / weighted-random behavior.
+    # "DEBUG_FORCE_POWER_UP": "SHIELD",
+
+    # Debug: Start the game directly at this level number, skipping the welcome screen.
+    # Set to None for normal startup at level 1.
+    "DEBUG_START_LEVEL": 5,
 }

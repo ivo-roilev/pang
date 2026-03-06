@@ -39,6 +39,7 @@ class Ball:
         self.frozen = False
         self.stored_velocity_x = 0  # For freeze effect
         self.stored_velocity_y = 0  # For freeze effect
+        self.freeze_remaining = 0.0 # Seconds remaining on the active freeze (set each frame by game.py)
     
     def _calculate_radius(self):
         """
@@ -85,6 +86,15 @@ class Ball:
         
         # Apply visual effects based on ball state
         if self.frozen:
+            # Flash the ball during the final warning window before freeze expires
+            if self.freeze_remaining <= CONFIG["FREEZE_FLASH_DURATION"]:
+                # Divide the warning window into FREEZE_FLASH_COUNT on/off cycles
+                flash_period = CONFIG["FREEZE_FLASH_DURATION"] / CONFIG["FREEZE_FLASH_COUNT"]
+                # freeze_remaining counts down, so use (duration - remaining) as elapsed
+                elapsed_in_window = CONFIG["FREEZE_FLASH_DURATION"] - self.freeze_remaining
+                if elapsed_in_window % flash_period > flash_period / 2:
+                    return  # Skip render during the hidden half of each cycle
+
             # Draw ice crystal overlay for frozen balls
             renderer.draw_circle(
                 self.position["x"],

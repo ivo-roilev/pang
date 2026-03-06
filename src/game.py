@@ -375,6 +375,12 @@ class Game:
                     self.ball_manager.get_all_balls()
                 )
             
+            # Push remaining freeze time to each frozen ball so they can flash before thawing
+            freeze_remaining = self.power_up_manager.get_freeze_remaining()
+            for ball in self.ball_manager.get_all_balls():
+                if ball.frozen:
+                    ball.freeze_remaining = freeze_remaining
+            
             # Phase 5: Check win condition and trigger level complete
             if self.ball_manager.check_win_condition():
                 self.start_level_complete_pause()
@@ -451,7 +457,18 @@ class Game:
         self.renderer.present()
     
     def start_initial_welcome(self):
-        """Start the initial welcome sequence (first time only)."""
+        """Start the initial welcome sequence (first time only).
+        
+        If DEBUG_START_LEVEL is set the welcome and countdown screens are
+        skipped and the game jumps directly to that level.
+        """
+        debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        if debug_level is not None:
+            self.level_manager.current_level = debug_level
+            self.power_up_manager.set_level(debug_level)
+            self.start_playing_level()
+            return
+        
         self.state = "initial_welcome"
         self.welcome_start_time = time.time()
         self.current_message_index = 0
