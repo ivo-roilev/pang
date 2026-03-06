@@ -4,6 +4,7 @@ Level Manager - Manages level progression and configuration.
 Handles level generation, progression tracking, and level transitions.
 """
 
+import random
 from config import CONFIG
 from entities.ball import Ball
 
@@ -75,11 +76,33 @@ class LevelManager:
         while 2 ** (ball_size + 1) <= level:
             ball_size += 1
         
+        # Randomize starting position based on direction:
+        # Height: between 1/2 and 3/4 of the field (not too high for upward trajectory,
+        # not too low to give the player room to move underneath)
+        y = random.uniform(
+            CONFIG["FIELD_HEIGHT"] * 0.5,
+            CONFIG["FIELD_HEIGHT"] * 0.75
+        )
+        
+        # Horizontal position depends on direction:
+        # Left-moving balls start in the right half (between 1/2 and 3/4)
+        # Right-moving balls start in the left half (between 1/4 and 1/2)
+        if x_direction < 0:  # Moving left, start on right side
+            x = random.uniform(
+                CONFIG["FIELD_WIDTH"] * 0.5,
+                CONFIG["FIELD_WIDTH"] * 0.75
+            )
+        else:  # Moving right, start on left side
+            x = random.uniform(
+                CONFIG["FIELD_WIDTH"] * 0.25,
+                CONFIG["FIELD_WIDTH"] * 0.5
+            )
+        
         # Add the main ball
         configurations.append({
             "size_level": ball_size + 1, # 0-indexed to 1-indexed
-            "x": CONFIG["FIELD_WIDTH"] // 2,
-            "y": CONFIG["FIELD_HEIGHT"] // 2,
+            "x": x,
+            "y": y,
             "x_direction": x_direction
         })
 

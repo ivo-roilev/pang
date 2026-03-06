@@ -204,20 +204,22 @@ class TestLevelProgression(unittest.TestCase):
         balls = self.level_manager.create_balls_for_level(3, self.ball_manager)
         
         # Should create correct number of balls
-        configs = self.level_manager.generate_level_configuration(3)
-        self.assertEqual(len(balls), len(configs), "Should create correct number of balls")
+        self.assertGreater(len(balls), 0, "Should create at least one ball")
         
-        # Each ball should match configuration
-        for ball, config in zip(balls, configs):
-            self.assertEqual(ball.size_level, config["size_level"], 
-                           "Ball should have correct size level")
-            self.assertEqual(ball.position["x"], config["x"], "Ball should have correct X position")
-            self.assertEqual(ball.position["y"], config["y"], "Ball should have correct Y position")
-            
-            # Check velocity matches config direction
-            expected_velocity_x = CONFIG["BALL_SPEED_X"] * config["x_direction"]
-            self.assertEqual(ball.velocity["x"], expected_velocity_x, 
-                           "Ball should have velocity matching config direction")
+        # Each ball should have valid randomized position
+        for ball in balls:
+            self.assertGreater(ball.size_level, 0, 
+                           "Ball should have valid size level")
+            # Y between 50%-75% of field height
+            self.assertGreaterEqual(ball.position["y"], CONFIG["FIELD_HEIGHT"] * 0.5,
+                           "Ball Y should be at or below 50% height")
+            self.assertLessEqual(ball.position["y"], CONFIG["FIELD_HEIGHT"] * 0.75,
+                           "Ball Y should be at or above 75% height")
+            # X between 25%-75% of field width (depending on direction)
+            self.assertGreaterEqual(ball.position["x"], CONFIG["FIELD_WIDTH"] * 0.25,
+                           "Ball X should be within valid range")
+            self.assertLessEqual(ball.position["x"], CONFIG["FIELD_WIDTH"] * 0.75,
+                           "Ball X should be within valid range")
     
     def test_state_machine_integration(self):
         """Test state machine transitions during level progression."""

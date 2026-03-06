@@ -63,8 +63,8 @@ class PowerUp:
             self.velocity_y += CONFIG["POWER_UP_GRAVITY"] * delta_time
             self.y += self.velocity_y * delta_time
             
-            # Check ground collision
-            ground_y = CONFIG["FIELD_HEIGHT"] - CONFIG["WALL_THICKNESS"] - self.size
+            # Check ground collision (shapes render centered, so bottom = y + size/2)
+            ground_y = CONFIG["FIELD_HEIGHT"] - CONFIG["WALL_THICKNESS"] - self.size // 2
             if self.y >= ground_y:
                 self.y = ground_y
                 self.velocity_y = 0

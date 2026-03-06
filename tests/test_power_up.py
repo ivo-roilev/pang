@@ -41,8 +41,8 @@ class TestPowerUp(unittest.TestCase):
     
     def test_ground_collision(self):
         """Test power-up stops at ground boundary."""
-        # Position power-up at ground level
-        ground_y = CONFIG["FIELD_HEIGHT"] - CONFIG["WALL_THICKNESS"] - self.power_up.size
+        # Position power-up at ground level (shapes render centered, bottom = y + size/2)
+        ground_y = CONFIG["FIELD_HEIGHT"] - CONFIG["WALL_THICKNESS"] - self.power_up.size // 2
         self.power_up.y = ground_y - 1  # Just above ground
         self.power_up.velocity_y = 10  # Falling down
         
