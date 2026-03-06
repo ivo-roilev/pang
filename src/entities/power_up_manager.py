@@ -68,14 +68,18 @@ class PowerUpManager:
         if len(self.power_ups) > 0 or self.current_effect_type is not None:
             return None
         
-        # Check if spawn chance succeeds
-        if not self._roll_spawn_chance():
-            return None
-        
-        # Select power-up type from unlocked types
-        power_up_type = self._select_power_up_type()
-        if power_up_type is None:
-            return None
+        # Debug override: force a specific power-up type on every ball pop
+        forced_type = CONFIG.get("DEBUG_FORCE_POWER_UP")
+        if forced_type is not None:
+            power_up_type = PowerUpType(forced_type)
+        else:
+            # Normal path: roll spawn chance and select weighted type
+            if not self._roll_spawn_chance():
+                return None
+            
+            power_up_type = self._select_power_up_type()
+            if power_up_type is None:
+                return None
         
         # Add random horizontal offset
         offset_x = random.uniform(-CONFIG["POWER_UP_SPAWN_OFFSET"], CONFIG["POWER_UP_SPAWN_OFFSET"])

@@ -684,3 +684,8 @@ class Game:
         self.renderer.draw_text(f"Frame: {frame_ms:.1f}ms", x, y + line_height, color="green", size=size)
         self.renderer.draw_text(f"Balls: {ball_count}", x, y + line_height * 2, color="green", size=size)
         self.renderer.draw_text(f"Level: {level}", x, y + line_height * 3, color="green", size=size)
+        
+        # Show forced power-up debug mode if active
+        forced = CONFIG.get("DEBUG_FORCE_POWER_UP")
+        if forced:
+            self.renderer.draw_text(f"DROP: {forced}", x, y + line_height * 4, color="yellow", size=size)
