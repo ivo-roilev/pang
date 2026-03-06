@@ -710,7 +710,7 @@ def check_player_boundaries(player, field):
 **Related Terms:** [[Renderer]], [[Render Phase]], [[Camera Shake]]
 
 ### Effect Stacking
-**Definition:** System in which timed effects (Speed Boost, Shield, Slow Time, Freeze) can all be active simultaneously, each with its own independent timer. Collecting the same type refreshes its timer. Rope effects (Multi-Rope, Anchor Rope) remain mutually exclusive — collecting one replaces the other.  
+**Definition:** System in which timed effects (Speed Boost, Shield, Slow Time, Freeze) can all be active simultaneously, each with its own independent timer. Collecting the same type refreshes its timer. Rope effects (Multi-Rope, Anchor Rope) remain mutually exclusive — collecting one replaces the other. Multi-Rope raises the rope limit to 3; all ropes behave like the standard rope (disappear at ceiling). Anchor Rope keeps the single-rope limit but ropes stick to the ceiling until a ball destroys them, holding the slot the entire time.  
 **Context:** Allows the player to benefit from multiple power-ups at once (e.g. Shield + Slow Time + Speed Boost simultaneously), creating richer tactical decisions without exponential complexity, because rope effects still exclude each other.  
 **Implementation:** Manager uses two-category state: `rope_effect` (single Optional type) and `timed_effects` (Dict keyed by type). `activate_effect()` adds/refreshes timed entries or replaces `rope_effect` and returns the replaced type. `get_and_clear_expired_effects()` supplies game.py with a list of types to remove from entities. Spawn guard removed — multiple power-ups can exist on the field simultaneously.  
 **Synonyms:** Stackable effects, Independent timers, Multi-effect system  
