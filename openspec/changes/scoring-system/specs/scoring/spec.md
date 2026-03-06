@@ -1,0 +1,46 @@
+## ADDED Requirements
+
+### Requirement: Core scoring events
+The system SHALL award points for gameplay actions and track current score.
+
+#### Scenario: Ball destruction
+- **WHEN** a ball is destroyed by rope collision
+- **THEN** the system awards base points proportional to ball size
+
+#### Scenario: Power-up collection
+- **WHEN** player collects a power-up
+- **THEN** the system awards collection points
+
+#### Scenario: Level completion
+- **WHEN** all balls are cleared from the field
+- **THEN** the system awards level completion bonus points
+
+#### Scenario: Combo scoring
+- **WHEN** player performs scoring actions within 2 seconds of previous action
+- **THEN** the system applies combo multiplier to current action points
+
+### Requirement: Score persistence
+The system SHALL save and load high scores.
+
+#### Scenario: New high score
+- **WHEN** player completes a level with score higher than previous best
+- **THEN** the system saves the new high score to persistent storage
+
+#### Scenario: Game session start
+- **WHEN** the game starts
+- **THEN** the system loads existing high scores from storage
+
+### Requirement: Real-time score display
+The system SHALL display current score and combo multiplier during gameplay.
+
+#### Scenario: Score update
+- **WHEN** player earns points
+- **THEN** the system updates the score display immediately
+
+#### Scenario: Combo active
+- **WHEN** combo multiplier is greater than 1x
+- **THEN** the system displays the combo multiplier prominently
+
+#### Scenario: High score display
+- **WHEN** player has achieved a high score on current level
+- **THEN** the system displays "HIGH SCORE" indicator
