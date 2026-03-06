@@ -44,35 +44,23 @@ The shield power-up SHALL prevent the player from dying on ball collision for 5 
 
 ---
 
-### Requirement: Piercing rope effect passes through multiple balls
-The piercing rope power-up SHALL cause the next rope fired to continue traveling upward after hitting a ball, destroying all balls it contacts along its path. The effect applies to one rope shot (not time-based). The effect SHALL be implemented by setting an `is_piercing` flag on the player that the rope system checks.
-
-#### Scenario: Piercing rope hits multiple balls
-- **WHEN** piercing rope effect is active AND rope collides with a ball
-- **THEN** the ball is destroyed (triggers splitting if applicable)
-- **AND** the rope continues traveling upward instead of being removed
-- **AND** the rope can hit additional balls along its path
-
-#### Scenario: Piercing rope reaches ceiling
-- **WHEN** piercing rope reaches the ceiling boundary
-- **THEN** the rope is removed normally
-- **AND** the piercing effect is consumed (player's `is_piercing` flag is cleared)
-
----
-
 ### Requirement: Anchor rope effect attaches to ceiling
-The anchor rope power-up SHALL cause the next rope fired to attach to the ceiling when it reaches it, remaining as a persistent vertical barrier until a ball collides with it. The effect applies to one rope shot. The effect SHALL be implemented by setting an `is_anchor` flag on the player that the rope system checks.
+The anchor rope power-up SHALL cause all ropes fired while the effect is active to attach to the ceiling when they reach it, remaining as persistent vertical barriers until a ball collides with them. The effect is permanent until replaced by another power-up. The effect SHALL be implemented by setting an `is_anchor` flag on the player that the rope system checks.
 
 #### Scenario: Anchor rope reaches ceiling and stays
 - **WHEN** anchor rope effect is active AND rope reaches the ceiling
 - **THEN** the rope remains attached to the ceiling as a vertical barrier
-- **AND** the player can immediately fire another rope (normal type)
+- **AND** the player can immediately fire another rope (also anchor type while effect active)
 
 #### Scenario: Ball hits anchored rope
 - **WHEN** a ball collides with an anchored rope
 - **THEN** the ball is destroyed (triggers splitting if applicable)
 - **AND** the anchored rope is removed
-- **AND** the player's `is_anchor` flag is cleared
+
+#### Scenario: Anchor effect persists across multiple rope shots
+- **WHEN** anchor rope effect is active AND player fires multiple ropes
+- **THEN** all ropes fired are anchor ropes
+- **AND** the player's `is_anchor` flag remains True until effect is replaced
 
 ---
 
@@ -123,8 +111,8 @@ All time-based power-up effects SHALL display a flicker warning during the last 
 - **THEN** the active effect visual flickers 3 times over the remaining duration
 - **AND** the player can anticipate the effect ending
 
-#### Scenario: Non-time-based effects have no warning
-- **WHEN** a piercing rope or anchor rope effect is active (shot-based, not time-based)
+#### Scenario: Permanent effects have no warning
+- **WHEN** a Multi-Rope or Anchor Rope effect is active (permanent, no time-based expiry)
 - **THEN** no flicker warning is displayed
 
 ---
@@ -134,7 +122,7 @@ The effects system SHALL provide a `remove_all_effects(player, balls)` method th
 
 #### Scenario: Remove all effects on level transition
 - **WHEN** `remove_all_effects(player, balls)` is called
-- **THEN** player speed multiplier returns to 1.0, invincibility is removed, `is_piercing` and `is_anchor` flags are cleared, rope limit returns to 1
+- **THEN** player speed multiplier returns to 1.0, invincibility is removed, `is_anchor` flag is cleared, rope limit returns to 1
 - **AND** all ball speed multipliers return to 1.0, frozen balls resume movement
 - **AND** all power-up visual effects on entities are cleared
 
@@ -154,8 +142,7 @@ The effects module SHALL expose individual apply and remove methods per effect t
 - **AND** `apply_multi_rope(player, duration)` — sets `max_ropes` to 3 for simultaneous rope shooting
 - **AND** `apply_speed_boost(player, duration)` — increases movement speed by 50%
 - **AND** `apply_shield(player, duration)` — grants invincibility with visual aura
-- **AND** `apply_piercing_rope(player)` — sets `is_piercing` flag for next rope (shot-based)
-- **AND** `apply_anchor_rope(player)` — sets `is_anchor` flag for next rope (shot-based)
+- **AND** `apply_anchor_rope(player)` — sets `is_anchor` flag (permanent until replaced)
 - **AND** `apply_slow_time(balls, duration)` — reduces ball speed to 25%
 - **AND** `apply_freeze(balls, duration)` — stops all ball movement with ice visual
 
@@ -165,7 +152,6 @@ The effects module SHALL expose individual apply and remove methods per effect t
 - **AND** `remove_multi_rope(player)` — restores `max_ropes` to 1
 - **AND** `remove_speed_boost(player)` — restores speed multiplier to 1.0
 - **AND** `remove_shield(player)` — removes invincibility and visual indicator
-- **AND** `remove_piercing_rope(player)` — clears `is_piercing` flag
 - **AND** `remove_anchor_rope(player)` — clears `is_anchor` flag
 - **AND** `remove_slow_time(balls)` — restores all ball speed multipliers to 1.0
 - **AND** `remove_freeze(balls)` — restores pre-freeze velocities and removes ice visual

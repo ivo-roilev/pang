@@ -12,14 +12,13 @@ At first level, the game starts with a single, medium-sized ball that moves slow
 
 Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Only one power-up can exist at a time — either on the field (falling or on ground) or active as an effect on the player. Collecting a new one replaces the current effect. Power-ups bob gently while falling but rest still on the ground, and flicker 5 times in the last 1.5 seconds before despawning.
 
-Seven power-up types unlock progressively through levels:
-- **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously
+Six power-up types unlock progressively through levels:
+- **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously — permanent until replaced
 - **Speed Boost** (level 5): 50% faster movement
 - **Shield** (level 7): Temporary invincibility
-- **Piercing Rope** (level 9): Rope passes through multiple balls
-- **Anchor Rope** (level 11): Rope stays at ceiling until a ball hits it
-- **Slow Time** (level 13): Balls move at 25% speed
-- **Freeze** (level 15): Balls stop completely for 3 seconds
+- **Anchor Rope** (level 9): Rope stays at ceiling until a ball hits it — permanent until replaced
+- **Slow Time** (level 11): Balls move at 25% speed
+- **Freeze** (level 13): Balls stop completely for 3 seconds
 
 Spawn chance increases with level (15% → 30%), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effects last 5 seconds with a flicker warning in the last 1.5 seconds.
 
@@ -112,14 +111,15 @@ Spawn chance increases with level (15% → 30%), and rarity tiers control type d
 ### Phase 7: Power-Ups
 **Learning:** Effect systems, manager orchestration, progressive unlocks
 
-- Seven power-up types: Multi-Rope, Speed Boost, Shield, Piercing Rope, Anchor Rope, Slow Time, Freeze
+- Six power-up types: Multi-Rope, Speed Boost, Shield, Anchor Rope, Slow Time, Freeze
 - Power-ups drop from destroyed balls, fall with gravity, auto-despawn after 10 seconds
 - One active power-up at a time (non-stacking; new replaces current)
-- Level-based unlocks (Multi-Rope at level 3 through Freeze at level 15)
+- Level-based unlocks (Multi-Rope at level 3 through Freeze at level 13)
+- Multi-Rope and Anchor Rope are permanent until replaced by another power-up
 - Spawn chance scales with level (15% → 30%), weighted rarity selection
 - Expiration warning: icon/timer flicker in last 1.5 seconds
 - Power-Up UI: active icon, duration timer bar, collection particle burst
-- Rope enhancements: multiple simultaneous ropes, piercing, anchoring
+- Rope enhancements: multiple simultaneous ropes, anchoring
 - Ball effect states: slow (25% speed) and freeze (complete stop)
 
 **Not included:** Scoring, lives system, sound effects, persistence

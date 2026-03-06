@@ -34,9 +34,9 @@ The UI SHALL display a horizontal bar below the active power-up icon showing the
 - **THEN** the duration bar and power-up icon SHALL pulse with a red tint
 - **AND** the icon SHALL flicker 3 times over the remaining 1.5 seconds
 
-#### Scenario: Shot-based effects show no timer bar
-- **WHEN** a piercing rope or anchor rope effect is active
-- **THEN** no duration timer bar is displayed (effect is not time-based)
+#### Scenario: Permanent effects show no timer bar
+- **WHEN** a Multi-Rope or Anchor Rope effect is active
+- **THEN** no duration timer bar is displayed (effect is permanent until replaced)
 
 ---
 

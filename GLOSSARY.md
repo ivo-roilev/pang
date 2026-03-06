@@ -60,17 +60,16 @@ Game developer term for visual polish and satisfying feedback effects. Includes 
 A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can exist at a time — either falling, sitting on the ground, or active as an effect on the player. Collecting a new one replaces the current effect. Power-ups auto-despawn after 10 seconds if not collected, flickering 5 times in the last 1.5 seconds as a visual warning before disappearing. Power-ups bob gently while falling but rest still once they land on the ground.
 
 ### Power-Up Types (Phase 7)
-Seven distinct power-up types, each unlocked at a specific level:
-- **Multi-Rope**: Shoot up to 3 ropes simultaneously (unlocked at level 3, common)
+Six distinct power-up types, each unlocked at a specific level:
+- **Multi-Rope**: Shoot up to 3 ropes simultaneously (unlocked at level 3, common) — permanent until replaced
 - **Speed Boost**: 50% increased movement speed (unlocked at level 5, common)
 - **Shield**: Temporary invincibility to ball collisions (unlocked at level 7, uncommon)
-- **Piercing Rope**: Rope passes through multiple balls without disappearing (unlocked at level 9, uncommon)
-- **Anchor Rope**: Rope stays attached to the ceiling until a ball hits it (unlocked at level 11, rare)
-- **Slow Time**: All balls move at 25% speed (unlocked at level 13, rare)
-- **Freeze**: All balls stop completely for 3 seconds (unlocked at level 15, ultra-rare)
+- **Anchor Rope**: Rope stays attached to the ceiling until a ball hits it (unlocked at level 9, rare) — permanent until replaced; all ropes fired while active are anchor ropes
+- **Slow Time**: All balls move at 25% speed (unlocked at level 11, rare)
+- **Freeze**: All balls stop completely for 3 seconds (unlocked at level 13, ultra-rare)
 
 ### Power-Up Duration (Phase 7)
-Most power-ups last 5 seconds. Exceptions: Freeze lasts 3 seconds; Piercing Rope and Anchor Rope are shot-based (one use). During the last 1.5 seconds, the HUD power-up indicator flickers 3 times to warn the player of impending expiration. Meanwhile, uncollected power-ups on the ground flicker 5 times before despawning.
+Most timed power-ups last 5 seconds. Exception: Freeze lasts 3 seconds. Multi-Rope and Anchor Rope are permanent (no time-based expiry) — they persist until replaced by a different power-up. During the last 1.5 seconds of timed effects, the HUD power-up indicator flickers 3 times to warn the player of impending expiration. Meanwhile, uncollected power-ups on the ground flicker 5 times before despawning.
 
 ### Non-Stacking (Phase 7)
 The rule that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current one. This prevents exponential complexity from combining multiple effects and creates strategic choices (keep current effect or grab a different one).

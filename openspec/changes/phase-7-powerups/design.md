@@ -9,7 +9,7 @@ Phase 7 adds a power-up system that enhances player abilities temporarily when c
 ## Goals / Non-Goals
 
 **Goals:**
-- Add seven distinct power-up types that create strategic depth and reward skilled play
+- Add six distinct power-up types that create strategic depth and reward skilled play
 - Implement progressive unlock system so players discover new abilities as levels increase
 - Create clear visual communication for power-up state (active effect, duration, expiration warning)
 - Maintain the existing single-responsibility file structure (new files per concern)
@@ -71,13 +71,12 @@ Power-ups improve abilities without changing core mechanics. The temporary natur
 
 | Type | Unlock Level | Rarity | Duration | Shape | Color | Effect |
 |------|-------------|--------|----------|-------|-------|--------|
-| Multi-Rope | 3 | Common (40%) | 5s | Star | Orange (255,200,0) | 2–3 simultaneous ropes |
+| Multi-Rope | 3 | Common (40%) | Permanent | Star | Orange (255,200,0) | 2–3 simultaneous ropes |
 | Speed Boost | 5 | Common (30%) | 5s | Circle | Cyan (0,255,255) | +50% movement speed |
 | Shield | 7 | Uncommon (15%) | 5s | Shield | Yellow (255,255,0) | Invincibility to balls |
-| Piercing Rope | 9 | Uncommon (10%) | 1 shot | Triangle | Magenta (255,0,255) | Rope passes through balls |
-| Anchor Rope | 11 | Rare (4%) | 1 shot | Anchor | Gray (128,128,128) | Rope stays at ceiling |
-| Slow Time | 13 | Rare (0.9%) | 5s | Clock | Light Blue (100,200,255) | Balls at 25% speed |
-| Freeze | 15 | Ultra-Rare (0.1%) | 3s | Snowflake | Light Cyan (200,255,255) | Balls stop completely |
+| Anchor Rope | 9 | Rare (4%) | Permanent | Anchor | Gray (128,128,128) | Rope stays at ceiling |
+| Slow Time | 11 | Rare (0.9%) | 5s | Clock | Light Blue (100,200,255) | Balls at 25% speed |
+| Freeze | 13 | Ultra-Rare (0.1%) | 3s | Snowflake | Light Cyan (200,255,255) | Balls stop completely |
 
 ### Configuration Structure Reference
 
@@ -88,7 +87,7 @@ The following `CONFIG` dictionary structure SHALL be added to `src/config.py`:
     "MULTI_ROPE": {
         "unlock_level": 3,
         "rarity": "common",       # 40% of spawns
-        "duration": 5.0,
+        "duration": None,          # Permanent until replaced
         "spawn_weight": 0.40,
         "color": (255, 200, 0),    # Orange
         "shape": "star"
@@ -109,24 +108,16 @@ The following `CONFIG` dictionary structure SHALL be added to `src/config.py`:
         "color": (255, 255, 0),    # Yellow
         "shape": "shield"
     },
-    "PIERCING_ROPE": {
-        "unlock_level": 9,
-        "rarity": "uncommon",     # 10% of spawns
-        "duration": None,          # Until ceiling reached
-        "spawn_weight": 0.10,
-        "color": (255, 0, 255),    # Magenta
-        "shape": "triangle"
-    },
     "ANCHOR_ROPE": {
-        "unlock_level": 11,
+        "unlock_level": 9,
         "rarity": "rare",         # 4% of spawns
-        "duration": None,          # Until ball hit
+        "duration": None,          # Permanent until replaced
         "spawn_weight": 0.04,
         "color": (128, 128, 128),  # Gray
         "shape": "anchor"
     },
     "SLOW_TIME": {
-        "unlock_level": 13,
+        "unlock_level": 11,
         "rarity": "rare",         # 0.9% of spawns
         "duration": 5.0,
         "spawn_weight": 0.009,
@@ -134,7 +125,7 @@ The following `CONFIG` dictionary structure SHALL be added to `src/config.py`:
         "shape": "clock"
     },
     "FREEZE": {
-        "unlock_level": 15,
+        "unlock_level": 13,
         "rarity": "ultra_rare",   # 0.1% of spawns
         "duration": 3.0,
         "spawn_weight": 0.001,
@@ -179,12 +170,12 @@ The following `CONFIG` dictionary structure SHALL be added to `src/config.py`:
 
 ### 7. Rope System Enhancement via Flags
 
-**Decision:** Enhance the existing rope system with boolean flags (`is_piercing`, `is_anchor`) and a `max_ropes` count on the player. The rope entity gains optional behaviors based on these flags rather than creating subclasses.
+**Decision:** Enhance the existing rope system with a boolean `is_anchor` flag and a `max_ropes` count on the player. The rope entity gains optional anchor behavior based on this flag rather than creating subclasses.
 
-**Why:** Flag-based behavior keeps the rope system in a single file and avoids class hierarchy complexity. With only 3 special behaviors (multi, piercing, anchor), flags are simpler than a full type hierarchy.
+**Why:** Flag-based behavior keeps the rope system in a single file and avoids class hierarchy complexity. With only 2 special behaviors (multi, anchor), flags are simpler than a full type hierarchy.
 
 **Alternatives considered:**
-- **Rope subclasses (PiercingRope, AnchorRope):** Over-engineered for 2 additional behaviors. Would require a factory pattern and polymorphic dispatch.
+- **Rope subclasses (AnchorRope):** Over-engineered for 1 additional behavior. Would require a factory pattern and polymorphic dispatch.
 - **Strategy pattern:** Clean but adds abstraction layers unnecessary for this scope.
 
 ### 8. Spawn Position with Random Offset
@@ -225,9 +216,9 @@ The following `CONFIG` dictionary structure SHALL be added to `src/config.py`:
 
 ## Risks / Trade-offs
 
-**[Balance complexity]** Seven power-up types with different rarities and effects require extensive playtesting. → Mitigation: All parameters configurable in config.py, start with conservative spawn rates, adjust through playtesting.
+**[Balance complexity]** Six power-up types with different rarities and effects require extensive playtesting. → Mitigation: All parameters configurable in config.py, start with conservative spawn rates, adjust through playtesting.
 
-**[Rope system complexity increase]** Multi-rope, piercing, and anchor behaviors add significant complexity to the existing rope system. → Mitigation: Flag-based approach keeps changes contained. Each behavior is independently testable.
+**[Rope system complexity increase]** Multi-rope and anchor behaviors add complexity to the existing rope system. → Mitigation: Flag-based approach keeps changes contained. Each behavior is independently testable.
 
 **[Effect timing edge cases]** Power-up expiration during active rope flight or mid-collision could cause inconsistent states. → Mitigation: Effects module handles clean removal with guard checks. Ropes in flight complete their current trajectory even if effect expires.
 

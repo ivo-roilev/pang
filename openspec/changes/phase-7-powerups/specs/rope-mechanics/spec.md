@@ -20,34 +20,24 @@ When the multi-rope power-up effect is active, the rope system SHALL allow up to
 
 ---
 
-### Requirement: Piercing rope continues through ball collisions
-When the piercing rope effect is active, the rope SHALL NOT be removed on ball collision. Instead, it destroys each ball it contacts and continues traveling upward until reaching the ceiling.
-
-#### Scenario: Piercing rope destroys ball and continues
-- **WHEN** a rope with piercing flag collides with a ball
-- **THEN** the ball is destroyed (triggers splitting)
-- **AND** the rope remains active and continues upward
-
-#### Scenario: Piercing rope destroys multiple balls in path
-- **WHEN** a piercing rope passes through multiple balls during its flight
-- **THEN** each ball is destroyed on contact
-- **AND** the rope reaches the ceiling before being removed
-
----
-
 ### Requirement: Anchor rope persists at ceiling as barrier
-When the anchor rope effect is active, the rope SHALL attach to the ceiling upon reaching it instead of being removed. The anchored rope remains as a vertical barrier until hit by a ball.
+When the anchor rope effect is active, all ropes fired SHALL attach to the ceiling upon reaching it instead of being removed. The anchored ropes remain as vertical barriers until hit by a ball. The anchor effect is permanent — it persists until replaced by another power-up.
 
 #### Scenario: Rope anchors to ceiling
 - **WHEN** a rope with anchor flag reaches the ceiling boundary
 - **THEN** the rope remains in place as a static vertical barrier
-- **AND** the player can immediately fire a new rope (normal type)
+- **AND** the player can immediately fire a new rope (also anchor type while effect active)
 
 #### Scenario: Anchored rope destroyed by ball
 - **WHEN** a ball collides with an anchored rope
 - **THEN** the ball is destroyed (triggers splitting)
 - **AND** the anchored rope is removed
 
+#### Scenario: All ropes during anchor effect are anchor ropes
+- **WHEN** anchor rope effect is active AND player fires multiple ropes
+- **THEN** every rope fired is an anchor rope
+- **AND** the effect persists across all shots until replaced
+
 #### Scenario: Anchored rope visual distinction
 - **WHEN** a rope is anchored to the ceiling
-- **THEN** it SHALL have a visually distinct appearance from normal ropes
+- **THEN** it SHALL have a visually distinct appearance from normal ropes (gray color)

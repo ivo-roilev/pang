@@ -15,7 +15,7 @@ The power-up manager SHALL maintain a registry of which power-up types are unloc
 
 #### Scenario: Unlock levels are correct
 - **WHEN** checking unlock thresholds
-- **THEN** Multi-Rope unlocks at level 3, Speed Boost at level 5, Shield at level 7, Piercing Rope at level 9, Anchor Rope at level 11, Slow Time at level 13, Freeze at level 15
+- **THEN** Multi-Rope unlocks at level 3, Speed Boost at level 5, Shield at level 7, Anchor Rope at level 9, Slow Time at level 11, Freeze at level 13
 
 ---
 
@@ -82,12 +82,10 @@ The power-up manager SHALL track the remaining duration of the active effect and
 - **THEN** the effect is removed
 - **AND** all modified entity attributes are restored to their original values
 
-#### Scenario: Shot-based effects expire on use
-- **WHEN** a piercing rope or anchor rope is used (rope fired and completes)
-- **THEN** the effect is consumed and removed
-- **AND** player returns to normal rope behavior
-
----
+#### Scenario: Permanent effects persist until replaced
+- **WHEN** a Multi-Rope or Anchor Rope effect is active (permanent, no time-based expiry)
+- **THEN** the effect persists until the player collects a different power-up
+- **AND** all ropes fired while Anchor Rope is active are anchor ropes
 
 ### Requirement: Power-up manager has defined attributes and interface
 The PowerUpManager SHALL maintain the following state: `active_power_up` (currently active PowerUpType or None), `active_duration_remaining` (seconds until current effect expires), `power_ups` (list of PowerUp entities currently in the game world), and `unlocked_types` (set of PowerUpType available at current level). The manager SHALL expose `update(delta_time)`, `spawn_from_ball(ball_position, level)`, `collect_power_up(power_up)`, `get_spawn_chance(level)`, and `is_type_unlocked(power_type, level)` methods.
@@ -112,6 +110,3 @@ The PowerUpManager SHALL integrate with ball destruction (spawn trigger), player
 #### Scenario: Manager provides active status for UI
 - **WHEN** the UI renderer queries current power-up status
 - **THEN** the manager SHALL provide the active power-up type (or None) and remaining duration
-- **WHEN** a piercing rope or anchor rope is used (rope fired and completes)
-- **THEN** the effect is consumed and removed
-- **AND** player returns to normal rope behavior

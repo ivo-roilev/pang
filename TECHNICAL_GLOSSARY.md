@@ -718,7 +718,7 @@ def check_player_boundaries(player, field):
 
 ### Level-Based Unlock
 **Definition:** System where power-up types become available progressively as the player advances through levels.  
-**Context:** Multi-Rope unlocks at level 3, each subsequent type at higher levels (5, 7, 9, 11, 13, 15). The spawn weighted selection only includes unlocked types.  
+**Context:** Multi-Rope unlocks at level 3, each subsequent type at higher levels (5, 7, 9, 11, 13). The spawn weighted selection only includes unlocked types.  
 **Implementation:** `is_type_unlocked(type, level)` checks type's `unlock_level` against current level.  
 **Synonyms:** Progressive unlock, Level gate, Unlock threshold  
 **Example:** "At level 7, Shield becomes available in the spawn pool alongside Multi-Rope and Speed Boost."  
@@ -737,7 +737,7 @@ def check_player_boundaries(player, field):
 **Context:** Tiers: Common (30–40%), Uncommon (10–15%), Rare (0.9–4%), Ultra-Rare (0.1%). Weights are normalized across currently unlocked types.  
 **Implementation:** Sum unlocked weights, generate random value, iterate types accumulating weight until threshold crossed.  
 **Synonyms:** Weighted random selection, Rarity system, Loot table  
-**Example:** "At level 9, weighted rarity pool includes Multi-Rope (40%), Speed Boost (30%), Shield (15%), Piercing (10%)."  
+**Example:** "At level 9, weighted rarity pool includes Multi-Rope (40%), Speed Boost (30%), Shield (15%), Anchor Rope (4%)."  
 **Related Terms:** [[Spawn Chance]], [[Level-Based Unlock]], [[Power-Up Manager]]
 
 ### Expiration Warning

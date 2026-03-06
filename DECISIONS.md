@@ -384,3 +384,8 @@ src/main.py
   - **Hidden cursor:** Mouse cursor hidden over game window for cleaner visual presentation
   - **Any-key countdown skip:** Changed countdown skip from space-only to any key via new `is_any_key_pressed()` input method
   - **One power-up limit:** Only one power-up can exist at a time (on field or active effect); prevents clutter and encourages strategic collection
+- **2026-03-06 (power-up rebalance):** Three power-up changes after further playtesting
+  - **Piercing Rope removed:** Eliminated entirely — overlapped conceptually with Anchor Rope, simplified rope system to one special type. Enum, config, effects, player flag, rope flag, tests all cleaned up.
+  - **Multi-Rope permanent:** Duration changed from 5.0s to None (no time-based expiry). Effect persists until replaced by collecting a different power-up.
+  - **Anchor Rope permanent:** Was already duration=None but flag was consumed per shot (one-use). Now the anchor_rope flag persists — every rope fired while the effect is active is an anchor rope, until replaced by another power-up.
+  - **Unlock levels shifted:** Anchor Rope 11→9, Slow Time 13→11, Freeze 15→13 to fill the gap left by Piercing Rope removal.

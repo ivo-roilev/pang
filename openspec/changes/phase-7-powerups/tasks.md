@@ -1,6 +1,6 @@
 ## 1. Configuration & Foundation
 
-- [x] 1.1 Add power-up configuration to `src/config.py` — define all 7 power-up types with unlock levels, rarity weights, durations, colors, and shapes
+- [x] 1.1 Add power-up configuration to src/config.py — define all 6 power-up types with unlock levels, rarity weights, durations, colors, and shapes
 - [x] 1.2 Add spawn rate configuration — level-based spawn chance values (15%/20%/25%/30%) and power-up entity settings (size, gravity, lifetime)
 
 ## 2. Power-Up Entity
@@ -8,7 +8,7 @@
 - [x] 2.1 Create `src/entities/power_up.py` — PowerUp entity class with position, type, velocity, lifetime timer, and collision bounds
 - [x] 2.2 Implement gravity-based falling movement and ground collision — power-up falls downward each frame, stops at ground boundary
 - [x] 2.3 Implement auto-despawn after 10-second lifetime — remove entity when timer expires
-- [x] 2.4 Add distinct visual rendering per type — unique color and geometric shape for each of the 7 power-up types at 20×20px
+- [x] 2.4 Add distinct visual rendering per type — unique color and geometric shape for each of the 6 power-up types at 20×20px
 - [x] 2.5 Add bobbing animation — sinusoidal vertical oscillation overlaid on gravity fall for visual distinction (render-only, no collision effect)
 
 ## 3. Power-Up Manager
@@ -27,15 +27,15 @@
 - [x] 4.2 Implement multi-rope effect — set player max_ropes to 3, restore to 1 on removal
 - [x] 4.3 Implement speed boost effect — set player speed multiplier to 1.5, restore to 1.0 on removal
 - [x] 4.4 Implement shield effect — set player invincible flag to True, restore to False on removal
-- [x] 4.5 Implement piercing rope effect — set player piercing_rope flag, consume on rope fire
-- [x] 4.6 Implement anchor rope effect — set player anchor_rope flag, consume on rope fire
+- [x] 4.5 ~~Implement piercing rope effect~~ (removed in task 12.1)
+- [x] 4.6 Implement anchor rope effect — set player anchor_rope flag, persistent until replaced
 - [x] 4.7 Implement slow time effect — set ball speed multiplier to 0.25 on all balls, restore to 1.0 on removal
 - [x] 4.8 Implement freeze effect — store ball velocities, set to zero, restore on removal; add frozen visual state
 - [x] 4.9 Implement `remove_all_effects(player, balls)` — clean removal of all active modifications for level transitions and game resets
 
 ## 5. Player Integration
 
-- [x] 5.1 Add power-up state attributes to `src/entities/player.py` — speed_multiplier, is_invincible, max_ropes, piercing_rope, anchor_rope flags
+- [x] 5.1 Add power-up state attributes to `src/entities/player.py` — speed_multiplier, is_invincible, max_ropes, anchor_rope flags
 - [x] 5.2 Apply speed multiplier to player movement calculation — multiply base PLAYER_SPEED by speed_multiplier each frame
 - [x] 5.3 Add shield collision bypass — skip game-over trigger when is_invincible is True during ball-player collision
 - [x] 5.4 Add visual feedback for active power-ups — shield aura rendering, speed trail effect
@@ -44,9 +44,9 @@
 
 - [x] 6.1 Refactor rope tracking from single reference to list in `src/entities/rope.py` and `src/game.py` — support multiple simultaneous ropes
 - [x] 6.2 Implement multi-rope shooting — allow new rope creation when ropes exist (up to max_ropes limit)
-- [x] 6.3 Implement piercing rope behavior — on ball collision, destroy ball but keep rope alive and continue upward
+- [x] 6.3 ~~Implement piercing rope behavior~~ (removed in task 12.1)
 - [x] 6.4 Implement anchor rope behavior — on ceiling contact, rope persists as static barrier until ball collision destroys it
-- [x] 6.5 Add visual distinction for special rope types — different colors or effects for piercing and anchored ropes
+- [x] 6.5 Add visual distinction for special rope types — different color for anchored ropes
 
 ## 7. Ball System Enhancement
 
@@ -74,9 +74,9 @@
 
 - [x] 10.1 Add unit tests for PowerUp entity — creation, gravity movement, despawn timer, collision bounds
 - [x] 10.2 Add unit tests for PowerUpManager — spawn chance calculation, level unlocks, weighted type selection, collection, expiration
-- [x] 10.3 Add unit tests for PowerUpEffects — each of the 7 effects applies and removes correctly, state restoration
+- [x] 10.3 Add unit tests for PowerUpEffects — each of the 6 effects applies and removes correctly, state restoration
 - [x] 10.4 Add unit tests for player integration — speed multiplier, invincibility, multi-rope limit
-- [x] 10.5 Add unit tests for rope enhancements — multi-rope tracking, piercing behavior, anchor persistence
+- [x] 10.5 Add unit tests for rope enhancements — multi-rope tracking, anchor persistence
 - [x] 10.6 Add unit tests for ball enhancements — speed multiplier, freeze/restore velocity
 - [x] 10.7 Manual playtest for balance and feel — verify spawn rates, effect durations, visual clarity, strategic depth
 - [x] 10.8 Update GLOSSARY.md and TECHNICAL_GLOSSARY.md with power-up terminology
@@ -88,3 +88,11 @@
 - [x] 11.3 Hide mouse cursor — call `pygame.mouse.set_visible(False)` during game init to hide cursor over the game window
 - [x] 11.4 Any-key countdown skip — add `is_any_key_pressed()` edge-triggered method to InputHandler; replace `is_shoot_pressed()` in all three countdown states (`update_initial_welcome`, `update_countdown`, `update_level_complete_pause`)
 - [x] 11.5 One power-up at a time — guard `spawn_from_ball()` to skip spawning when any power-up entity exists on the field OR an effect is currently active on the player
+
+## 12. Power-Up Rebalance
+
+- [x] 12.1 Remove Piercing Rope power-up entirely — delete from PowerUpType enum, config, PowerUpEffects, player flag, rope flag, game.py branches, and all tests
+- [x] 12.2 Make Multi-Rope permanent — change config duration from 5.0 to None (no time-based expiry, persists until replaced)
+- [x] 12.3 Make Anchor Rope permanent — stop consuming anchor_rope flag per shot in game.py; all ropes fired while effect active are anchor ropes
+- [x] 12.4 Shift unlock levels — Anchor Rope 11→9, Slow Time 13→11, Freeze 15→13 (fill gap from Piercing removal)
+- [x] 12.5 Update documentation — GLOSSARY.md, GAME_DESIGN.md, DECISIONS.md, TECHNICAL_GLOSSARY.md, tasks.md
