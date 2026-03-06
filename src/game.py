@@ -113,15 +113,11 @@ class Game:
     def can_shoot_rope(self):
         """Return True when player is allowed to create a new rope.
         
-        An anchored rope (stuck to ceiling) blocks ALL further shots —
-        the player must wait for a ball to hit it before shooting again.
-        Multi-rope does NOT apply to anchor ropes.
+        Anchored ropes stuck to the ceiling do NOT count toward the in-flight
+        limit — the player can fire new ropes while anchored ones stand as
+        barriers. Only actively-rising (non-anchored) ropes count.
         """
-        # Anchored ropes block all new shots regardless of max_ropes
-        if any(r.active and r.anchored for r in self.ropes):
-            return False
-
-        in_flight_count = len([r for r in self.ropes if r.active])
+        in_flight_count = len([r for r in self.ropes if r.active and not r.anchored])
         return in_flight_count < self.player.max_ropes
 
     def create_rope(self, x_position):
@@ -313,7 +309,16 @@ class Game:
             )
             collected_power_up = self.power_up_manager.check_collection(player_bounds)
             if collected_power_up:
-                # Apply power-up effect
+                # Update manager state; may return a replaced rope type
+                replaced_rope = self.power_up_manager.activate_effect(collected_power_up.type)
+                # If a rope mode was swapped out, remove its entity-side effects first
+                if replaced_rope is not None:
+                    PowerUpEffects.remove_effect(
+                        replaced_rope,
+                        self.player,
+                        self.ball_manager.get_all_balls()
+                    )
+                # Apply the new effect to the player/balls
                 PowerUpEffects.apply_effect(
                     collected_power_up.type,
                     self.player,
@@ -327,11 +332,14 @@ class Game:
                     collected_power_up.color
                 )
             
-            # Phase 7: Handle power-up effect expiration
-            current_effect = self.power_up_manager.get_current_effect_type()
-            if current_effect is None:
-                # Effect expired, remove it from entities
-                PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+            # Phase 7: Handle per-effect expiration (each timed effect expires independently)
+            expired_effects = self.power_up_manager.get_and_clear_expired_effects()
+            for expired_type in expired_effects:
+                PowerUpEffects.remove_effect(
+                    expired_type,
+                    self.player,
+                    self.ball_manager.get_all_balls()
+                )
             
             # Phase 5: Check win condition and trigger level complete
             if self.ball_manager.check_win_condition():

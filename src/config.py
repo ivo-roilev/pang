@@ -128,7 +128,7 @@ CONFIG = {
         "SLOW_TIME": {
             "unlock_level": 11,
             "rarity": "rare",         # 0.9% of spawns
-            "duration": 5.0,
+            "duration": 10.0,
             "spawn_weight": 0.009,
             "color": (100, 200, 255),  # Light blue
             "shape": "clock"

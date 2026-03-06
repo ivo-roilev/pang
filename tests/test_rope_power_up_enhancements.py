@@ -315,8 +315,13 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         # Effect should still be active
         self.assertTrue(self.real_game.player.anchor_rope)
     
-    def test_anchored_rope_blocks_new_shots(self):
-        """Test an anchored rope at the ceiling blocks all new shots."""
+    def test_anchored_rope_does_not_block_new_shots(self):
+        """Test an anchored rope at the ceiling does NOT block new shots.
+        
+        Anchored ropes act as static ceiling barriers — the player can fire
+        new ropes freely while they are stuck. Only non-anchored in-flight
+        ropes count toward the max_ropes limit.
+        """
         # Create an anchor rope that is stuck to the ceiling
         rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
         rope.is_anchor = True
@@ -324,9 +329,13 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope.active = True
         self.real_game.ropes = [rope]
         
-        # Even with multi-rope, player cannot shoot while rope is anchored
+        # Player should still be able to shoot — anchored rope does not count
+        self.real_game.player.max_ropes = 1
+        self.assertTrue(self.real_game.can_shoot_rope())
+        
+        # With multi-rope, player can shoot up to max_ropes more (non-anchored)
         self.real_game.player.max_ropes = 3
-        self.assertFalse(self.real_game.can_shoot_rope())
+        self.assertTrue(self.real_game.can_shoot_rope())
 
 
 if __name__ == '__main__':

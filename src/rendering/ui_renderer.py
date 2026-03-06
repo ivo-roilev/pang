@@ -18,37 +18,59 @@ class UIRenderer:
         self.show_flicker = False
         
     def render_power_up_hud(self, renderer, power_up_manager) -> None:
-        """Render the power-up HUD overlay.
+        """Render the power-up HUD overlay showing all active effects.
+        
+        Rope effects (permanent) are shown at the top with no timer bar.
+        Timed effects are shown below, each with its own progress bar.
+        Effects near expiry flicker to warn the player.
         
         Args:
             renderer: The renderer instance
             power_up_manager: The PowerUpManager instance
         """
-        current_effect = power_up_manager.get_current_effect_type()
-        if current_effect is None:
+        rope_effect = power_up_manager.get_rope_effect()
+        timed_effects = power_up_manager.get_timed_effects()
+        
+        if rope_effect is None and not timed_effects:
             return
         
-        # Get power-up configuration
-        power_up_config = CONFIG["POWER_UP_TYPES"][current_effect.value]
-        color = power_up_config["color"]
-        shape = power_up_config["shape"]
-        
-        # Check if we should show expiry warning flicker
-        if power_up_manager.should_show_expiry_warning():
+        # Update the shared flicker timer once per frame (used by expiring effects)
+        has_any_warning = any(
+            power_up_manager.should_show_expiry_warning(t) for t in timed_effects
+        )
+        if has_any_warning:
             self._update_flicker()
-            if not self.show_flicker:
-                return  # Skip rendering during flicker off
         
-        # Position for HUD (top-right corner)
         hud_x = CONFIG["FIELD_WIDTH"] - 100
         hud_y = 30
+        slot_height = 55  # Vertical spacing per icon+bar slot
         
-        # Draw power-up icon
-        self._draw_power_up_icon(renderer, hud_x, hud_y, shape, color)
+        # --- Rope effect: permanent, no timer bar ---
+        if rope_effect is not None:
+            power_up_config = CONFIG["POWER_UP_TYPES"][rope_effect.value]
+            self._draw_power_up_icon(
+                renderer, hud_x, hud_y,
+                power_up_config["shape"], power_up_config["color"]
+            )
+            hud_y += slot_height
         
-        # Draw duration timer bar
-        progress = power_up_manager.get_current_effect_progress()
-        self._draw_timer_bar(renderer, hud_x, hud_y + 30, progress)
+        # --- Timed effects: each with independent timer bar ---
+        for effect_type in timed_effects:
+            power_up_config = CONFIG["POWER_UP_TYPES"][effect_type.value]
+            color = power_up_config["color"]
+            shape = power_up_config["shape"]
+            
+            # Skip this slot during "flicker off" phase if in warning period
+            if power_up_manager.should_show_expiry_warning(effect_type) and not self.show_flicker:
+                hud_y += slot_height
+                continue
+            
+            self._draw_power_up_icon(renderer, hud_x, hud_y, shape, color)
+            
+            progress = power_up_manager.get_effect_progress(effect_type)
+            self._draw_timer_bar(renderer, hud_x, hud_y + 30, progress)
+            
+            hud_y += slot_height
     
     def render_collection_burst(self, renderer, x: float, y: float, color: tuple) -> None:
         """Render a particle burst effect when collecting a power-up.

@@ -121,15 +121,17 @@ class TestGameRestart(unittest.TestCase):
     
     def test_restart_clears_power_ups(self):
         """Test restart clears all power-ups and effects."""
-        # Set up some power-up state
-        self.game.power_up_manager.current_effect_type = Mock()
+        # Set up some power-up state using the new dual-category API
+        from entities.power_up import PowerUpType
+        self.game.power_up_manager.activate_effect(PowerUpType.SPEED_BOOST)
         self.game.player.speed_multiplier = 1.5
         
         # Call restart
         self.game.restart_game()
         
-        # Verify power-ups are cleared
-        self.assertIsNone(self.game.power_up_manager.current_effect_type)
+        # Verify power-ups are cleared (both categories)
+        self.assertIsNone(self.game.power_up_manager.get_rope_effect())
+        self.assertEqual(len(self.game.power_up_manager.get_timed_effects()), 0)
         self.assertEqual(self.game.player.speed_multiplier, 1.0)
         # Verify particles are cleared
         self.assertEqual(len(self.game.particle_system.particles), 0)

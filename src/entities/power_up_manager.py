@@ -1,25 +1,50 @@
 """
 Power-up manager that orchestrates the complete power-up lifecycle.
+
+Effect categories (Phase 7 stacking system):
+- Rope effects: MULTI_ROPE and ANCHOR_ROPE are mutually exclusive — collecting one
+  replaces the other. They are permanent (no timer) until the level ends or
+  another rope power-up is collected.
+- Timed effects: SPEED_BOOST, SHIELD, SLOW_TIME, FREEZE all stack independently.
+  Each has its own timer. Collecting the same type refreshes its timer.
+
+Multiple power-ups can exist on the field simultaneously (no one-at-a-time guard).
 """
 
 import random
 import time
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from config import CONFIG
 from entities.power_up import PowerUp, PowerUpType
 
+# Rope effects are mutually exclusive; all others are timed and stack freely.
+ROPE_EFFECT_TYPES = {PowerUpType.MULTI_ROPE, PowerUpType.ANCHOR_ROPE}
+
 
 class PowerUpManager:
-    """Manages power-up spawning, collection, effects, and expiration."""
+    """Manages power-up spawning, collection, effects, and expiration.
+    
+    State:
+        rope_effect: The currently active rope mode (MULTI_ROPE or ANCHOR_ROPE),
+                     or None. Only one rope mode can be active at a time.
+        timed_effects: Dict mapping each active timed effect type to metadata
+                       {start_time, duration}. Effects expire independently.
+    """
     
     def __init__(self):
         """Initialize the power-up manager."""
         self.power_ups: List[PowerUp] = []
-        self.current_effect_type: Optional[PowerUpType] = None
-        self.current_effect_start_time: Optional[float] = None
-        self.current_effect_duration: float = 0.0
         self.current_level = 1
+        
+        # Rope mode: MULTI_ROPE or ANCHOR_ROPE — permanent, no timer
+        self.rope_effect: Optional[PowerUpType] = None
+        
+        # Timed effects that stack independently, each with its own timer
+        self.timed_effects: Dict[PowerUpType, dict] = {}
+        
+        # Effects that expired this frame — drained by game.py to remove entity state
+        self._recently_expired: List[PowerUpType] = []
         
     def set_level(self, level: int) -> None:
         """Set the current level for unlock calculations.
@@ -30,32 +55,34 @@ class PowerUpManager:
         self.current_level = level
     
     def update(self, delta_time: float) -> None:
-        """Update all power-ups and handle expiration.
+        """Update all power-ups and handle timed-effect expiration.
+        
+        Rope effects never expire here — only timed effects are checked.
+        Expired effect types are stored in _recently_expired for game.py to drain.
         
         Args:
             delta_time: Time elapsed since last update in seconds
         """
-        # Update all power-ups
+        # Update falling/bobbing power-up entities; remove expired/collected ones
         for power_up in self.power_ups[:]:
             power_up.update(delta_time)
-            
-            # Remove expired or collected power-ups
             if power_up.is_expired() or power_up.collected:
                 if power_up in self.power_ups:
                     self.power_ups.remove(power_up)
         
-        # Check current effect expiration
-        if self.current_effect_type is not None:
-            if self.current_effect_duration > 0:
-                elapsed = time.time() - self.current_effect_start_time
-                if elapsed >= self.current_effect_duration:
-                    self.remove_current_effect()
+        # Check each timed effect for expiration
+        now = time.time()
+        for effect_type in list(self.timed_effects.keys()):
+            entry = self.timed_effects[effect_type]
+            if now - entry["start_time"] >= entry["duration"]:
+                del self.timed_effects[effect_type]
+                self._recently_expired.append(effect_type)
     
     def spawn_from_ball(self, ball_x: float, ball_y: float) -> Optional[PowerUp]:
         """Attempt to spawn a power-up from a destroyed ball.
         
-        Only one power-up is allowed at a time — either falling, on the ground,
-        or active as an effect on the player. Spawn is skipped if any exists.
+        Multiple power-ups can exist on the field simultaneously, and effects
+        can be active at the same time — no limiting guard is applied here.
         
         Args:
             ball_x: X position of the destroyed ball
@@ -64,10 +91,6 @@ class PowerUpManager:
         Returns:
             The spawned power-up if successful, None otherwise
         """
-        # Limit: only one power-up at a time (on field or active effect)
-        if len(self.power_ups) > 0 or self.current_effect_type is not None:
-            return None
-        
         # Debug override: force a specific power-up type on every ball pop
         forced_type = CONFIG.get("DEBUG_FORCE_POWER_UP")
         if forced_type is not None:
@@ -81,17 +104,20 @@ class PowerUpManager:
             if power_up_type is None:
                 return None
         
-        # Add random horizontal offset
+        # Add random horizontal offset to avoid stacking on the same spot
         offset_x = random.uniform(-CONFIG["POWER_UP_SPAWN_OFFSET"], CONFIG["POWER_UP_SPAWN_OFFSET"])
         
-        # Create and add power-up
         power_up = PowerUp(ball_x + offset_x, ball_y, power_up_type)
         self.power_ups.append(power_up)
         
         return power_up
     
     def check_collection(self, player_bounds: tuple) -> Optional[PowerUp]:
-        """Check if player collides with any power-up and handle collection.
+        """Check if the player collides with any power-up.
+        
+        Marks the power-up as collected and returns it. The caller (game.py)
+        is responsible for calling activate_effect() to update manager state,
+        and PowerUpEffects.apply_effect() to modify entity state.
         
         Args:
             player_bounds: Tuple of (x, y, width, height) for player collision bounds
@@ -105,8 +131,7 @@ class PowerUpManager:
             if power_up.collected:
                 continue
                 
-            power_up_bounds = power_up.get_collision_bounds()
-            power_up_x, power_up_y, power_up_w, power_up_h = power_up_bounds
+            power_up_x, power_up_y, power_up_w, power_up_h = power_up.get_collision_bounds()
             
             # AABB collision detection
             if (player_x < power_up_x + power_up_w and
@@ -114,68 +139,100 @@ class PowerUpManager:
                 player_y < power_up_y + power_up_h and
                 player_y + player_h > power_up_y):
                 
-                # Collect the power-up
                 power_up.collect()
-                self.activate_effect(power_up.type)
-                
                 return power_up
         
         return None
     
-    def activate_effect(self, power_up_type: PowerUpType) -> None:
-        """Activate a power-up effect.
+    def activate_effect(self, power_up_type: PowerUpType) -> Optional[PowerUpType]:
+        """Register a newly collected power-up effect.
+        
+        For rope effects: stores the new rope mode and returns whatever rope mode
+        was active before (caller should call PowerUpEffects.remove_effect on it).
+        
+        For timed effects: adds/refreshes the independent timer; returns None.
         
         Args:
-            power_up_type: The type of power-up to activate
+            power_up_type: The type of power-up that was collected
+            
+        Returns:
+            The replaced rope effect type, or None if nothing was replaced
         """
-        # Remove current effect if any (non-stacking rule)
-        if self.current_effect_type is not None:
-            self.remove_current_effect()
-        
-        # Set new effect
-        self.current_effect_type = power_up_type
-        self.current_effect_start_time = time.time()
-        
-        # Get duration from config
-        power_up_config = CONFIG["POWER_UP_TYPES"][power_up_type.value]
-        self.current_effect_duration = power_up_config["duration"] or 0.0
+        if power_up_type in ROPE_EFFECT_TYPES:
+            # Replace the current rope mode (if any) with the new one
+            replaced = self.rope_effect
+            self.rope_effect = power_up_type
+            return replaced
+        else:
+            # Timed effect — add or refresh its independent timer
+            duration = CONFIG["POWER_UP_TYPES"][power_up_type.value]["duration"]
+            if duration:
+                self.timed_effects[power_up_type] = {
+                    "start_time": time.time(),
+                    "duration": duration
+                }
+            return None
     
-    def remove_current_effect(self) -> None:
-        """Remove the current active effect."""
-        self.current_effect_type = None
-        self.current_effect_start_time = None
-        self.current_effect_duration = 0.0
-    
-    def get_current_effect_progress(self) -> float:
-        """Get the progress of the current effect as a ratio.
+    def get_and_clear_expired_effects(self) -> List[PowerUpType]:
+        """Return all effects that expired since the last call, then clear the list.
+        
+        Caller should call PowerUpEffects.remove_effect() for each returned type.
         
         Returns:
-            Progress ratio from 0.0 to 1.0, or 0.0 if no effect is active
+            List of expired effect types (may be empty)
         """
-        if self.current_effect_type is None or self.current_effect_duration <= 0:
+        expired = self._recently_expired[:]
+        self._recently_expired.clear()
+        return expired
+    
+    def get_rope_effect(self) -> Optional[PowerUpType]:
+        """Return the active rope mode, or None if no rope power-up is active."""
+        return self.rope_effect
+    
+    def get_timed_effects(self) -> Dict[PowerUpType, dict]:
+        """Return a snapshot of all active timed effects with their metadata."""
+        return dict(self.timed_effects)
+    
+    def get_effect_progress(self, effect_type: PowerUpType) -> float:
+        """Get remaining progress for a timed effect as a 0.0–1.0 ratio.
+        
+        Returns 1.0 at start (full time remaining), 0.0 when expired.
+        Returns 0.0 if the effect is not active.
+        
+        Args:
+            effect_type: The timed effect type to query
+        """
+        if effect_type not in self.timed_effects:
             return 0.0
         
-        elapsed = time.time() - self.current_effect_start_time
-        progress = min(elapsed / self.current_effect_duration, 1.0)
-        return 1.0 - progress  # Return remaining time ratio
+        entry = self.timed_effects[effect_type]
+        elapsed = time.time() - entry["start_time"]
+        remaining_ratio = 1.0 - (elapsed / entry["duration"])
+        return max(0.0, remaining_ratio)
     
-    def should_show_expiry_warning(self) -> bool:
-        """Check if current effect should show expiry warning.
+    def should_show_expiry_warning(self, effect_type: PowerUpType) -> bool:
+        """Check if the given timed effect is within its expiry warning window.
         
+        Args:
+            effect_type: The timed effect type to query
+            
         Returns:
-            True if in warning period, False otherwise
+            True if remaining time is within POWER_UP_EXPIRY_WARNING seconds
         """
-        if self.current_effect_type is None or self.current_effect_duration <= 0:
+        if effect_type not in self.timed_effects:
             return False
         
-        elapsed = time.time() - self.current_effect_start_time
-        remaining_time = self.current_effect_duration - elapsed
+        entry = self.timed_effects[effect_type]
+        elapsed = time.time() - entry["start_time"]
+        remaining_time = entry["duration"] - elapsed
         return remaining_time <= CONFIG["POWER_UP_EXPIRY_WARNING"]
     
     def clear_all_power_ups(self) -> None:
-        """Clear all power-ups and effects (for level transitions)."""
+        """Clear all power-ups and effects (used on level transitions and game restart)."""
         self.power_ups.clear()
-        self.remove_current_effect()
+        self.rope_effect = None
+        self.timed_effects.clear()
+        self._recently_expired.clear()
     
     def _roll_spawn_chance(self) -> bool:
         """Roll for power-up spawn chance based on current level.
@@ -183,7 +240,6 @@ class PowerUpManager:
         Returns:
             True if spawn should occur, False otherwise
         """
-        # Get spawn rate for current level range
         if self.current_level <= 2:
             spawn_rate = CONFIG["POWER_UP_SPAWN_RATES"]["level_1_2"]
         elif self.current_level <= 5:
@@ -201,7 +257,6 @@ class PowerUpManager:
         Returns:
             Selected power-up type, or None if no types are unlocked
         """
-        # Get unlocked power-up types for current level
         unlocked_types = []
         weights = []
         
@@ -214,21 +269,8 @@ class PowerUpManager:
         if not unlocked_types:
             return None
         
-        # Weighted random selection
         return random.choices(unlocked_types, weights=weights)[0]
     
     def get_power_ups(self) -> List[PowerUp]:
-        """Get all active power-up entities.
-        
-        Returns:
-            List of power-up entities
-        """
+        """Return a copy of all active power-up entities on the field."""
         return self.power_ups.copy()
-    
-    def get_current_effect_type(self) -> Optional[PowerUpType]:
-        """Get the currently active effect type.
-        
-        Returns:
-            Current effect type, or None if no effect is active
-        """
-        return self.current_effect_type
