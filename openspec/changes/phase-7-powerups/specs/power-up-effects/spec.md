@@ -1,15 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Multi-rope effect allows simultaneous ropes
-The multi-rope power-up SHALL allow the player to have up to 3 ropes active simultaneously for the duration of the effect (5 seconds). Each rope press fires a new rope even if others are in flight.
+The multi-rope power-up SHALL allow the player to have up to 3 ropes active simultaneously. The effect is permanent until the level ends or another power-up replaces it. Each rope press fires a new rope even if others are in flight.
 
 #### Scenario: Player fires multiple ropes with multi-rope active
 - **WHEN** multi-rope effect is active AND player presses shoot
 - **THEN** a new rope is created even if other ropes are already in flight
 - **AND** up to 3 ropes can exist simultaneously
 
-#### Scenario: Multi-rope effect expires
-- **WHEN** multi-rope effect duration reaches 0
+#### Scenario: Multi-rope effect replaced or level ends
+- **WHEN** player collects a different power-up OR the level ends
 - **THEN** any ropes currently in flight continue to completion
 - **AND** player reverts to single-rope limit for new shots
 
@@ -45,22 +45,23 @@ The shield power-up SHALL prevent the player from dying on ball collision for 5 
 ---
 
 ### Requirement: Anchor rope effect attaches to ceiling
-The anchor rope power-up SHALL cause all ropes fired while the effect is active to attach to the ceiling when they reach it, remaining as persistent vertical barriers until a ball collides with them. The effect is permanent until replaced by another power-up. The effect SHALL be implemented by setting an `is_anchor` flag on the player that the rope system checks.
+The anchor rope power-up SHALL cause the next rope fired to attach to the ceiling when it reaches it, remaining as a persistent vertical barrier until a ball collides with it. The effect is consumed per shot — only the next rope fired becomes an anchor, then the effect ends. The effect SHALL be implemented by setting an `is_anchor` flag on the player that the rope system checks and clears after one shot.
 
 #### Scenario: Anchor rope reaches ceiling and stays
 - **WHEN** anchor rope effect is active AND rope reaches the ceiling
 - **THEN** the rope remains attached to the ceiling as a vertical barrier
-- **AND** the player can immediately fire another rope (also anchor type while effect active)
+- **AND** the player can immediately fire another rope (normal type)
 
 #### Scenario: Ball hits anchored rope
 - **WHEN** a ball collides with an anchored rope
 - **THEN** the ball is destroyed (triggers splitting if applicable)
 - **AND** the anchored rope is removed
 
-#### Scenario: Anchor effect persists across multiple rope shots
-- **WHEN** anchor rope effect is active AND player fires multiple ropes
-- **THEN** all ropes fired are anchor ropes
-- **AND** the player's `is_anchor` flag remains True until effect is replaced
+#### Scenario: Anchor effect consumed after one shot
+- **WHEN** anchor rope effect is active AND player fires a rope
+- **THEN** the fired rope gets the anchor flag
+- **AND** the player’s anchor_rope flag is cleared
+- **AND** subsequent ropes are normal (no anchor) unless a new anchor power-up is collected
 
 ---
 
@@ -112,8 +113,23 @@ All time-based power-up effects SHALL display a flicker warning during the last 
 - **AND** the player can anticipate the effect ending
 
 #### Scenario: Permanent effects have no warning
-- **WHEN** a Multi-Rope or Anchor Rope effect is active (permanent, no time-based expiry)
+- **WHEN** a Multi-Rope effect is active (permanent, no time-based expiry)
 - **THEN** no flicker warning is displayed
+
+---
+
+### Requirement: All effects are cleared on level end
+When a level ends (level complete or game over), ALL active power-up effects SHALL be removed and the player SHALL return to a standard state. The player starts each new level with no active effects, default rope limit (1), normal speed, and no special flags.
+
+#### Scenario: Level complete clears all effects
+- **WHEN** the player completes a level
+- **THEN** all active power-up effects are removed from the player and balls
+- **AND** any power-up entities on the field are removed
+- **AND** the player starts the next level in a standard state
+
+#### Scenario: Game restart clears all effects
+- **WHEN** the game is restarted from game over
+- **THEN** all power-up state is fully reset
 
 ---
 
@@ -142,7 +158,7 @@ The effects module SHALL expose individual apply and remove methods per effect t
 - **AND** `apply_multi_rope(player, duration)` — sets `max_ropes` to 3 for simultaneous rope shooting
 - **AND** `apply_speed_boost(player, duration)` — increases movement speed by 50%
 - **AND** `apply_shield(player, duration)` — grants invincibility with visual aura
-- **AND** `apply_anchor_rope(player)` — sets `is_anchor` flag (permanent until replaced)
+- **AND** `apply_anchor_rope(player)` — sets `is_anchor` flag (consumed per shot)
 - **AND** `apply_slow_time(balls, duration)` — reduces ball speed to 25%
 - **AND** `apply_freeze(balls, duration)` — stops all ball movement with ice visual
 

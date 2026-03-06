@@ -111,9 +111,14 @@ class Game:
         return len(self.ropes) > 0 and any(rope.active for rope in self.ropes)
 
     def can_shoot_rope(self):
-        """Return True when player is allowed to create a new rope."""
-        active_rope_count = len([rope for rope in self.ropes if rope.active])
-        return active_rope_count < self.player.max_ropes
+        """Return True when player is allowed to create a new rope.
+        
+        Anchored ropes (stuck to ceiling) don't count toward the limit,
+        so the player can always fire a new rope after one anchors.
+        The multi-rope power-up raises the limit to 3 (permanent until replaced).
+        """
+        in_flight_count = len([r for r in self.ropes if r.active and not r.anchored])
+        return in_flight_count < self.player.max_ropes
 
     def create_rope(self, x_position):
         """
@@ -137,7 +142,9 @@ class Game:
         # Apply power-up effects to new rope
         if self.player.anchor_rope:
             new_rope.is_anchor = True
-            # Anchor effect persists - all ropes are anchor ropes until effect is replaced
+            # Anchor effect is consumed per shot — only this rope becomes an anchor
+            self.player.anchor_rope = False
+            self.power_up_manager.remove_current_effect()
         
         self.ropes.append(new_rope)
         self.rope_active = True
@@ -250,13 +257,17 @@ class Game:
             # Phase 3: Update ropes (before collision checks)
             for rope in self.ropes[:]:  # Copy list to avoid modification during iteration
                 if rope.active:
+                    # Anchored ropes are fixed at the ceiling — no position updates needed
+                    if rope.anchored:
+                        continue
+                    
                     rope.update(delta_time)
                     
                     # Remove rope immediately after it reaches the ceiling (unless it's an anchor rope)
                     if Collision.check_rope_ceiling(rope, self.field):
                         if rope.is_anchor:
-                            # Anchor rope persists at ceiling
-                            continue
+                            # Anchor rope attaches to ceiling as a persistent barrier
+                            rope.anchored = True
                         else:
                             self.remove_rope(rope)
             

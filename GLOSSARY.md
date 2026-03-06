@@ -57,19 +57,19 @@ Explosive particle effects that burst across the screen during level completion 
 Game developer term for visual polish and satisfying feedback effects. Includes particle effects, camera shake, color gradients, and other enhancements that make the game feel more alive and responsive.
 
 ### Power-Up (Phase 7)
-A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can exist at a time — either falling, sitting on the ground, or active as an effect on the player. Collecting a new one replaces the current effect. Power-ups auto-despawn after 10 seconds if not collected, flickering 5 times in the last 1.5 seconds as a visual warning before disappearing. Power-ups bob gently while falling but rest still once they land on the ground.
+A collectible item that drops from a destroyed ball, falls with gravity, and grants the player a temporary ability enhancement when collected. Only one power-up can exist at a time — either falling, sitting on the ground, or active as an effect on the player. Collecting a new one replaces the current effect. **All power-ups and effects are removed when a level ends; the player starts each new level in a standard state with no active effects.** Power-ups auto-despawn after 10 seconds if not collected, flickering 5 times in the last 1.5 seconds as a visual warning before disappearing. Power-ups bob gently while falling but rest still once they land on the ground.
 
 ### Power-Up Types (Phase 7)
 Six distinct power-up types, each unlocked at a specific level:
 - **Multi-Rope**: Shoot up to 3 ropes simultaneously (unlocked at level 3, common) — permanent until replaced
 - **Speed Boost**: 50% increased movement speed (unlocked at level 5, common)
 - **Shield**: Temporary invincibility to ball collisions (unlocked at level 7, uncommon)
-- **Anchor Rope**: Rope stays attached to the ceiling until a ball hits it (unlocked at level 9, rare) — permanent until replaced; all ropes fired while active are anchor ropes
+- **Anchor Rope**: Next rope fired stays attached to the ceiling until a ball hits it (unlocked at level 9, rare) — consumed per shot
 - **Slow Time**: All balls move at 25% speed (unlocked at level 11, rare)
 - **Freeze**: All balls stop completely for 3 seconds (unlocked at level 13, ultra-rare)
 
 ### Power-Up Duration (Phase 7)
-Most timed power-ups last 5 seconds. Exception: Freeze lasts 3 seconds. Multi-Rope and Anchor Rope are permanent (no time-based expiry) — they persist until replaced by a different power-up. During the last 1.5 seconds of timed effects, the HUD power-up indicator flickers 3 times to warn the player of impending expiration. Meanwhile, uncollected power-ups on the ground flicker 5 times before despawning.
+Most timed power-ups last 5 seconds. Exception: Freeze lasts 3 seconds. Multi-Rope is permanent (no time-based expiry) — it persists until replaced by a different power-up or the level ends. Anchor Rope is consumed per shot (the next rope fired becomes an anchor, then the effect ends). During the last 1.5 seconds of timed effects, the HUD power-up indicator flickers 3 times to warn the player of impending expiration. Meanwhile, uncollected power-ups on the ground flicker 5 times before despawning.
 
 ### Non-Stacking (Phase 7)
 The rule that only one power-up effect can be active at a time. Collecting a new power-up immediately replaces the current one. This prevents exponential complexity from combining multiple effects and creates strategic choices (keep current effect or grab a different one).

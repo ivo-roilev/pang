@@ -32,6 +32,7 @@ class Rope:
         
         # Power-up special behavior flags
         self.is_anchor = False  # Anchor rope - persists at ceiling
+        self.anchored = False   # True once an anchor rope has attached to the ceiling
     
     def update(self, delta_time):
         """

@@ -21,12 +21,12 @@ When the multi-rope power-up effect is active, the rope system SHALL allow up to
 ---
 
 ### Requirement: Anchor rope persists at ceiling as barrier
-When the anchor rope effect is active, all ropes fired SHALL attach to the ceiling upon reaching it instead of being removed. The anchored ropes remain as vertical barriers until hit by a ball. The anchor effect is permanent — it persists until replaced by another power-up.
+When the anchor rope effect is active, the next rope fired SHALL attach to the ceiling upon reaching it instead of being removed. The anchored rope remains as a vertical barrier until hit by a ball. The anchor effect is consumed per shot — only the next rope fired becomes an anchor, then the effect ends.
 
 #### Scenario: Rope anchors to ceiling
 - **WHEN** a rope with anchor flag reaches the ceiling boundary
 - **THEN** the rope remains in place as a static vertical barrier
-- **AND** the player can immediately fire a new rope (also anchor type while effect active)
+- **AND** the player can immediately fire a new rope (normal type)
 
 #### Scenario: Anchored rope destroyed by ball
 - **WHEN** a ball collides with an anchored rope

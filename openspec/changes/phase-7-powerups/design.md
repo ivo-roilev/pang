@@ -47,6 +47,12 @@ Power-ups improve abilities without changing core mechanics. The temporary natur
 - **Effect stacking (multiple simultaneous):** Exponential balance complexity — 7 effects means 127 possible combinations. Rejected for scope and balance reasons.
 - **Queue system (effects apply in order):** Added complexity with limited gameplay benefit. Players can't meaningfully plan a queue during fast gameplay.
 
+### 2b. All Effects Cleared on Level End
+
+**Decision:** When a level ends (level complete or game over), all active power-up effects are removed and any uncollected power-up entities are cleared. The player starts each new level in a standard state — default rope limit (1), normal speed, no shield, no anchor flag.
+
+**Why:** This keeps each level a self-contained challenge. Carrying effects across levels would make balancing impossible (a player with multi-rope on level 4 has a very different experience than one without). A clean slate also reinforces the excitement of discovering and collecting power-ups each level.
+
 ### 3. Effect System as Separate Module
 
 **Decision:** Create `src/entities/power_up_effects.py` as a dedicated module that applies/removes temporary modifications to player, rope, and ball systems. Effects modify entity attributes directly and restore them on expiration.
@@ -71,10 +77,10 @@ Power-ups improve abilities without changing core mechanics. The temporary natur
 
 | Type | Unlock Level | Rarity | Duration | Shape | Color | Effect |
 |------|-------------|--------|----------|-------|-------|--------|
-| Multi-Rope | 3 | Common (40%) | Permanent | Star | Orange (255,200,0) | 2–3 simultaneous ropes |
+| Multi-Rope | 3 | Common (40%) | Permanent | Star | Orange (255,200,0) | Up to 3 simultaneous ropes |
 | Speed Boost | 5 | Common (30%) | 5s | Circle | Cyan (0,255,255) | +50% movement speed |
 | Shield | 7 | Uncommon (15%) | 5s | Shield | Yellow (255,255,0) | Invincibility to balls |
-| Anchor Rope | 9 | Rare (4%) | Permanent | Anchor | Gray (128,128,128) | Rope stays at ceiling |
+| Anchor Rope | 9 | Rare (4%) | Per-shot | Anchor | Gray (128,128,128) | Next rope stays at ceiling |
 | Slow Time | 11 | Rare (0.9%) | 5s | Clock | Light Blue (100,200,255) | Balls at 25% speed |
 | Freeze | 13 | Ultra-Rare (0.1%) | 3s | Snowflake | Light Cyan (200,255,255) | Balls stop completely |
 

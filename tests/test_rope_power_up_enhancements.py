@@ -276,8 +276,8 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope = self.real_game.ropes[0]
         self.assertTrue(rope.is_anchor)
         
-        # Player flag should NOT be consumed (permanent effect)
-        self.assertTrue(self.real_game.player.anchor_rope)
+        # Player flag should be consumed (per-shot effect)
+        self.assertFalse(self.real_game.player.anchor_rope)
     
     def test_rope_creation_applies_anchor_effect(self):
         """Test rope creation applies anchor effect from player."""
@@ -294,26 +294,26 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope = self.real_game.ropes[0]
         self.assertTrue(rope.is_anchor)
         
-        # Player flag should NOT be consumed (permanent effect)
-        self.assertTrue(self.real_game.player.anchor_rope)
+        # Player flag should be consumed (per-shot effect)
+        self.assertFalse(self.real_game.player.anchor_rope)
     
-    def test_multiple_anchor_ropes_while_effect_active(self):
-        """Test multiple ropes are all anchor ropes while effect is active."""
+    def test_anchor_consumed_after_first_rope(self):
+        """Test anchor effect is consumed per shot — only first rope is anchor."""
         # Set player to have multi-rope and anchor
         self.real_game.player.max_ropes = 3
         self.real_game.player.anchor_rope = True
         
-        # Create multiple ropes
+        # First rope picks up the anchor effect
         self.real_game.create_rope(100)
+        # Second rope should be normal (effect consumed)
         self.real_game.create_rope(200)
         
-        # Both ropes should be anchor ropes
         self.assertEqual(len(self.real_game.ropes), 2)
         self.assertTrue(self.real_game.ropes[0].is_anchor)
-        self.assertTrue(self.real_game.ropes[1].is_anchor)
+        self.assertFalse(self.real_game.ropes[1].is_anchor)
         
-        # Effect should still be active
-        self.assertTrue(self.real_game.player.anchor_rope)
+        # Effect should be consumed
+        self.assertFalse(self.real_game.player.anchor_rope)
 
 
 if __name__ == '__main__':
