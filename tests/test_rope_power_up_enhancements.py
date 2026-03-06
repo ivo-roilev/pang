@@ -315,25 +315,38 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         # Effect should still be active
         self.assertTrue(self.real_game.player.anchor_rope)
     
-    def test_anchored_rope_does_not_block_new_shots(self):
-        """Test an anchored rope at the ceiling does NOT block new shots.
-        
-        Anchored ropes act as static ceiling barriers — the player can fire
-        new ropes freely while they are stuck. Only non-anchored in-flight
-        ropes count toward the max_ropes limit.
+    def test_anchored_rope_blocks_shot_in_single_rope_mode(self):
+        """Test that an anchored ceiling rope blocks further shots when max_ropes == 1.
+
+        Anchor Rope power-up does not increase max_ropes (stays at 1).  Once
+        the player's single rope reaches the ceiling and becomes anchored it
+        must still occupy the firing slot — otherwise the player could keep
+        spawning anchor ropes indefinitely.
         """
-        # Create an anchor rope that is stuck to the ceiling
         rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
         rope.is_anchor = True
-        rope.anchored = True
+        rope.anchored = True   # rope has reached the ceiling
         rope.active = True
         self.real_game.ropes = [rope]
-        
-        # Player should still be able to shoot — anchored rope does not count
+
+        # Single-rope mode (default and Anchor Rope): anchored rope blocks shot
         self.real_game.player.max_ropes = 1
-        self.assertTrue(self.real_game.can_shoot_rope())
-        
-        # With multi-rope, player can shoot up to max_ropes more (non-anchored)
+        self.assertFalse(self.real_game.can_shoot_rope())
+
+    def test_anchored_rope_does_not_block_new_shots_in_multi_rope_mode(self):
+        """Test an anchored ceiling rope does NOT block new shots in multi-rope mode.
+
+        With Multi-Rope active (max_ropes > 1) anchored ropes act as static
+        ceiling barriers — the player can fire additional rising ropes up to
+        the max_ropes limit while old anchored ones stay in place.
+        """
+        rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
+        rope.is_anchor = True
+        rope.anchored = True   # rope has reached the ceiling
+        rope.active = True
+        self.real_game.ropes = [rope]
+
+        # Multi-rope mode: anchored rope does NOT count toward the limit
         self.real_game.player.max_ropes = 3
         self.assertTrue(self.real_game.can_shoot_rope())
 

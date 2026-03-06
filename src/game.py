@@ -112,12 +112,24 @@ class Game:
 
     def can_shoot_rope(self):
         """Return True when player is allowed to create a new rope.
-        
-        Anchored ropes stuck to the ceiling do NOT count toward the in-flight
-        limit — the player can fire new ropes while anchored ones stand as
-        barriers. Only actively-rising (non-anchored) ropes count.
+
+        Anchored ropes (stuck to the ceiling) are treated differently depending
+        on the player's rope limit:
+
+        - max_ropes == 1 (default / Anchor Rope power-up): ALL active ropes
+          block further shots. An anchor rope that has reached the ceiling still
+          occupies the single slot — the player must wait for a ball to hit it.
+
+        - max_ropes > 1 (Multi-Rope power-up active): anchored ropes do NOT
+          count toward the limit. They stand as static ceiling barriers while
+          the player can fire additional rising ropes up to the max.
         """
-        in_flight_count = len([r for r in self.ropes if r.active and not r.anchored])
+        if self.player.max_ropes > 1:
+            # Multi-rope: only count rising (non-anchored) ropes
+            in_flight_count = len([r for r in self.ropes if r.active and not r.anchored])
+        else:
+            # Single-rope: all active ropes (including ceiling-anchored) block
+            in_flight_count = len([r for r in self.ropes if r.active])
         return in_flight_count < self.player.max_ropes
 
     def create_rope(self, x_position):
