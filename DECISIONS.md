@@ -389,3 +389,7 @@ src/main.py
   - **Multi-Rope permanent:** Duration changed from 5.0s to None (no time-based expiry). Effect persists until replaced by collecting a different power-up.
   - **Anchor Rope permanent:** Was already duration=None but flag was consumed per shot (one-use). Now the anchor_rope flag persists — every rope fired while the effect is active is an anchor rope, until replaced by another power-up.
   - **Unlock levels shifted:** Anchor Rope 11→9, Slow Time 13→11, Freeze 15→13 to fill the gap left by Piercing Rope removal.
+- **2026-03-06 (game restart system):** Added in-game restart from game over state
+  - **Restart mechanic:** Press any key 3 times within 2 seconds during game over to restart (prevents accidental restarts)
+  - **Full state reset:** `restart_game()` resets level manager, balls, power-ups, player position/state, ropes, camera shake, particles, and returns to initial welcome screen
+  - **Game over update loop:** New `update_game_over()` method tracks key press count with a 2-second rolling timeout window

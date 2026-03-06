@@ -288,11 +288,12 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 
 ### Game Over
 **Definition:** Terminal game state entered when player touches ball hazard.  
-**Context:** Stops all physics updates and input processing.  
+**Context:** Stops all physics updates and input processing. Player can restart by pressing any key 3 times within 2 seconds.  
 **Triggered By:** `Collision.check_player_ball_collision()` returns true  
+**Restart:** `update_game_over()` tracks key presses with a 2-second timeout; after 3 presses, calls `restart_game()` which resets all game state (level, balls, player, power-ups, ropes, visual effects) and returns to initial welcome.  
 **Visual Feedback:** "GAME OVER" text displayed; game loop continues rendering but not updating  
 **Synonyms:** Lose state, End state, Defeat  
-**Example:** "Player touched ball → game over triggered → GAME OVER text displayed."  
+**Example:** "Player touched ball → game over triggered → GAME OVER text displayed → press any key 3× to restart."  
 **Related Terms:** [[Playing]], [[State Machine]], [[Hazard]]
 
 ### Playing
@@ -305,7 +306,7 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 
 ### State Machine
 **Definition:** System managing which game state is active and transitions between states.  
-**Context:** Controls game behavior: PLAYING → (collision) → GAME_OVER, PLAYING → (win) → LEVEL_WIN.  
+**Context:** Controls game behavior: PLAYING → (collision) → GAME_OVER → (3 key presses) → INITIAL_WELCOME, PLAYING → (win) → LEVEL_WIN.  
 **Synonyms:** State system, FSM (Finite State Machine)  
 **Example:** "State machine transitions to GAME_OVER when player collides with ball."  
 **Related Terms:** [[Playing]], [[Game Over]], [[Level Win]]

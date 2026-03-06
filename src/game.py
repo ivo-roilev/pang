@@ -53,6 +53,10 @@ class Game:
         self.show_debug_overlay = False
         self._frame_times = []  # Rolling window of recent frame times
         self._max_frame_samples = 60  # Track last 60 frames for average
+        
+        # Game restart tracking
+        self._restart_key_count = 0
+        self._restart_last_key_time = 0
 
     def init(self):
         """Initialize game systems."""
@@ -325,6 +329,10 @@ class Game:
         elif self.state == "level_complete_pause":
             # Phase 5: Update level complete pause
             self.update_level_complete_pause(delta_time)
+        
+        elif self.state == "game_over":
+            # Handle game over state and restart functionality
+            self.update_game_over()
 
     def render(self):
         """Render game state."""
@@ -518,6 +526,77 @@ class Game:
         
         # Phase 7: Remove all active power-up effects from entities
         PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+    
+    def update_game_over(self):
+        """Update game over state and handle restart input."""
+        current_time = time.time()
+        
+        # Check for key press
+        if self.input_handler.is_any_key_pressed():
+            # Reset counter if too much time has passed (2 seconds timeout)
+            if current_time - self._restart_last_key_time > 2.0:
+                self._restart_key_count = 0
+            
+            self._restart_key_count += 1
+            self._restart_last_key_time = current_time
+            
+            # Check if 3 keys have been pressed
+            if self._restart_key_count >= 3:
+                self.restart_game()
+        else:
+            # Reset counter if timeout expires
+            if current_time - self._restart_last_key_time > 2.0:
+                self._restart_key_count = 0
+    
+    def restart_game(self):
+        """Completely restart the game to initial state."""
+        # Reset level manager to level 1
+        self.level_manager.reset()
+        
+        # Clear all balls and create level 1 balls
+        self.ball_manager.clear_all()
+        self.level_manager.create_balls_for_level(
+            level=1,
+            ball_manager=self.ball_manager
+        )
+        
+        # Clear all power-ups and effects
+        self.power_up_manager.clear_all_power_ups()
+        PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+        
+        # Reset power-up manager to level 1
+        self.power_up_manager.set_level(1)
+        
+        # Reset player position and state
+        self.player.position["x"] = CONFIG["FIELD_WIDTH"] // 2 - CONFIG["PLAYER_WIDTH"] // 2
+        self.player.position["y"] = self.field.get_ground_y() - CONFIG["PLAYER_HEIGHT"]
+        self.player.velocity["x"] = 0
+        self.player.velocity["y"] = 0
+        
+        # Reset player power-up states
+        self.player.speed_multiplier = 1.0
+        self.player.is_invincible = False
+        self.player.max_ropes = 1
+        self.player.anchor_rope = False
+        
+        # Clear all ropes
+        self.ropes.clear()
+        self.rope_active = False
+        
+        # Reset visual effects
+        self.camera._shake_intensity = 0.0
+        self.camera._shake_duration = 0.0
+        self.camera._shake_elapsed = 0.0
+        self.camera._current_offset_x = 0.0
+        self.camera._current_offset_y = 0.0
+        self.particle_system.particles.clear()
+        
+        # Reset restart tracking
+        self._restart_key_count = 0
+        self._restart_last_key_time = 0
+        
+        # Return to initial welcome state
+        self.start_initial_welcome()
     
     def render_initial_welcome(self):
         """Render the initial welcome message."""

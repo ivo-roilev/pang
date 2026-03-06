@@ -96,3 +96,9 @@
 - [x] 12.3 Make Anchor Rope permanent — stop consuming anchor_rope flag per shot in game.py; all ropes fired while effect active are anchor ropes
 - [x] 12.4 Shift unlock levels — Anchor Rope 11→9, Slow Time 13→11, Freeze 15→13 (fill gap from Piercing removal)
 - [x] 12.5 Update documentation — GLOSSARY.md, GAME_DESIGN.md, DECISIONS.md, TECHNICAL_GLOSSARY.md, tasks.md
+
+## 13. Game Restart System
+
+- [x] 13.1 Add game restart from game over — `update_game_over()` tracks 3 key presses within 2-second timeout window, calls `restart_game()` on trigger
+- [x] 13.2 Implement full state reset — `restart_game()` resets level manager, balls, power-ups, player position/state, ropes, camera, particles, and returns to initial welcome
+- [x] 13.3 Wire game over update into main loop — `update()` dispatches to `update_game_over()` when state is "game_over"

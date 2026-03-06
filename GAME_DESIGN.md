@@ -44,7 +44,7 @@ Spawn chance increases with level (15% → 30%), and rarity tiers control type d
 - Single ball with gravity
 - Ball bounces off walls/ceiling
 - Player dies on ball contact
-- "Game Over" state
+- "Game Over" state with restart (press any key 3× to restart)
 
 **Not included:** Ball splitting, ropes, levels
 

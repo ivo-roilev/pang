@@ -30,7 +30,7 @@ When the ball hits a wall or the ground, it bounces back in the opposite directi
 Anything in the game that ends your progress. In Phase 2, the ball is the hazard. In other phases, there will be more hazards (ropes, obstacles, etc.).
 
 ### Game Over
-The state when the player loses because they touched a hazard. Game stops updating but you can see the final position.
+The state when the player loses because they touched a hazard. Game stops updating but you can see the final position. Press any key 3 times within 2 seconds to restart the game from the beginning.
 
 ### Collision
 When two things touch. If the player touches the ball, that's a collision that causes game over.
