@@ -29,6 +29,10 @@ class Rope:
         self.position = {"x": x, "y": ground_y}  # Anchor point (ground level)
         self.extent = initial_extent  # Length of rope extending upward from anchor
         self.active = True  # Whether rope is currently active
+        
+        # Power-up special behavior flags
+        self.is_piercing = False  # Piercing rope - passes through balls
+        self.is_anchor = False  # Anchor rope - persists at ceiling
     
     def update(self, delta_time):
         """
@@ -51,13 +55,21 @@ class Rope:
         Render the rope as a vertical line extending upward from base position.
         
         The rope is drawn from (position.x, position.y) upward to
-        (position.x, position.y - extent).
+        (position.x, position.y - extent). Special rope types have different colors.
         
         Args:
             renderer: Renderer instance to draw with
         """
         if not self.active:
             return
+        
+        # Determine rope color based on special type
+        if self.is_piercing:
+            color = "magenta"
+        elif self.is_anchor:
+            color = "gray"
+        else:
+            color = CONFIG["ROPE_COLOR"]
         
         # Draw rope as a vertical line from base upward
         # Start point: player center horizontal, player top vertical
@@ -69,7 +81,7 @@ class Rope:
         
         renderer.draw_line(
             start_x, start_y, end_x, end_y,
-            CONFIG["ROPE_COLOR"],
+            color,
             width=3
         )
     

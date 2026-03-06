@@ -33,6 +33,12 @@ class Ball:
         }
         self.size_level = size_level
         self.radius = self._calculate_radius()
+        
+        # Power-up state attributes
+        self.speed_multiplier = 1.0
+        self.frozen = False
+        self.stored_velocity_x = 0  # For freeze effect
+        self.stored_velocity_y = 0  # For freeze effect
     
     def _calculate_radius(self):
         """
@@ -56,18 +62,48 @@ class Ball:
         Args:
             delta_time: Time elapsed since last frame (seconds)
         """
-        # Update position from velocity
-        self.position["x"] += self.velocity["x"] * delta_time
-        self.position["y"] += self.velocity["y"] * delta_time
+        # Don't update position if frozen
+        if self.frozen:
+            return
+        
+        # Apply speed multiplier to velocity
+        effective_velocity_x = self.velocity["x"] * self.speed_multiplier
+        effective_velocity_y = self.velocity["y"] * self.speed_multiplier
+        
+        # Update position from effective velocity
+        self.position["x"] += effective_velocity_x * delta_time
+        self.position["y"] += effective_velocity_y * delta_time
     
     def render(self, renderer):
         """
-        Render the ball as a colored circle based on size level.
+        Render the ball as a colored circle based on size level with power-up effects.
         
         Args:
             renderer: Renderer instance to draw with
         """
         color = self.get_color()
+        
+        # Apply visual effects based on ball state
+        if self.frozen:
+            # Draw ice crystal overlay for frozen balls
+            renderer.draw_circle(
+                self.position["x"],
+                self.position["y"],
+                self.radius + 3,  # Slightly larger for ice effect
+                (200, 255, 255),  # Light cyan ice color
+                width=2
+            )
+        elif self.speed_multiplier < 1.0:
+            # Draw slow-motion visual tint (darker blue)
+            renderer.draw_circle(
+                self.position["x"],
+                self.position["y"],
+                self.radius,
+                (100, 100, 255),  # Dark blue tint
+                width=1
+            )
+        
+        # Draw main ball
         renderer.draw_circle(
             self.position["x"],
             self.position["y"],

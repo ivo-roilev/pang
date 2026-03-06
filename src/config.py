@@ -90,4 +90,77 @@ CONFIG = {
     "CONFETTI_LIFETIME": 1.5,   # Much shorter lifetime for quick disappearance
     "CONFETTI_RADIUS": 3,       # Smaller particles for firework-like sparkle
     "CONFETTI_GRAVITY": 150,     # Stronger gravity to bring them down faster
+    
+    # Phase 7 - Power-Up System
+    "POWER_UP_TYPES": {
+        "MULTI_ROPE": {
+            "unlock_level": 3,
+            "rarity": "common",       # 40% of spawns
+            "duration": 5.0,
+            "spawn_weight": 0.40,
+            "color": (255, 200, 0),    # Orange
+            "shape": "star"
+        },
+        "SPEED_BOOST": {
+            "unlock_level": 5,
+            "rarity": "common",       # 30% of spawns
+            "duration": 5.0,
+            "spawn_weight": 0.30,
+            "color": (0, 255, 255),    # Cyan
+            "shape": "circle"
+        },
+        "SHIELD": {
+            "unlock_level": 7,
+            "rarity": "uncommon",     # 15% of spawns
+            "duration": 5.0,
+            "spawn_weight": 0.15,
+            "color": (255, 255, 0),    # Yellow
+            "shape": "shield"
+        },
+        "PIERCING_ROPE": {
+            "unlock_level": 9,
+            "rarity": "uncommon",     # 10% of spawns
+            "duration": None,          # Until ceiling reached
+            "spawn_weight": 0.10,
+            "color": (255, 0, 255),    # Magenta
+            "shape": "triangle"
+        },
+        "ANCHOR_ROPE": {
+            "unlock_level": 11,
+            "rarity": "rare",         # 4% of spawns
+            "duration": None,          # Until ball hit
+            "spawn_weight": 0.04,
+            "color": (128, 128, 128),  # Gray
+            "shape": "anchor"
+        },
+        "SLOW_TIME": {
+            "unlock_level": 13,
+            "rarity": "rare",         # 0.9% of spawns
+            "duration": 5.0,
+            "spawn_weight": 0.009,
+            "color": (100, 200, 255),  # Light blue
+            "shape": "clock"
+        },
+        "FREEZE": {
+            "unlock_level": 15,
+            "rarity": "ultra_rare",   # 0.1% of spawns
+            "duration": 3.0,
+            "spawn_weight": 0.001,
+            "color": (200, 255, 255),  # Light cyan
+            "shape": "snowflake"
+        }
+    },
+    "POWER_UP_SPAWN_RATES": {
+        "level_1_2": 0.15,    # 15% chance per ball destroyed
+        "level_3_5": 0.20,    # 20% chance
+        "level_6_8": 0.25,    # 25% chance
+        "level_9_plus": 0.30  # 30% chance
+    },
+    "POWER_UP_LIFETIME": 10.0,      # seconds before auto-despawn
+    "POWER_UP_SIZE": 20,             # 20x20px collectible icons
+    "POWER_UP_GRAVITY": 200,         # pixels/s² fall acceleration
+    "POWER_UP_BOB_AMPLITUDE": 3,     # pixels of sinusoidal oscillation
+    "POWER_UP_BOB_FREQUENCY": 2.0,   # oscillations per second
+    "POWER_UP_SPAWN_OFFSET": 10,     # ±px random horizontal offset from ball position
+    "POWER_UP_EXPIRY_WARNING": 1.5,  # seconds before expiration to start flicker
 }

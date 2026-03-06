@@ -1,0 +1,222 @@
+"""
+UI renderer for power-up HUD overlay and visual feedback.
+"""
+
+import math
+import time
+from typing import Optional
+
+from src.config import CONFIG
+from src.entities.power_up import PowerUpType
+
+
+class UIRenderer:
+    """Renders power-up UI elements and visual feedback."""
+    
+    def __init__(self):
+        """Initialize the UI renderer."""
+        self.flicker_timer = 0.0
+        self.flicker_interval = 0.2  # Flicker every 0.2 seconds
+        self.show_flicker = False
+        
+    def render_power_up_hud(self, renderer, power_up_manager) -> None:
+        """Render the power-up HUD overlay.
+        
+        Args:
+            renderer: The renderer instance
+            power_up_manager: The PowerUpManager instance
+        """
+        current_effect = power_up_manager.get_current_effect_type()
+        if current_effect is None:
+            return
+        
+        # Get power-up configuration
+        power_up_config = CONFIG["POWER_UP_TYPES"][current_effect.value]
+        color = power_up_config["color"]
+        shape = power_up_config["shape"]
+        
+        # Check if we should show expiry warning flicker
+        if power_up_manager.should_show_expiry_warning():
+            self._update_flicker()
+            if not self.show_flicker:
+                return  # Skip rendering during flicker off
+        
+        # Position for HUD (top-right corner)
+        hud_x = CONFIG["FIELD_WIDTH"] - 100
+        hud_y = 30
+        
+        # Draw power-up icon
+        self._draw_power_up_icon(renderer, hud_x, hud_y, shape, color)
+        
+        # Draw duration timer bar
+        progress = power_up_manager.get_current_effect_progress()
+        self._draw_timer_bar(renderer, hud_x, hud_y + 30, progress)
+    
+    def render_collection_burst(self, renderer, x: float, y: float, color: tuple) -> None:
+        """Render a particle burst effect when collecting a power-up.
+        
+        Args:
+            renderer: The renderer instance
+            x: X position of the collection
+            y: Y position of the collection
+            color: Color of the collected power-up
+        """
+        # Create a simple burst effect with lines radiating outward
+        num_lines = 12
+        line_length = 20
+        
+        for i in range(num_lines):
+            angle = (2 * math.pi * i) / num_lines
+            end_x = x + line_length * math.cos(angle)
+            end_y = y + line_length * math.sin(angle)
+            
+            renderer.draw_line(x, y, end_x, end_y, color, width=2)
+    
+    def _draw_power_up_icon(self, renderer, x: float, y: float, shape: str, color: tuple) -> None:
+        """Draw a power-up icon at the specified position.
+        
+        Args:
+            renderer: The renderer instance
+            x: X position
+            y: Y position
+            shape: Shape type
+            color: Color tuple
+        """
+        size = 20  # Icon size
+        
+        if shape == "circle":
+            renderer.draw_circle(x, y, size // 2, color)
+        elif shape == "star":
+            self._draw_star(renderer, x, y, size // 2, color)
+        elif shape == "shield":
+            self._draw_shield(renderer, x, y, size, color)
+        elif shape == "triangle":
+            self._draw_triangle(renderer, x, y, size, color)
+        elif shape == "anchor":
+            self._draw_anchor(renderer, x, y, size, color)
+        elif shape == "clock":
+            self._draw_clock(renderer, x, y, size // 2, color)
+        elif shape == "snowflake":
+            self._draw_snowflake(renderer, x, y, size // 2, color)
+        else:
+            # Default to circle
+            renderer.draw_circle(x, y, size // 2, color)
+    
+    def _draw_timer_bar(self, renderer, x: float, y: float, progress: float) -> None:
+        """Draw a horizontal timer bar showing remaining duration.
+        
+        Args:
+            renderer: The renderer instance
+            x: X position
+            y: Y position
+            progress: Progress ratio (0.0 to 1.0, where 1.0 is full duration)
+        """
+        bar_width = 60
+        bar_height = 6
+        
+        # Draw background (dark gray)
+        renderer.draw_rect(x - bar_width // 2, y - bar_height // 2, bar_width, bar_height, (64, 64, 64))
+        
+        # Draw progress bar (green to yellow to red based on remaining time)
+        if progress > 0.5:
+            bar_color = (0, 255, 0)  # Green
+        elif progress > 0.25:
+            bar_color = (255, 255, 0)  # Yellow
+        else:
+            bar_color = (255, 0, 0)  # Red
+        
+        filled_width = int(bar_width * progress)
+        if filled_width > 0:
+            renderer.draw_rect(
+                x - bar_width // 2, 
+                y - bar_height // 2, 
+                filled_width, 
+                bar_height, 
+                bar_color
+            )
+    
+    def _draw_star(self, renderer, x: float, y: float, radius: float, color: tuple) -> None:
+        """Draw a star shape."""
+        points = []
+        for i in range(10):
+            angle = math.pi * i / 5
+            if i % 2 == 0:
+                r = radius
+            else:
+                r = radius * 0.5
+            px = x + r * math.cos(angle - math.pi / 2)
+            py = y + r * math.sin(angle - math.pi / 2)
+            points.append((px, py))
+        renderer.draw_polygon(points, color)
+    
+    def _draw_shield(self, renderer, x: float, y: float, size: float, color: tuple) -> None:
+        """Draw a shield shape."""
+        half_size = size // 2
+        points = [
+            (x - half_size, y - half_size),
+            (x + half_size, y - half_size),
+            (x + half_size, y),
+            (x, y + half_size),
+            (x - half_size, y)
+        ]
+        renderer.draw_polygon(points, color)
+    
+    def _draw_triangle(self, renderer, x: float, y: float, size: float, color: tuple) -> None:
+        """Draw a triangle shape."""
+        half_size = size // 2
+        points = [
+            (x, y - half_size),
+            (x + half_size, y + half_size),
+            (x - half_size, y + half_size)
+        ]
+        renderer.draw_polygon(points, color)
+    
+    def _draw_anchor(self, renderer, x: float, y: float, size: float, color: tuple) -> None:
+        """Draw an anchor shape."""
+        # Simple anchor representation - vertical line with crossbars
+        half_size = size // 2
+        # Vertical bar
+        renderer.draw_line(x - 2, y - half_size, x - 2, y + half_size, color)
+        renderer.draw_line(x + 2, y - half_size, x + 2, y + half_size, color)
+        # Top crossbar
+        renderer.draw_line(x - half_size, y - half_size, x + half_size, y - half_size, color)
+        # Bottom crossbar
+        renderer.draw_line(x - half_size // 2, y, x + half_size // 2, y, color)
+    
+    def _draw_clock(self, renderer, x: float, y: float, radius: float, color: tuple) -> None:
+        """Draw a clock shape."""
+        # Circle outline
+        renderer.draw_circle(x, y, radius, color, width=2)
+        # Hour hand
+        hour_x = x + radius * 0.5 * math.cos(-math.pi / 3)
+        hour_y = y + radius * 0.5 * math.sin(-math.pi / 3)
+        renderer.draw_line(x, y, hour_x, hour_y, color)
+        # Minute hand
+        minute_x = x + radius * 0.8 * math.cos(math.pi / 6)
+        minute_y = y + radius * 0.8 * math.sin(math.pi / 6)
+        renderer.draw_line(x, y, minute_x, minute_y, color)
+    
+    def _draw_snowflake(self, renderer, x: float, y: float, radius: float, color: tuple) -> None:
+        """Draw a snowflake shape."""
+        # Draw 6 lines in a star pattern
+        for i in range(6):
+            angle = math.pi * i / 3
+            end_x = x + radius * math.cos(angle)
+            end_y = y + radius * math.sin(angle)
+            renderer.draw_line(x, y, end_x, end_y, color)
+            # Add small crossbars on each line
+            mid_x = x + radius * 0.6 * math.cos(angle)
+            mid_y = y + radius * 0.6 * math.sin(angle)
+            cross_angle = angle + math.pi / 2
+            cross1_x = mid_x + radius * 0.2 * math.cos(cross_angle)
+            cross1_y = mid_y + radius * 0.2 * math.sin(cross_angle)
+            cross2_x = mid_x - radius * 0.2 * math.cos(cross_angle)
+            cross2_y = mid_y - radius * 0.2 * math.sin(cross_angle)
+            renderer.draw_line(cross1_x, cross1_y, cross2_x, cross2_y, color)
+    
+    def _update_flicker(self) -> None:
+        """Update the flicker state for expiry warning."""
+        current_time = time.time()
+        if current_time - self.flicker_timer >= self.flicker_interval:
+            self.flicker_timer = current_time
+            self.show_flicker = not self.show_flicker

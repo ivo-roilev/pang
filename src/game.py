@@ -16,6 +16,9 @@ from entities.level_manager import LevelManager
 from physics.collision import Collision
 from rendering.camera import Camera
 from rendering.particle_system import ParticleSystem
+from rendering.ui_renderer import UIRenderer
+from entities.power_up_manager import PowerUpManager
+from entities.power_up_effects import PowerUpEffects
 from config import CONFIG
 
 
@@ -30,7 +33,8 @@ class Game:
         self.player = None
         self.ball_manager = None  # Phase 4: BallManager for multiple balls
         self.level_manager = None  # Phase 5: LevelManager for level progression
-        self.rope = None  # Phase 3: Rope entity
+        self.rope = None  # Phase 3: Rope entity (legacy, replaced by ropes list)
+        self.ropes = []  # Phase 7: List of active ropes for multi-rope support
         self.rope_active = False  # Phase 3: Track whether rope is currently active
         self.state = "initial_welcome"  # Phase 5: Start with welcome screen
         self.last_time = 0
@@ -83,51 +87,74 @@ class Game:
         self.camera = Camera()
         self.particle_system = ParticleSystem(max_particles=CONFIG["MAX_PARTICLES"])
         
+        # Phase 7: Initialize power-up systems
+        self.power_up_manager = PowerUpManager()
+        self.ui_renderer = UIRenderer()
+        
         # Start with initial welcome screen
         self.start_initial_welcome()
 
     def is_rope_active(self):
         """
-        Check whether a rope is currently active in the game.
+        Check whether any rope is currently active in the game.
 
         Returns:
-            bool: True when exactly one active rope exists, False otherwise
+            bool: True when at least one active rope exists, False otherwise
         """
-        return self.rope_active and self.rope is not None and self.rope.active
+        return len(self.ropes) > 0 and any(rope.active for rope in self.ropes)
 
     def can_shoot_rope(self):
         """Return True when player is allowed to create a new rope."""
-        return not self.is_rope_active()
+        active_rope_count = len([rope for rope in self.ropes if rope.active])
+        return active_rope_count < self.player.max_ropes
 
     def create_rope(self, x_position):
         """
-        Create a rope if no rope is currently active.
+        Create a rope if player hasn't reached their rope limit.
 
         Args:
             x_position: Rope anchor x-position (typically player center)
 
         Returns:
-            bool: True if rope was created, False if blocked by active rope state
+            bool: True if rope was created, False if blocked by rope limit
         """
         if not self.can_shoot_rope():
             return False
 
-        self.rope = Rope(
+        new_rope = Rope(
             x=x_position,
             ground_y=self.field.get_ground_y(),
             initial_extent=CONFIG["PLAYER_HEIGHT"]
         )
+        
+        # Apply power-up effects to new rope
+        if self.player.piercing_rope:
+            new_rope.is_piercing = True
+            self.player.piercing_rope = False  # Consume piercing effect
+        elif self.player.anchor_rope:
+            new_rope.is_anchor = True
+            self.player.anchor_rope = False  # Consume anchor effect
+        
+        self.ropes.append(new_rope)
         self.rope_active = True
         return True
 
-    def remove_rope(self):
-        """Remove the active rope and reset state so player can shoot again."""
-        if self.rope is not None:
-            self.rope.deactivate()
-        self.rope = None
-        self.rope_active = False
+    def remove_rope(self, rope=None):
+        """Remove a specific rope or all ropes."""
+        if rope is not None:
+            rope.deactivate()
+            if rope in self.ropes:
+                self.ropes.remove(rope)
+        else:
+            # Remove all ropes
+            for rope in self.ropes:
+                rope.deactivate()
+            self.ropes.clear()
+        
+        # Update rope_active state
+        self.rope_active = self.is_rope_active()
 
-    def handle_rope_ball_collision_with_ball(self, hit_ball):
+    def handle_rope_ball_collision_with_ball(self, hit_ball, rope):
         """Handle rope-ball collision by splitting the specific ball."""
         # Phase 6: Spawn particle burst at ball position with its color
         ball_color = hit_ball.get_color()
@@ -143,11 +170,22 @@ class Game:
             gravity=CONFIG["POP_PARTICLE_GRAVITY"]
         )
         
-        # Split the ball through BallManager
-        self.ball_manager.split_ball(hit_ball)
+        # Phase 7: Attempt to spawn power-up from destroyed ball
+        self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
         
-        # Always remove the rope after collision
-        self.remove_rope()
+        # Handle special rope behaviors
+        if rope.is_piercing:
+            # Piercing rope destroys ball but keeps rope alive
+            self.ball_manager.split_ball(hit_ball)
+            # Don't remove piercing rope - it continues upward
+        elif rope.is_anchor:
+            # Anchor rope persists at ceiling until ball collision
+            self.ball_manager.split_ball(hit_ball)
+            self.remove_rope(rope)  # Remove anchor rope after ball hit
+        else:
+            # Normal rope behavior - remove after collision
+            self.ball_manager.split_ball(hit_ball)
+            self.remove_rope(rope)
 
     def shoot(self):
         """
@@ -191,6 +229,9 @@ class Game:
         self.camera.update(delta_time)
         self.particle_system.update(delta_time)
         
+        # Phase 7: Update power-up manager
+        self.power_up_manager.update(delta_time)
+        
         # Update input handler for all states (needed for skip input during countdowns)
         self.input_handler.update()
         
@@ -206,13 +247,18 @@ class Game:
             self.player.update(delta_time, self.input_handler)
             Collision.check_player_boundaries(self.player, self.field)
             
-            # Phase 3: Update rope (before collision checks)
-            if self.is_rope_active():
-                self.rope.update(delta_time)
-
-                # Remove rope immediately after it reaches the ceiling.
-                if Collision.check_rope_ceiling(self.rope, self.field):
-                    self.remove_rope()
+            # Phase 3: Update ropes (before collision checks)
+            for rope in self.ropes[:]:  # Copy list to avoid modification during iteration
+                if rope.active:
+                    rope.update(delta_time)
+                    
+                    # Remove rope immediately after it reaches the ceiling (unless it's an anchor rope)
+                    if Collision.check_rope_ceiling(rope, self.field):
+                        if rope.is_anchor:
+                            # Anchor rope persists at ceiling
+                            continue
+                        else:
+                            self.remove_rope(rope)
             
             # Update all balls through BallManager
             self.ball_manager.update_all(delta_time)
@@ -223,18 +269,50 @@ class Game:
                 Collision.check_ball_boundaries(ball, self.field)
 
             # Check for rope-ball collisions with splitting
-            if self.is_rope_active():
-                hit_ball = Collision.check_rope_ball_splitting_collision(self.rope, self.ball_manager)
-                if hit_ball:
-                    self.handle_rope_ball_collision_with_ball(hit_ball)
+            for rope in self.ropes[:]:  # Copy list to avoid modification during iteration
+                if rope.active:
+                    hit_ball = Collision.check_rope_ball_splitting_collision(rope, self.ball_manager)
+                    if hit_ball:
+                        self.handle_rope_ball_collision_with_ball(hit_ball, rope)
             
             # Check for player-ball collisions (game over condition - loss)
             for ball in self.ball_manager.get_all_balls():
                 if Collision.check_player_ball_collision(self.player, ball):
-                    # Phase 6: Trigger camera shake before game over
-                    self.camera.start_shake(CONFIG["SHAKE_INTENSITY"], CONFIG["SHAKE_DURATION"])
-                    self.state = "game_over"
-                    break
+                    # Skip game over if player has shield power-up
+                    if not self.player.is_invincible:
+                        # Phase 6: Trigger camera shake before game over
+                        self.camera.start_shake(CONFIG["SHAKE_INTENSITY"], CONFIG["SHAKE_DURATION"])
+                        self.state = "game_over"
+                        break
+            
+            # Phase 7: Check for power-up collection
+            player_bounds = (
+                self.player.position["x"],
+                self.player.position["y"],
+                self.player.dimensions["width"],
+                self.player.dimensions["height"]
+            )
+            collected_power_up = self.power_up_manager.check_collection(player_bounds)
+            if collected_power_up:
+                # Apply power-up effect
+                PowerUpEffects.apply_effect(
+                    collected_power_up.type,
+                    self.player,
+                    self.ball_manager.get_all_balls()
+                )
+                # Render collection burst effect
+                self.ui_renderer.render_collection_burst(
+                    self.renderer,
+                    collected_power_up.x,
+                    collected_power_up.y,
+                    collected_power_up.color
+                )
+            
+            # Phase 7: Handle power-up effect expiration
+            current_effect = self.power_up_manager.get_current_effect_type()
+            if current_effect is None:
+                # Effect expired, remove it from entities
+                PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
             
             # Phase 5: Check win condition and trigger level complete
             if self.ball_manager.check_win_condition():
@@ -264,9 +342,14 @@ class Game:
         # Render all balls through BallManager
         self.ball_manager.render_all(self.renderer)
         
-        # Phase 3: Render rope before player so player can occlude it while overlapping.
-        if self.is_rope_active():
-            self.rope.render(self.renderer)
+        # Phase 7: Render power-up entities
+        for power_up in self.power_up_manager.get_power_ups():
+            power_up.render(self.renderer)
+        
+        # Phase 3: Render ropes before player so player can occlude them while overlapping.
+        for rope in self.ropes:
+            if rope.active:
+                rope.render(self.renderer)
 
         # Render player after rope so player appears on top.
         self.player.render(self.renderer)
@@ -276,6 +359,9 @@ class Game:
         
         # Phase 6: Render particles (not affected by camera shake)
         self.particle_system.render(self.renderer)
+        
+        # Phase 7: Render power-up UI overlay
+        self.ui_renderer.render_power_up_hud(self.renderer, self.power_up_manager)
         
         # Phase 5: Render state-specific overlays
         if self.state == "initial_welcome":
@@ -427,6 +513,15 @@ class Game:
             level=self.level_manager.get_current_level(),
             ball_manager=self.ball_manager
         )
+        
+        # Phase 7: Clear power-ups and effects on level change
+        self.power_up_manager.clear_all_power_ups()
+        
+        # Phase 7: Update power-up manager with current level
+        self.power_up_manager.set_level(self.level_manager.get_current_level())
+        
+        # Phase 7: Remove all active power-up effects from entities
+        PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
     
     def render_initial_welcome(self):
         """Render the initial welcome message."""

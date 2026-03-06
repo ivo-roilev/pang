@@ -256,15 +256,16 @@ class TestRopeIntegration(unittest.TestCase):
         game.shoot()
         
         # Verify rope and balls exist
-        self.assertIsNotNone(game.rope)
+        self.assertGreater(len(game.ropes), 0)
         self.assertGreater(game.ball_manager.get_ball_count(), 0)
         
-        # Trigger collision handler on first ball
+        # Trigger collision handler on first ball with first rope
         hit_ball = game.ball_manager.get_all_balls()[0]
-        game.handle_rope_ball_collision_with_ball(hit_ball)
+        rope = game.ropes[0]
+        game.handle_rope_ball_collision_with_ball(hit_ball, rope)
         
         # Verify rope removed
-        self.assertIsNone(game.rope)
+        self.assertEqual(len(game.ropes), 0)
         self.assertFalse(game.is_rope_active())
 
     def test_game_over_on_ball_destroyed(self):

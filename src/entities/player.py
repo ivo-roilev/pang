@@ -29,6 +29,13 @@ class Player:
         self.position = {"x": x, "y": y}
         self.dimensions = {"width": width, "height": height}
         self.velocity = {"x": 0, "y": 0}
+        
+        # Power-up state attributes
+        self.speed_multiplier = 1.0
+        self.is_invincible = False
+        self.max_ropes = 1
+        self.piercing_rope = False
+        self.anchor_rope = False
     
     def update(self, delta_time, input_handler):
         """
@@ -47,10 +54,11 @@ class Player:
         self.velocity["x"] = 0
         
         # Check input and set velocity accordingly
+        base_speed = CONFIG["PLAYER_SPEED"] * self.speed_multiplier
         if input_handler.is_left_pressed():
-            self.velocity["x"] = -CONFIG["PLAYER_SPEED"]
+            self.velocity["x"] = -base_speed
         elif input_handler.is_right_pressed():
-            self.velocity["x"] = CONFIG["PLAYER_SPEED"]
+            self.velocity["x"] = base_speed
         
         # Update position based on velocity and delta time
         # (frame-independent movement)
@@ -58,11 +66,53 @@ class Player:
     
     def render(self, renderer):
         """
-        Render the player as a blue rectangle.
+        Render the player as a blue rectangle with power-up visual effects.
         
         Args:
             renderer: Renderer instance to draw with
         """
+        # Draw shield aura if invincible
+        if self.is_invincible:
+            # Draw yellow shield outline around player
+            aura_margin = 5
+            renderer.draw_rect(
+                self.position["x"] - aura_margin,
+                self.position["y"] - aura_margin,
+                self.dimensions["width"] + aura_margin * 2,
+                self.dimensions["height"] + aura_margin * 2,
+                "yellow",
+                width=3
+            )
+        
+        # Draw speed trail effect if speed boosted
+        if self.speed_multiplier > 1.0:
+            # Draw motion blur lines behind player
+            trail_length = int(20 * (self.speed_multiplier - 1.0))
+            trail_x = self.position["x"] - trail_length if self.velocity["x"] > 0 else self.position["x"] + self.dimensions["width"] + trail_length
+            
+            for i in range(3):
+                alpha = 0.3 - i * 0.1
+                trail_offset = i * 5
+                if self.velocity["x"] > 0:
+                    renderer.draw_line(
+                        trail_x - trail_offset,
+                        self.position["y"] + self.dimensions["height"] // 2,
+                        self.position["x"],
+                        self.position["y"] + self.dimensions["height"] // 2,
+                        "cyan",
+                        width=2
+                    )
+                else:
+                    renderer.draw_line(
+                        self.position["x"] + self.dimensions["width"],
+                        self.position["y"] + self.dimensions["height"] // 2,
+                        trail_x + trail_offset,
+                        self.position["y"] + self.dimensions["height"] // 2,
+                        "cyan",
+                        width=2
+                    )
+        
+        # Draw player
         renderer.draw_rect(
             self.position["x"],
             self.position["y"],
