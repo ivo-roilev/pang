@@ -113,11 +113,15 @@ class Game:
     def can_shoot_rope(self):
         """Return True when player is allowed to create a new rope.
         
-        Anchored ropes (stuck to ceiling) don't count toward the limit,
-        so the player can always fire a new rope after one anchors.
-        The multi-rope power-up raises the limit to 3 (permanent until replaced).
+        An anchored rope (stuck to ceiling) blocks ALL further shots —
+        the player must wait for a ball to hit it before shooting again.
+        Multi-rope does NOT apply to anchor ropes.
         """
-        in_flight_count = len([r for r in self.ropes if r.active and not r.anchored])
+        # Anchored ropes block all new shots regardless of max_ropes
+        if any(r.active and r.anchored for r in self.ropes):
+            return False
+
+        in_flight_count = len([r for r in self.ropes if r.active])
         return in_flight_count < self.player.max_ropes
 
     def create_rope(self, x_position):
@@ -139,12 +143,11 @@ class Game:
             initial_extent=CONFIG["PLAYER_HEIGHT"]
         )
         
-        # Apply power-up effects to new rope
+        # Apply anchor flag if player has anchor rope power-up.
+        # The effect is NOT consumed per shot — it persists until replaced
+        # by another power-up or the level ends.
         if self.player.anchor_rope:
             new_rope.is_anchor = True
-            # Anchor effect is consumed per shot — only this rope becomes an anchor
-            self.player.anchor_rope = False
-            self.power_up_manager.remove_current_effect()
         
         self.ropes.append(new_rope)
         self.rope_active = True
@@ -293,6 +296,11 @@ class Game:
                     if not self.player.is_invincible:
                         # Phase 6: Trigger camera shake before game over
                         self.camera.start_shake(CONFIG["SHAKE_INTENSITY"], CONFIG["SHAKE_DURATION"])
+                        # Clear ropes and power-ups so they don't linger on game over screen
+                        self.ropes.clear()
+                        self.rope_active = False
+                        self.power_up_manager.clear_all_power_ups()
+                        PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
                         self.state = "game_over"
                         break
             
@@ -416,6 +424,12 @@ class Game:
         """Start the pause after level completion."""
         self.state = "level_complete_pause"
         self.level_complete_start_time = time.time()
+        
+        # Clear ropes, power-ups, and effects so they don't linger visually
+        self.ropes.clear()
+        self.rope_active = False
+        self.power_up_manager.clear_all_power_ups()
+        PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
         
         # Phase 6: Spawn initial firework bursts for immediate celebration
         for _ in range(5):  # 5 initial burst points

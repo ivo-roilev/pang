@@ -95,27 +95,31 @@ class TestPowerUpManager(unittest.TestCase):
     
     def test_spawn_from_ball(self):
         """Test power-up spawning from ball destruction."""
-        # Mock spawn chance to always succeed
-        with patch.object(self.manager, '_roll_spawn_chance', return_value=True):
-            with patch.object(self.manager, '_select_power_up_type', return_value=PowerUpType.SPEED_BOOST):
-                power_up = self.manager.spawn_from_ball(100, 200)
-                
-                self.assertIsNotNone(power_up)
-                self.assertEqual(power_up.type, PowerUpType.SPEED_BOOST)
-                self.assertEqual(len(self.manager.power_ups), 1)
-                
-                # Check position has random offset
-                self.assertNotEqual(power_up.x, 100)  # Should have offset
-                self.assertEqual(power_up.y, 200)      # Y should be exact
+        # Disable debug override so mocks work correctly
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': None}):
+            # Mock spawn chance to always succeed
+            with patch.object(self.manager, '_roll_spawn_chance', return_value=True):
+                with patch.object(self.manager, '_select_power_up_type', return_value=PowerUpType.SPEED_BOOST):
+                    power_up = self.manager.spawn_from_ball(100, 200)
+                    
+                    self.assertIsNotNone(power_up)
+                    self.assertEqual(power_up.type, PowerUpType.SPEED_BOOST)
+                    self.assertEqual(len(self.manager.power_ups), 1)
+                    
+                    # Check position has random offset
+                    self.assertNotEqual(power_up.x, 100)  # Should have offset
+                    self.assertEqual(power_up.y, 200)      # Y should be exact
     
     def test_spawn_chance_failure(self):
         """Test no power-up spawns when chance fails."""
-        # Mock spawn chance to always fail
-        with patch.object(self.manager, '_roll_spawn_chance', return_value=False):
-            power_up = self.manager.spawn_from_ball(100, 200)
-            
-            self.assertIsNone(power_up)
-            self.assertEqual(len(self.manager.power_ups), 0)
+        # Disable debug override so mocks work correctly
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': None}):
+            # Mock spawn chance to always fail
+            with patch.object(self.manager, '_roll_spawn_chance', return_value=False):
+                power_up = self.manager.spawn_from_ball(100, 200)
+                
+                self.assertIsNone(power_up)
+                self.assertEqual(len(self.manager.power_ups), 0)
     
     def test_collection_detection(self):
         """Test power-up collection when player collides."""

@@ -137,10 +137,11 @@ When a level ends (level complete or game over), ALL active power-up effects SHA
 The effects system SHALL provide a `remove_all_effects(player, balls)` method that clears ALL active power-up modifications from all entities. This SHALL be used on level transitions, game resets, and when replacing an active effect. Internally, `remove_all_effects` SHALL delegate to the individual remove methods for each effect type.
 
 #### Scenario: Remove all effects on level transition
-- **WHEN** `remove_all_effects(player, balls)` is called
+- **WHEN** `remove_all_effects(player, balls)` is called (on level completion, game over, or game restart)
 - **THEN** player speed multiplier returns to 1.0, invincibility is removed, `is_anchor` flag is cleared, rope limit returns to 1
 - **AND** all ball speed multipliers return to 1.0, frozen balls resume movement
 - **AND** all power-up visual effects on entities are cleared
+- **AND** this cleanup happens immediately at level completion (before the victory screen)
 
 #### Scenario: Remove all effects during effect replacement
 - **WHEN** player collects a new power-up while another is active

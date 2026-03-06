@@ -276,8 +276,8 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope = self.real_game.ropes[0]
         self.assertTrue(rope.is_anchor)
         
-        # Player flag should be consumed (per-shot effect)
-        self.assertFalse(self.real_game.player.anchor_rope)
+        # Anchor effect persists (not consumed per shot)
+        self.assertTrue(self.real_game.player.anchor_rope)
     
     def test_rope_creation_applies_anchor_effect(self):
         """Test rope creation applies anchor effect from player."""
@@ -294,26 +294,39 @@ class TestSpecialRopeBehaviors(unittest.TestCase):
         rope = self.real_game.ropes[0]
         self.assertTrue(rope.is_anchor)
         
-        # Player flag should be consumed (per-shot effect)
-        self.assertFalse(self.real_game.player.anchor_rope)
+        # Anchor effect persists (not consumed per shot)
+        self.assertTrue(self.real_game.player.anchor_rope)
     
-    def test_anchor_consumed_after_first_rope(self):
-        """Test anchor effect is consumed per shot — only first rope is anchor."""
+    def test_anchor_persists_across_shots(self):
+        """Test anchor effect persists — all ropes are anchor ropes while active."""
         # Set player to have multi-rope and anchor
         self.real_game.player.max_ropes = 3
         self.real_game.player.anchor_rope = True
         
         # First rope picks up the anchor effect
         self.real_game.create_rope(100)
-        # Second rope should be normal (effect consumed)
+        # Second rope should also be anchor (effect persists)
         self.real_game.create_rope(200)
         
         self.assertEqual(len(self.real_game.ropes), 2)
         self.assertTrue(self.real_game.ropes[0].is_anchor)
-        self.assertFalse(self.real_game.ropes[1].is_anchor)
+        self.assertTrue(self.real_game.ropes[1].is_anchor)
         
-        # Effect should be consumed
-        self.assertFalse(self.real_game.player.anchor_rope)
+        # Effect should still be active
+        self.assertTrue(self.real_game.player.anchor_rope)
+    
+    def test_anchored_rope_blocks_new_shots(self):
+        """Test an anchored rope at the ceiling blocks all new shots."""
+        # Create an anchor rope that is stuck to the ceiling
+        rope = Rope(100, 550, CONFIG["PLAYER_HEIGHT"])
+        rope.is_anchor = True
+        rope.anchored = True
+        rope.active = True
+        self.real_game.ropes = [rope]
+        
+        # Even with multi-rope, player cannot shoot while rope is anchored
+        self.real_game.player.max_ropes = 3
+        self.assertFalse(self.real_game.can_shoot_rope())
 
 
 if __name__ == '__main__':

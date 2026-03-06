@@ -160,5 +160,5 @@ CONFIG = {
     # Set to a power-up type name (e.g. "MULTI_ROPE", "ANCHOR_ROPE") for 100% forced drops,
     # or None for normal spawn-chance / weighted-random behavior.
     # Valid values: None, "MULTI_ROPE", "SPEED_BOOST", "SHIELD", "ANCHOR_ROPE", "SLOW_TIME", "FREEZE"
-    "DEBUG_FORCE_POWER_UP": MULTI_ROPE,
+    "DEBUG_FORCE_POWER_UP": "ANCHOR_ROPE",
 }

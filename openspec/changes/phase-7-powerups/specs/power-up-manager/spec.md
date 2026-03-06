@@ -110,3 +110,20 @@ The PowerUpManager SHALL integrate with ball destruction (spawn trigger), player
 #### Scenario: Manager provides active status for UI
 - **WHEN** the UI renderer queries current power-up status
 - **THEN** the manager SHALL provide the active power-up type (or None) and remaining duration
+
+---
+
+### Requirement: Power-ups and effects cleared on level completion and game over
+When a level is completed or the player dies, ALL power-up entities, active effects, and ropes SHALL be immediately cleared so they don't linger visually during the victory screen, game over screen, or next-level countdown.
+
+#### Scenario: Level completion clears all power-up state
+- **WHEN** all balls are destroyed and the level is complete
+- **THEN** all uncollected power-up entities are removed from the field
+- **AND** any active power-up effect is deactivated and entity states are restored
+- **AND** all ropes (including anchored ropes) are removed
+
+#### Scenario: Game over clears all power-up state
+- **WHEN** the player is hit by a ball and dies
+- **THEN** all uncollected power-up entities are removed
+- **AND** any active power-up effect is deactivated and entity states are restored
+- **AND** all ropes are removed
