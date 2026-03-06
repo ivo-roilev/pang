@@ -81,8 +81,10 @@ class PowerUpManager:
     def spawn_from_ball(self, ball_x: float, ball_y: float) -> Optional[PowerUp]:
         """Attempt to spawn a power-up from a destroyed ball.
         
-        Multiple power-ups can exist on the field simultaneously, and effects
-        can be active at the same time — no limiting guard is applied here.
+        Different types of power-ups can coexist on the field and as active
+        effects simultaneously. However, a given type cannot spawn again while
+        an instance of that same type is already on the field (falling or
+        resting) or active as an effect on the player.
         
         Args:
             ball_x: X position of the destroyed ball
@@ -96,13 +98,19 @@ class PowerUpManager:
         if forced_type is not None:
             power_up_type = PowerUpType(forced_type)
         else:
-            # Normal path: roll spawn chance and select weighted type
+            # Normal path: roll spawn chance and select weighted type.
+            # _select_power_up_type already excludes in-play types from the pool.
             if not self._roll_spawn_chance():
                 return None
             
             power_up_type = self._select_power_up_type()
             if power_up_type is None:
                 return None
+        
+        # Per-type uniqueness guard: skip if this type is already in play
+        # (covers both the debug path and any edge cases in the normal path).
+        if power_up_type in self._get_active_types():
+            return None
         
         # Add random horizontal offset to avoid stacking on the same spot
         offset_x = random.uniform(-CONFIG["POWER_UP_SPAWN_OFFSET"], CONFIG["POWER_UP_SPAWN_OFFSET"])
@@ -234,6 +242,28 @@ class PowerUpManager:
         self.timed_effects.clear()
         self._recently_expired.clear()
     
+    def _get_active_types(self) -> set:
+        """Return the set of power-up types currently in play.
+        
+        A type is "in play" if it is on the field (falling or resting, not yet
+        collected) or currently active as an effect on the player (rope mode or
+        timed effect). Used to prevent duplicate spawns of the same type.
+        
+        Returns:
+            Set of PowerUpType values that should not spawn again yet
+        """
+        active = set()
+        # Active rope mode (permanent effect)
+        if self.rope_effect is not None:
+            active.add(self.rope_effect)
+        # Active timed effects
+        active.update(self.timed_effects.keys())
+        # Entities currently on the field
+        for power_up in self.power_ups:
+            if not power_up.collected:
+                active.add(power_up.type)
+        return active
+
     def _roll_spawn_chance(self) -> bool:
         """Roll for power-up spawn chance based on current level.
         
@@ -254,17 +284,23 @@ class PowerUpManager:
     def _select_power_up_type(self) -> Optional[PowerUpType]:
         """Select a power-up type from unlocked types using weighted random.
         
+        Types that are already in play (on field or active as an effect) are
+        excluded from the pool, preventing duplicate spawns of the same type.
+        
         Returns:
-            Selected power-up type, or None if no types are unlocked
+            Selected power-up type, or None if no eligible types are available
         """
+        active_types = self._get_active_types()
         unlocked_types = []
         weights = []
         
         for type_name, config in CONFIG["POWER_UP_TYPES"].items():
             if config["unlock_level"] <= self.current_level:
                 power_up_type = PowerUpType(type_name)
-                unlocked_types.append(power_up_type)
-                weights.append(config["spawn_weight"])
+                # Skip types that are already on the field or active as effects
+                if power_up_type not in active_types:
+                    unlocked_types.append(power_up_type)
+                    weights.append(config["spawn_weight"])
         
         if not unlocked_types:
             return None

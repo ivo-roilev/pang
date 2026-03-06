@@ -394,7 +394,7 @@ src/main.py
   - **Full state reset:** `restart_game()` resets level manager, balls, power-ups, player position/state, ropes, camera shake, particles, and returns to initial welcome screen
   - **Game over update loop:** New `update_game_over()` method tracks key press count with a 2-second rolling timeout window
 - **2026-03-06 (stacking power-up system):** Overhauled power-up architecture to allow simultaneous effects
-  - **Multiple field items:** Removed the one-at-a-time spawn guard; multiple power-ups can now fall and sit on the field simultaneously.
+  - **Multiple field items:** Removed the all-or-nothing one-at-a-time spawn guard; different types of power-ups can now coexist on the field and as active effects. Per-type uniqueness is enforced — the same type cannot spawn while already on the field (falling or resting) or active as an effect.
   - **Effect stacking:** Timed effects (Speed Boost, Shield, Slow Time, Freeze) stack independently — each maintains its own timer. All can be active at once. The old single-effect rule is removed.
   - **Rope effects remain exclusive:** Multi-Rope and Anchor Rope are still mutually exclusive. Collecting one replaces the other; the removed rope's entity-side modifications are cleaned up immediately.
   - **Slow Time duration:** Changed from 5.0s to 10.0s — more impactful and clearly distinguishable from Speed Boost/Shield at 5.0s.

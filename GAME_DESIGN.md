@@ -10,7 +10,7 @@ At first level, the game starts with a single, medium-sized ball that moves slow
 
 ## Power-ups
 
-Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Multiple power-ups can exist on the field and be active simultaneously. **All power-ups are removed when a level ends; the player starts each new level in a standard state with no active effects.** Power-ups bob gently while falling but rest still on the ground, and flicker 5 times in the last 1.5 seconds before despawning.
+Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Multiple power-ups of different types can exist on the field and be active simultaneously, but the same type cannot spawn again while an instance of it is already on the field or active as an effect. **All power-ups are removed when a level ends; the player starts each new level in a standard state with no active effects.** Power-ups bob gently while falling but rest still on the ground, and flicker 5 times in the last 1.5 seconds before despawning.
 
 Six power-up types unlock progressively through levels:
 - **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously — permanent until replaced

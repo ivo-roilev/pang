@@ -94,28 +94,70 @@ class TestPowerUpManager(unittest.TestCase):
                     self.assertEqual(len(self.manager.power_ups), 1)
                     self.assertEqual(power_up.y, 200)
     
-    def test_spawn_multiple_power_ups_simultaneously(self):
-        """Multiple power-ups can exist on the field at the same time."""
+    def test_spawn_multiple_different_types_simultaneously(self):
+        """Different types of power-ups can exist on the field at the same time."""
         with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': None}):
             with patch.object(self.manager, '_roll_spawn_chance', return_value=True):
+                # First spawn: SPEED_BOOST
                 with patch.object(self.manager, '_select_power_up_type', return_value=PowerUpType.SPEED_BOOST):
                     pu1 = self.manager.spawn_from_ball(100, 200)
+                # Second spawn: SHIELD (different type — allowed)
+                with patch.object(self.manager, '_select_power_up_type', return_value=PowerUpType.SHIELD):
                     pu2 = self.manager.spawn_from_ball(200, 200)
-                    
-                    self.assertIsNotNone(pu1)
-                    self.assertIsNotNone(pu2)
-                    self.assertEqual(len(self.manager.power_ups), 2)
+                
+                self.assertIsNotNone(pu1)
+                self.assertIsNotNone(pu2)
+                self.assertEqual(len(self.manager.power_ups), 2)
+    
+    def test_same_type_blocked_if_already_on_field(self):
+        """A type cannot spawn while an instance of that type is already on the field."""
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'SPEED_BOOST'}):
+            pu1 = self.manager.spawn_from_ball(100, 200)
+            pu2 = self.manager.spawn_from_ball(200, 200)  # Same type, already on field
+            
+            self.assertIsNotNone(pu1)
+            self.assertIsNone(pu2)
+            self.assertEqual(len(self.manager.power_ups), 1)
+    
+    def test_same_type_blocked_if_already_active_effect(self):
+        """A type cannot spawn while it is already active as an effect on the player."""
+        # Activate as a timed effect
+        self.manager.activate_effect(PowerUpType.SPEED_BOOST)
+        
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'SPEED_BOOST'}):
+            pu = self.manager.spawn_from_ball(100, 200)
+            self.assertIsNone(pu)
+    
+    def test_same_rope_type_blocked_if_rope_effect_active(self):
+        """A rope type cannot spawn while that rope mode is already active."""
+        self.manager.activate_effect(PowerUpType.MULTI_ROPE)
+        
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'MULTI_ROPE'}):
+            pu = self.manager.spawn_from_ball(100, 200)
+            self.assertIsNone(pu)
+    
+    def test_different_rope_type_allowed_while_other_rope_active(self):
+        """Anchor Rope can still drop while Multi-Rope is active (different types)."""
+        self.manager.activate_effect(PowerUpType.MULTI_ROPE)
+        
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'ANCHOR_ROPE'}):
+            pu = self.manager.spawn_from_ball(100, 200)
+            self.assertIsNotNone(pu)
     
     def test_spawn_allowed_with_active_effects(self):
-        """New power-ups can spawn even when effects are already active."""
+        """New power-ups of a different type can spawn even when other effects are active."""
         self.manager.activate_effect(PowerUpType.SHIELD)
         self.manager.activate_effect(PowerUpType.MULTI_ROPE)
         
-        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': None}):
-            with patch.object(self.manager, '_roll_spawn_chance', return_value=True):
-                with patch.object(self.manager, '_select_power_up_type', return_value=PowerUpType.SPEED_BOOST):
-                    pu = self.manager.spawn_from_ball(100, 200)
-                    self.assertIsNotNone(pu)
+        # SPEED_BOOST is not active, so it should be allowed
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'SPEED_BOOST'}):
+            pu = self.manager.spawn_from_ball(100, 200)
+            self.assertIsNotNone(pu)
+        
+        # SHIELD is already active — same type must be blocked
+        with patch.dict('config.CONFIG', {'DEBUG_FORCE_POWER_UP': 'SHIELD'}):
+            pu_blocked = self.manager.spawn_from_ball(200, 200)
+            self.assertIsNone(pu_blocked)
     
     def test_spawn_chance_failure(self):
         """No power-up spawns when spawn-chance roll fails."""
