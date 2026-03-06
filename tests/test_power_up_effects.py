@@ -3,9 +3,9 @@ Unit tests for PowerUpEffects.
 """
 
 import unittest
-from src.entities.power_up_effects import PowerUpEffects
-from src.entities.power_up import PowerUpType
 from unittest.mock import Mock
+from entities.power_up_effects import PowerUpEffects
+from entities.power_up import PowerUpType
 
 
 class TestPowerUpEffects(unittest.TestCase):

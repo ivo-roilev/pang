@@ -1,14 +1,14 @@
 """
-Power-up entity for collectible power-up items.
+Power-up entity - Represents a collectible power-up with physics and effects.
 """
 
-import math
 import random
 import time
+import math
 from enum import Enum
 from typing import Optional
 
-from src.config import CONFIG
+from config import CONFIG
 
 
 class PowerUpType(Enum):

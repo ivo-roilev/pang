@@ -4,8 +4,8 @@ Power-up effects module that applies and removes temporary modifications to game
 
 from typing import List, Optional
 
-from src.config import CONFIG
-from src.entities.power_up import PowerUpType
+from config import CONFIG
+from entities.power_up import PowerUpType
 
 
 class PowerUpEffects:

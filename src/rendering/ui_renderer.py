@@ -6,8 +6,8 @@ import math
 import time
 from typing import Optional
 
-from src.config import CONFIG
-from src.entities.power_up import PowerUpType
+from config import CONFIG
+from entities.power_up import PowerUpType
 
 
 class UIRenderer:

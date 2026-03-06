@@ -5,9 +5,9 @@ Unit tests for PowerUpManager.
 import unittest
 import time
 from unittest.mock import Mock, patch
-from src.entities.power_up_manager import PowerUpManager
-from src.entities.power_up import PowerUp, PowerUpType
-from src.config import CONFIG
+from entities.power_up_manager import PowerUpManager
+from entities.power_up import PowerUp, PowerUpType
+from config import CONFIG
 
 
 class TestPowerUpManager(unittest.TestCase):

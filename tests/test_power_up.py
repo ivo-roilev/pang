@@ -3,9 +3,8 @@ Unit tests for PowerUp entity.
 """
 
 import unittest
-import time
-from src.entities.power_up import PowerUp, PowerUpType
-from src.config import CONFIG
+from entities.power_up import PowerUp, PowerUpType
+from config import CONFIG
 
 
 class TestPowerUp(unittest.TestCase):

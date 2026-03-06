@@ -6,8 +6,8 @@ import random
 import time
 from typing import List, Optional, Dict, Any
 
-from src.config import CONFIG
-from src.entities.power_up import PowerUp, PowerUpType
+from config import CONFIG
+from entities.power_up import PowerUp, PowerUpType
 
 
 class PowerUpManager:
