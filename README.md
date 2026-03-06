@@ -1,11 +1,11 @@
-# Pang Game - Phase 5: Multi-level & Variants
+# Pang Game - Phase 7: Power-Ups
 
 An incremental game development project following learning principles and spec-driven development.
 
 ## Current Status
 
-**Phase:** 5 of 7 (Multi-level & Variants)  
-**Status:** 🔄 Planning Phase
+**Phase:** 7 of 7 (Power-Ups)  
+**Status:** ✅ Complete
 
 ### Phase 1 Features (Completed)
 - ✅ Static game field with boundaries (walls, ceiling, ground)
@@ -45,10 +45,30 @@ An incremental game development project following learning principles and spec-d
 - ✅ New ball velocity (same initial upward velocity, opposite horizontal directions)
 - ✅ Gravity affects vertical velocity over time as expected
 
-### Upcoming Phases
-- Phase 5: Multi-level & Variants (progressive level system with countdown transitions) 🔄 Planning
-- Phase 6: Polish & Juice (visual effects, animations, and enhanced feedback)
-- Phase 7: Scoring & Progression (lives, scoring, sound, and game management)
+### Phase 5 Features (Completed)
+- ✅ Progressive multi-level system (each level adds more / larger balls)
+- ✅ Multi-tier ball size hierarchy (XS→S→M→L→XL; smallest disappear on hit)
+- ✅ Level countdown with welcome screen ("Ready?" / "Start!" sequence)
+- ✅ Level complete pause with celebration message
+- ✅ Automatic level progression
+
+### Phase 6 Features (Completed)
+- ✅ Ball color gradient (light pink → dark crimson by size)
+- ✅ Particle burst effects on ball destruction
+- ✅ Camera shake on ball-player collision
+- ✅ Countdown skip (press any key to advance messages instantly)
+- ✅ Mouse cursor hidden over game window
+- ✅ In-game restart from game over (press any key 3× within 2 seconds)
+
+### Phase 7 Features (Completed)
+- ✅ Six power-up types with progressive level unlocks (Multi-Rope, Speed Boost, Shield, Anchor Rope, Slow Time, Freeze)
+- ✅ Power-ups drop from destroyed balls, fall with gravity, auto-despawn after 10 seconds
+- ✅ **Stacking effects:** timed effects (Speed Boost, Shield, Slow Time, Freeze) can all be active simultaneously with independent timers
+- ✅ Rope effects (Multi-Rope, Anchor Rope) are mutually exclusive — collecting one replaces the other
+- ✅ Anchor Rope: every rope fired sticks to the ceiling as a barrier while active (permanent until replaced)
+- ✅ Slow Time: balls at 25% speed for 10 seconds; Freeze: balls stopped for 3 seconds
+- ✅ Stacked power-up HUD (one row per active effect, rope shown without timer bar)
+- ✅ `DEBUG_FORCE_POWER_UP` config key to force a specific type on every ball pop
 
 ---
 
@@ -86,6 +106,7 @@ The game window will open showing an 800x600 field with the player character and
 - **Left Arrow** or **A** - Move player left
 - **Right Arrow** or **D** - Move player right
 - **Spacebar** - Shoot rope upward
+- **F3** - Toggle debug overlay (shows FPS, ball count, active power-up state)
 - **Close Window** or **Alt+F4** - Exit game
 
 ### Objective:
@@ -103,12 +124,11 @@ The game window will open showing an 800x600 field with the player character and
 ```
 pang/
 ├── src/
-│   ├── entities/         # Game entities (Field, Player, Ball)
+│   ├── entities/         # Game entities (Field, Player, Ball, Rope, PowerUp, BallManager, LevelManager, PowerUpManager, PowerUpEffects)
 │   ├── input/            # Input handling (keyboard)
 │   ├── physics/          # Collision detection and response
-│   ├── rendering/        # Platform-agnostic rendering
-│   ├── config.py         # Game configuration
-│   ├── constants.py      # Color definitions
+│   ├── rendering/        # Platform-agnostic rendering (Renderer, PygameRenderer, UIRenderer, Camera, ParticleSystem)
+│   ├── config.py         # Game configuration (all tunable values, DEBUG_FORCE_POWER_UP)
 │   ├── game.py           # Main game loop and state machine
 │   └── main.py           # Entry point
 ├── tests/                # Unit tests
@@ -121,7 +141,7 @@ pang/
 python -m unittest discover tests/
 ```
 
-All tests should pass (22/22 - 5 Phase 1 collision tests + 17 Phase 2 physics tests).
+All tests should pass (280 tests across all phases).
 
 ### Configuration
 Game parameters can be tuned in `src/config.py`:

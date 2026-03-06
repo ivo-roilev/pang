@@ -383,7 +383,7 @@ src/main.py
   - **Despawn flicker:** Power-ups blink 5 times during last 1.5s before despawn (visible expiry warning)
   - **Hidden cursor:** Mouse cursor hidden over game window for cleaner visual presentation
   - **Any-key countdown skip:** Changed countdown skip from space-only to any key via new `is_any_key_pressed()` input method
-  - **One power-up limit:** Only one power-up can exist at a time (on field or active effect); prevents clutter and encourages strategic collection
+  - **One power-up limit (superseded):** Originally only one power-up could exist at a time (on field or as active effect). This rule was later redesigned — see "stacking power-up system" entry below.
 - **2026-03-06 (power-up rebalance):** Three power-up changes after further playtesting
   - **Piercing Rope removed:** Eliminated entirely — overlapped conceptually with Anchor Rope, simplified rope system to one special type. Enum, config, effects, player flag, rope flag, tests all cleaned up.
   - **Multi-Rope permanent:** Duration changed from 5.0s to None (no time-based expiry). Effect persists until replaced by collecting a different power-up.
@@ -393,3 +393,11 @@ src/main.py
   - **Restart mechanic:** Press any key 3 times within 2 seconds during game over to restart (prevents accidental restarts)
   - **Full state reset:** `restart_game()` resets level manager, balls, power-ups, player position/state, ropes, camera shake, particles, and returns to initial welcome screen
   - **Game over update loop:** New `update_game_over()` method tracks key press count with a 2-second rolling timeout window
+- **2026-03-06 (stacking power-up system):** Overhauled power-up architecture to allow simultaneous effects
+  - **Multiple field items:** Removed the one-at-a-time spawn guard; multiple power-ups can now fall and sit on the field simultaneously.
+  - **Effect stacking:** Timed effects (Speed Boost, Shield, Slow Time, Freeze) stack independently — each maintains its own timer. All can be active at once. The old single-effect rule is removed.
+  - **Rope effects remain exclusive:** Multi-Rope and Anchor Rope are still mutually exclusive. Collecting one replaces the other; the removed rope's entity-side modifications are cleaned up immediately.
+  - **Slow Time duration:** Changed from 5.0s to 10.0s — more impactful and clearly distinguishable from Speed Boost/Shield at 5.0s.
+  - **can_shoot_rope() corrected:** Anchored (ceiling-stuck) ropes no longer count toward the in-flight limit. Only actively-rising non-anchored ropes count. Anchored ropes act as static ceiling barriers.
+  - **Manager rewrite:** `PowerUpManager` replaced single-effect state with dual-category state: `rope_effect` (permanent rope mode) + `timed_effects` dict (per-type timers). Expiry API changed to `get_and_clear_expired_effects()` — game.py removes entity effects per type instead of a blanket `remove_all`.
+  - **Stacked HUD:** `UIRenderer` now renders one row per active effect — rope icon at top (no timer bar, permanent), timed effects below each with their own progress bars and independent flicker warnings.

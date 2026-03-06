@@ -663,7 +663,7 @@ def check_player_boundaries(player, field):
 | **Power-Up** | Collectible, Drop, Pickup, Buff | Power-up = canonical; drop = spawn context | Avoid "buff" (MMO terminology) |
 | **Power-Up Manager** | Drop manager, Power-up controller | Manager = matches existing codebase pattern | None |
 | **Power-Up Effects** | Effect system, Buff system | Effects = module name; system = generic | None |
-| **Non-Stacking** | Single-effect, Exclusive activation | Non-stacking = design constraint | None |
+| **Effect Stacking** | Stackable effects, Independent timers | Effect stacking = current system (rope effects still exclusive) | None |
 | **Spawn Chance** | Drop rate, Spawn probability | Spawn chance = in-game; drop rate = loot context | None |
 | **Weighted Rarity** | Loot table, Weighted random | Rarity = power-up context; loot table = generic | None |
 | **Expiration Warning** | Expiry warning, Timeout flicker | Warning = user-facing; flicker = visual | None |
@@ -685,8 +685,8 @@ def check_player_boundaries(player, field):
 ### Power-Up Manager
 **Definition:** Orchestrator component that owns the power-up lifecycle: spawn decisions, active tracking, collection detection, and expiration management.  
 **Context:** Follows the same manager pattern as `BallManager` and `LevelManager`. Called from the game loop each frame via `update()`.  
-**Properties:** active_power_up (type or None), active_duration_remaining, power_ups (list), unlocked_types  
-**Methods:** `update(delta_time, player)`, `spawn_from_ball(ball)`, `collect(power_up)`, `get_spawn_chance(level)`, `is_type_unlocked(type, level)`  
+**Properties:** rope_effect (type or None — permanent rope mode), timed_effects (Dict[type, {start_time, duration}] — independent timers), power_ups (list), current_level  
+**Methods:** `update(delta_time)`, `spawn_from_ball(x, y)`, `check_collection(player_bounds)`, `activate_effect(type)`, `get_and_clear_expired_effects()`, `get_rope_effect()`, `get_timed_effects()`, `get_effect_progress(type)`, `should_show_expiry_warning(type)`  
 **Implementation:** `src/entities/power_up_manager.py`  
 **Synonyms:** Power-up controller, Power-up system, Drop manager  
 **Example:** "Power-up manager checks spawn chance (20%) when ball destroyed at level 4, then selects weighted type."  
@@ -695,26 +695,26 @@ def check_player_boundaries(player, field):
 ### Power-Up Effects
 **Definition:** Dedicated module that applies and removes temporary modifications to player, rope, and ball systems when power-ups are collected or expire.  
 **Context:** Separates effect logic from entity logic (separation of concerns). The effects module knows about players, ropes, and balls, but those entities don't need to know about power-up states.  
-**Methods:** `apply_effect(type, player, ball_manager, ...)`, `remove_effect(type, player, ball_manager, ...)`, `remove_all_effects()`  
+**Methods:** `apply_effect(type, player, balls)`, `remove_effect(type, player, balls)`, `remove_all_effects(player, balls)`  
 **Implementation:** `src/entities/power_up_effects.py`  
 **Synonyms:** Effect system, Ability modifier, Buff system  
-**Example:** "Power-up effects module applies speed boost by setting player.speed_modifier = 1.5."  
-**Related Terms:** [[Power-Up Manager]], [[Non-Stacking]], [[Expiration Warning]]
+**Example:** "Power-up effects module applies speed boost by setting player.speed_multiplier = 1.5."  
+**Related Terms:** [[Power-Up Manager]], [[Effect Stacking]], [[Expiration Warning]]
 
 ### Power-Up UI / UI Renderer
 **Definition:** HUD overlay module that displays active power-up status — icon indicator, duration timer bar, collection burst, and expiration warning effects.  
 **Context:** Rendered as a separate layer on top of gameplay, not affected by camera shake. Follows the explicit render order: field → power-ups → player → ropes → particles → UI → text.  
 **Implementation:** `src/rendering/ui_renderer.py`  
 **Synonyms:** HUD overlay, Power-up HUD, Status display  
-**Example:** "UI renderer draws active shield icon in top-right corner with a shrinking yellow timer bar."  
+**Example:** "UI renderer renders one row per active effect: rope mode icon (no bar) at top, then each timed effect with its own progress bar."  
 **Related Terms:** [[Renderer]], [[Render Phase]], [[Camera Shake]]
 
-### Non-Stacking
-**Definition:** Design constraint that only one power-up can exist at a time — both on the field and as an active effect. Collecting a new power-up replaces the current effect, and no new power-up spawns while one exists on the field or an effect is active.  
-**Context:** Prevents clutter from multiple drops, eliminates combinatorial complexity (7 types → 127 combinations), and creates strategic collection choices.  
-**Implementation:** Manager tracks single `active_power_up` field; `spawn_from_ball()` guards with `len(power_ups) > 0 or current_effect_type is not None`; `collect()` calls `remove_effect()` on current before `apply_effect()` on new.  
-**Synonyms:** Single-effect, Exclusive activation, Effect replacement, One-at-a-time  
-**Example:** "No new power-up spawns while a star is sitting on the ground or Shield is active on the player."  
+### Effect Stacking
+**Definition:** System in which timed effects (Speed Boost, Shield, Slow Time, Freeze) can all be active simultaneously, each with its own independent timer. Collecting the same type refreshes its timer. Rope effects (Multi-Rope, Anchor Rope) remain mutually exclusive — collecting one replaces the other.  
+**Context:** Allows the player to benefit from multiple power-ups at once (e.g. Shield + Slow Time + Speed Boost simultaneously), creating richer tactical decisions without exponential complexity, because rope effects still exclude each other.  
+**Implementation:** Manager uses two-category state: `rope_effect` (single Optional type) and `timed_effects` (Dict keyed by type). `activate_effect()` adds/refreshes timed entries or replaces `rope_effect` and returns the replaced type. `get_and_clear_expired_effects()` supplies game.py with a list of types to remove from entities. Spawn guard removed — multiple power-ups can exist on the field simultaneously.  
+**Synonyms:** Stackable effects, Independent timers, Multi-effect system  
+**Example:** "Player has Slow Time (8s remaining), Shield (3s remaining), and Multi-Rope active at the same time."  
 **Related Terms:** [[Power-Up Manager]], [[Power-Up Effects]]
 
 ### Level-Based Unlock
@@ -744,7 +744,7 @@ def check_player_boundaries(player, field):
 ### Expiration Warning
 **Definition:** Two distinct visual feedback systems that alert the player about power-up expiry: (1) HUD flicker — icon/timer flash 3 times during the last 1.5 seconds of an active effect, timer bar turns red and pulses. (2) Entity flicker — uncollected power-ups on the field blink 5 times during the last 1.5 seconds before auto-despawn.  
 **Context:** Prevents surprise removal of active effects and signals impending despawn of uncollected power-ups.  
-**Implementation:** HUD: UI renderer checks `active_duration_remaining < 1.5` and toggles visibility. Entity: `render()` checks `self.lifetime <= POWER_UP_EXPIRY_WARNING` and divides warning period into 5 blink cycles.  
+**Implementation:** HUD: UI renderer calls `should_show_expiry_warning(type)` per active timed effect and toggles visibility of that effect's row independently. Entity: `render()` checks `self.lifetime <= POWER_UP_EXPIRY_WARNING` and divides warning period into 5 blink cycles.  
 **Synonyms:** Expiry warning, Duration alert, Timeout flicker  
 **Example:** "Shield timer bar turns red and pulses 3 times before expiring; uncollected star on the ground blinks 5 times before vanishing."  
 **Related Terms:** [[Power-Up UI]], [[Power-Up Effects]], [[Despawn Flicker]]
