@@ -91,7 +91,6 @@ class Player:
             trail_x = self.position["x"] - trail_length if self.velocity["x"] > 0 else self.position["x"] + self.dimensions["width"] + trail_length
             
             for i in range(3):
-                alpha = 0.3 - i * 0.1
                 trail_offset = i * 5
                 if self.velocity["x"] > 0:
                     renderer.draw_line(

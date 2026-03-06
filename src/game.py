@@ -9,7 +9,6 @@ from rendering.pygame_renderer import PygameRenderer
 from input.input_handler import InputHandler
 from entities.field import Field
 from entities.player import Player
-from entities.ball import Ball
 from entities.rope import Rope
 from entities.ball_manager import BallManager
 from entities.level_manager import LevelManager

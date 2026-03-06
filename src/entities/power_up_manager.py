@@ -4,7 +4,7 @@ Power-up manager that orchestrates the complete power-up lifecycle.
 
 import random
 import time
-from typing import List, Optional, Dict, Any
+from typing import List, Optional
 
 from config import CONFIG
 from entities.power_up import PowerUp, PowerUpType

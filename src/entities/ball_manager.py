@@ -5,7 +5,6 @@ Handles ball lifecycle, splitting, and win condition detection.
 """
 
 from entities.ball import Ball
-from config import CONFIG
 
 
 class BallManager:

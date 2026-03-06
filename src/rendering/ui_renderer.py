@@ -4,10 +4,8 @@ UI renderer for power-up HUD overlay and visual feedback.
 
 import math
 import time
-from typing import Optional
 
 from config import CONFIG
-from entities.power_up import PowerUpType
 
 
 class UIRenderer:

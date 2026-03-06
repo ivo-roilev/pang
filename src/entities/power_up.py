@@ -2,11 +2,9 @@
 Power-up entity - Represents a collectible power-up with physics and effects.
 """
 
-import random
 import time
 import math
 from enum import Enum
-from typing import Optional
 
 from config import CONFIG
 

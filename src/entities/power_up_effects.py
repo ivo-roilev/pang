@@ -2,9 +2,7 @@
 Power-up effects module that applies and removes temporary modifications to game entities.
 """
 
-from typing import List, Optional
-
-from config import CONFIG
+from typing import List
 from entities.power_up import PowerUpType
 
 
