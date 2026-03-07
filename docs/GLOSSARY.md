@@ -83,8 +83,17 @@ Controls how frequently each power-up type appears: Common (30–40%), Uncommon 
 ### Rope
 The weapon fired upward by the player to destroy and split balls. Only one rope can be active at a time by default. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
+### Score
+Points earned for destroying balls, collecting power-ups, and completing levels. Simple scoring without combo multipliers. High scores are tracked per level and overall. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+
 ### Score Popup
-Visual feedback showing points earned, with size and duration scaled to the score value. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+Visual feedback showing points earned, with size and duration scaled to the score value. White for balls, gold for power-ups, special gold for bonus scores. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+
+### Bonus Score Power-Up
+Special gold-colored power-up that awards 500 points instantly upon collection. Unlocks at level 2. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+
+### Statistics Screen
+Detailed gameplay metrics display (toggle with TAB key) showing games played, balls destroyed, accuracy, and other performance data. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
 ### Spawn Chance
 The probability that a destroyed ball drops a power-up, scaling from 0% on early levels up to 100% on the highest levels. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
@@ -98,9 +107,6 @@ The left and right boundaries. Balls bounce off walls and reverse horizontal dir
 
 ### Lives — Planned (not yet scheduled)
 How many times you can touch a hazard before the game is completely over.
-
-### Score — See scoring-system change (`openspec/changes/scoring-system/`)
-Points earned for destroying balls and completing levels.
 
 ### Sound Effects — Planned (not yet scheduled)
 Audio feedback for game events: bounces, rope firing, ball splitting, level complete.

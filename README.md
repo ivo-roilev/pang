@@ -80,6 +80,16 @@
 - ✅ Stacked power-up HUD (one row per active effect, rope shown without timer bar)
 - ✅ `DEBUG_FORCE_POWER_UP` config key to force a specific type on every ball pop
 
+### Scoring System Features (Completed)
+- ✅ Simple point-based scoring without combo multipliers
+- ✅ Points for ball destruction (based on size: 10, 20, 40, 80, 160)
+- ✅ Points for power-up collection (50 regular, 500 bonus score)
+- ✅ Level completion bonus (1000 points)
+- ✅ High score tracking (per level and overall best)
+- ✅ Visual score popups with dynamic sizing and colors
+- ✅ Statistics tracking (games played, balls destroyed, accuracy)
+- ✅ Statistics screen (toggle with TAB key)
+
 > See [GAME_DESIGN.md](docs/GAME_DESIGN.md) for full design rationale, phase breakdown, and architectural decisions.
 
 ---
@@ -121,6 +131,7 @@ The game window will open showing an 800x600 field with the player character and
 - **Right Arrow** or **D** - Move player right
 - **Spacebar** - Shoot rope upward
 - **F3** - Toggle debug overlay (shows FPS, ball count, active power-up state)
+- **TAB** - Toggle statistics screen (shows gameplay metrics)
 - **Close Window** or **Alt+F4** - Exit game
 
 ### Objective:

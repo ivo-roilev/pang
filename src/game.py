@@ -697,10 +697,6 @@ class Game:
         
         # Clear score popups when starting new level
         self.score_manager.clear_popups()
-        
-        # Reset combo for new level
-        self.score_manager.combo_multiplier = 1
-        self.score_manager.combo_timer = 0
     
     def update_game_over(self):
         """Update game over state and handle restart input.

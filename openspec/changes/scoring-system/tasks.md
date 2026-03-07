@@ -7,7 +7,7 @@
 ## 2. Core Scoring Implementation
 
 - [x] 2.1 Implement base scoring events (ball destruction, power-up collection)
-- [x] 2.2 Add combo system with time-based multipliers
+- [x] 2.2 Add simple scoring without combo multipliers
 - [x] 2.3 Implement level completion bonuses
 - [x] 2.4 Add score calculation and validation
 
@@ -85,7 +85,7 @@
 - [x] 12.1 Modify ScoreManager.add_ball_score to create popups with ball position and points
 - [x] 12.2 Modify ScoreManager.add_power_up_score to create popups with power-up position and points
 - [x] 12.3 Add special handling for bonus score power-ups with distinct popup styling
-- [x] 12.4 Integrate combo multiplier display in popup text when active
+- [x] 12.4 Remove combo multiplier display from popup text
 
 ## 13. UI Rendering Integration
 

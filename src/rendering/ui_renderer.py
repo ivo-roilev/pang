@@ -360,7 +360,7 @@ class UIRenderer:
         )
 
     def render_score_hud(self, renderer, score_manager, level_manager) -> None:
-        """Render the score HUD overlay showing current score, combo, and high scores.
+        """Render the score HUD overlay showing current score and high scores.
         
         Args:
             renderer: The renderer instance
@@ -380,22 +380,11 @@ class UIRenderer:
             size=24
         )
         
-        # Combo multiplier (if active)
-        if score_manager.combo_multiplier > 1:
-            combo_y = score_y + line_height
-            combo_color = "yellow" if score_manager.combo_multiplier >= 5 else "white"
-            renderer.draw_text(
-                f"Combo x{score_manager.combo_multiplier}",
-                score_x, combo_y,
-                color=combo_color,
-                size=20
-            )
-        
         # Level high score (if exists)
         current_level = level_manager.get_current_level()
         level_high_score = score_manager.get_level_high_score(current_level)
         if level_high_score > 0:
-            high_score_y = score_y + (line_height * 2)
+            high_score_y = score_y + line_height
             renderer.draw_text(
                 f"Level Best: {level_high_score}",
                 score_x, high_score_y,
@@ -405,7 +394,7 @@ class UIRenderer:
         
         # Overall high score
         if score_manager.overall_high_score > 0:
-            overall_high_y = score_y + (line_height * 3)
+            overall_high_y = score_y + (line_height * 2)
             renderer.draw_text(
                 f"Best: {score_manager.overall_high_score}",
                 score_x, overall_high_y,
@@ -423,11 +412,8 @@ class UIRenderer:
                 # Calculate text dimensions for proper centering
                 text_size = popup.text_size
                 
-                # Show combo multiplier if active
-                if popup.show_combo and popup.combo_multiplier > 1:
-                    text = f"{int(popup.points)} x{popup.combo_multiplier}"
-                else:
-                    text = f"{int(popup.points)}"
+                # Show only the score value (no combo multiplier)
+                text = f"{int(popup.points)}"
                 
                 # Ensure text is a proper string for pygame
                 text = str(text)

@@ -27,10 +27,6 @@ class ScorePopup:
         self.initial_y = y
         self.gravity = 200  # pixels/s² downward acceleration
         
-        # Combo display properties
-        self.show_combo = False
-        self.combo_multiplier = 1
-        
     def _calculate_text_size(self, points: int) -> int:
         """Calculate text size based on score value."""
         if points >= 1000:
@@ -100,50 +96,29 @@ class ScoreManager:
         self.load_statistics()
     
     def add_score(self, points: int, x: float = None, y: float = None, color: Tuple[int, int, int] = CONFIG["SCORE_POPUP_COLOR"]) -> int:
-        """Add points to current score with combo multiplier."""
-        # Apply combo multiplier to score calculation
-        final_points = points * self.combo_multiplier
-        
-        # Update scores
-        self.current_score += final_points
-        self.level_score += final_points
+        """Add points to current score."""
+        # Update scores (no combo multiplier)
+        self.current_score += points
+        self.level_score += points
         
         # Create visual popup if position provided
         if x is not None and y is not None:
-            # Include combo multiplier in popup if active
-            popup_points = points
-            if self.combo_multiplier > 1:
-                # For combo popups, show the total with multiplier
-                popup_points = final_points
-                color = CONFIG["COMBO_POPUP_COLOR"]
-            
-            # Create popup with combo info
-            popup = ScorePopup(x, y, popup_points, color)
-            
-            # Store combo multiplier for display
-            popup.show_combo = self.combo_multiplier > 1
-            popup.combo_multiplier = self.combo_multiplier
-            
+            # Create popup without combo info
+            popup = ScorePopup(x, y, points, color)
             self.score_popups.append(popup)
         
-        # Update combo timer
-        self.combo_timer = self.combo_window
-        
         # Update statistics
-        self._update_statistic("total_points_earned", final_points)
+        self._update_statistic("total_points_earned", points)
         
-        return final_points
+        return points
     
     def add_ball_score(self, ball_size_level: int, x: float, y: float) -> int:
         """Add score for ball destruction."""
         base_points = self.ball_base_scores.get(ball_size_level, 10)
-        self.increment_combo()  # Start/increment combo
         return self.add_score(base_points, x, y, CONFIG["SCORE_POPUP_COLOR"])
     
     def add_power_up_score(self, power_up_type: str, x: float, y: float) -> int:
         """Add score for power-up collection."""
-        self.increment_combo()  # Start/increment combo
-        
         # Bonus score power-ups give extra points with special styling
         if power_up_type == "BONUS_SCORE":
             # Use special gold color for bonus score popups

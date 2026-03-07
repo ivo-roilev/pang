@@ -120,12 +120,14 @@ Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on 
 - Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+), weighted rarity selection
 - **Smart duplicate prevention:** Re-rolls for different power-up type if duplicate would spawn (max 3 attempts)
 - **Score popups:** Dynamic text size and duration based on score value (0.5s-1.2s), no plus symbols, clear on level end
+- **Scoring System:** Simple point-based scoring without combo multipliers. Points awarded for ball destruction (based on size), power-up collection, and level completion. High score tracking for individual levels and overall best performance.
+- **Bonus Score Power-ups:** Special gold-colored power-ups that award 500 points instantly upon collection.
 - Expiration warning: icon/timer flicker in last 1.5 seconds
 - Power-Up UI: active icon, duration timer bar, collection particle burst
 - Rope enhancements: multiple simultaneous ropes, anchoring
 - Ball effect states: slow (25% speed) and freeze (complete stop)
 
-**Not included:** Scoring, lives system, sound effects, persistence
+**Not included:** Lives system, sound effects, persistence
 
 ---
 

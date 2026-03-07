@@ -46,6 +46,14 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Example:** "The Ball entity has position, velocity, and radius."  
 **See Also:** [Game Object Pattern](#), [Component Pattern](#)
 
+### ScoreManager
+**Definition:** Core scoring system component that tracks points, high scores, statistics, and visual score popups without combo multipliers.
+**Context:** Central hub for all scoring events including ball destruction, power-up collection, and level completion bonuses.
+**Key Methods:** add_score(), add_ball_score(), add_power_up_score(), add_level_completion_bonus(), update_popups(), clear_popups().
+**Data Tracked:** current_score, level_score, high_scores (per level), overall_high_score, statistics (games played, balls destroyed, accuracy).
+**Persistence:** Saves high scores and statistics to JSON files in user home directory.
+**Related:** ScorePopup, UIRenderer, game loop integration, statistics tracking.
+
 ### ScorePopup
 **Definition:** Visual feedback entity that displays points gained from gameplay actions with floating animation and dynamic duration based on score value.
 **Context:** Part of scoring system, provides immediate visual feedback for ball destruction and power-up collection.

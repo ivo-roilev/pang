@@ -14,22 +14,21 @@ The timing is ideal because all core gameplay mechanics are implemented and stab
 
 ## What Changes
 
-- **Add Score Manager**: New component to track points, multipliers, and statistics
-- **Scoring Events**: Points awarded for ball splits, power-up collection, speed bonuses, and level completion
-- **Combo System**: Chain bonus for rapid successive actions (multiple ball splits, quick power-up collection)
+- **Add Score Manager**: New component to track points and statistics
+- **Scoring Events**: Points awarded for ball splits, power-up collection, and level completion
 - **High Score Storage**: Local persistence of best scores per level and overall
-- **Score Display**: Real-time HUD overlay showing current score, combo multiplier, and high score
+- **Score Display**: Real-time HUD overlay showing current score and high scores
 - **Statistics Tracking**: Games played, balls destroyed, power-ups collected, accuracy metrics
 - **Visual Score Popups**: Display floating text showing points earned when balls are destroyed or power-ups are collected
 - **Bonus Score Power-ups**: Add new instant-effect power-ups that award bonus points immediately upon collection
-- **Popup Animation System**: Create animated score text that floats upward and fades out over 2 seconds
-- **Color-coded Feedback**: Different colors for different score events (white for balls, gold for power-ups, special colors for bonus scores)
+- **Popup Animation System**: Create animated score text that floats upward and fades out over varying durations
+- **Color-coded Feedback**: Different colors for different score events (white for balls, gold for power-ups, special gold for bonus scores)
 
 ## Capabilities
 
 ### New Capabilities
 
-- **scoring**: Core scoring system with points, multipliers, combos, and persistence
+- **scoring**: Core scoring system with points and persistence
 - **high-scores**: Local storage and display of best performance records
 - **statistics**: Gameplay metrics tracking for player improvement
 - **score-popups**: Visual feedback system displaying floating score text with animations
