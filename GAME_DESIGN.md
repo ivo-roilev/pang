@@ -20,7 +20,7 @@ Six power-up types unlock progressively through levels:
 - **Slow Time** (level 11): Balls move at 25% speed
 - **Freeze** (level 13): Balls stop completely for 3 seconds
 
-Spawn chance increases with level (15% → 30%), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
+Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
 
 ---
 
@@ -117,7 +117,7 @@ Spawn chance increases with level (15% → 30%), and rarity tiers control type d
 - Level-based unlocks (Multi-Rope at level 3 through Freeze at level 13)
 - Multi-Rope and Anchor Rope are permanent until replaced by another power-up or the level ends
 - **Rope slot rules:** Multi-Rope and Anchor Rope are mutually exclusive modes with different slot behaviours. Multi-Rope raises the rope limit to 3; all ropes behave like the standard rope — they extend upward and disappear when they hit the ceiling. Anchor Rope keeps the single-rope limit; fired ropes stick to the ceiling instead of disappearing and hold their slot until a ball destroys them, preventing the player from firing again until then.
-- Spawn chance scales with level (0% → 30% → 50% → 100%), weighted rarity selection
+- Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+), weighted rarity selection
 - **Smart duplicate prevention:** Re-rolls for different power-up type if duplicate would spawn (max 3 attempts)
 - **Score popups:** Dynamic text size and duration based on score value (0.5s-1.2s), no plus symbols, clear on level end
 - Expiration warning: icon/timer flicker in last 1.5 seconds

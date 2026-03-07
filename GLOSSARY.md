@@ -102,13 +102,13 @@ Player ability to advance through countdown sequences (welcome intro, level read
 ### Splitting / Ball Splits (Phase 4)
 When a ball breaks into smaller balls. Two medium balls split into four smaller balls, and so on.
 
-### Lives (Phase 5)
+### Lives — Planned (not yet scheduled)
 How many times you can touch a hazard before the game is completely lost. Each touch costs one life.
 
-### Score (Phase 5)
+### Score — See scoring-system change (openspec/changes/scoring-system/)
 Points you earn for destroying hazards and winning levels. Higher scores are better.
 
-### Sound Effects (Phase 5)
+### Sound Effects — Planned (not yet scheduled)
 Audio for game events: bounces, rope firing, ball splitting, game over, winning.
 
 ---

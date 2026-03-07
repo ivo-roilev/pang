@@ -76,14 +76,14 @@
 
 ### 9. Fix GLOSSARY.md
 
-- [ ] 9.1 Update "Future Game Terms" section: change "Lives (Phase 5)" to "Lives — Planned (not yet scheduled)"
-- [ ] 9.2 Change "Score (Phase 5)" to "Score — See scoring-system change (openspec/changes/scoring-system/)"
-- [ ] 9.3 Change "Sound Effects (Phase 5)" to "Sound Effects — Planned (not yet scheduled)"
+- [x] 9.1 Update "Future Game Terms" section: change "Lives (Phase 5)" to "Lives — Planned (not yet scheduled)"
+- [x] 9.2 Change "Score (Phase 5)" to "Score — See scoring-system change (openspec/changes/scoring-system/)"
+- [x] 9.3 Change "Sound Effects (Phase 5)" to "Sound Effects — Planned (not yet scheduled)"
 
 ### 10. Fix README.md
 
-- [ ] 10.1 Expand documentation section to reference all 7 phases (archive paths), standalone specs, and scoring-system change
-- [ ] 10.2 Add reference to GAME_DESIGN.md in the phase features section ("See GAME_DESIGN.md for full design rationale")
+- [x] 10.1 Expand documentation section to reference all 7 phases (archive paths), standalone specs, and scoring-system change
+- [x] 10.2 Add reference to GAME_DESIGN.md in the phase features section ("See GAME_DESIGN.md for full design rationale")
 
 ### 11. Fix Standalone Spec Purpose Fields
 
@@ -97,10 +97,10 @@
 
 ### 12. Fix GAME_DESIGN.md Spawn Chance Inconsistency
 
-- [ ] 12.1 Read `src/config.py` to find the implemented spawn chance values (source of truth)
-- [ ] 12.2 Update Core Gameplay section to match implemented values
-- [ ] 12.3 Update Phase 7 section to match implemented values
-- [ ] 12.4 Verify both sections now state the same values
+- [x] 12.1 Read `src/config.py` to find the implemented spawn chance values (source of truth)
+- [x] 12.2 Update Core Gameplay section to match implemented values
+- [x] 12.3 Update Phase 7 section to match implemented values
+- [x] 12.4 Verify both sections now state the same values
 
 ### 13. Add Cross-References Between Glossaries
 

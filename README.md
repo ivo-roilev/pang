@@ -70,6 +70,8 @@ An incremental game development project following learning principles and spec-d
 - ✅ Stacked power-up HUD (one row per active effect, rope shown without timer bar)
 - ✅ `DEBUG_FORCE_POWER_UP` config key to force a specific type on every ball pop
 
+> See [GAME_DESIGN.md](GAME_DESIGN.md) for full design rationale, phase breakdown, and architectural decisions.
+
 ---
 
 ## Requirements
@@ -231,11 +233,30 @@ position += velocity * delta_time
 
 ## Documentation
 
-- **INITIAL_REQUEST.md** - Project rules and philosophy
-- **GAME_DESIGN.md** - Complete 7-phase game design
-- **DECISIONS.md** - Architectural decisions with rationale
-- **TECHNOLOGY_DECISION.md** - Why Python + Pygame chosen
-- **openspec/changes/phase-1-canvas-player/** - Phase 1 specifications
+### Root Documents
+- **[INITIAL_REQUEST.md](INITIAL_REQUEST.md)** — Project rules and philosophy (all 10 rules)
+- **[GAME_DESIGN.md](GAME_DESIGN.md)** — Complete 7-phase game design and rationale
+- **[DECISIONS.md](DECISIONS.md)** — Architectural decisions with rationale and alternatives
+- **[TECHNOLOGY_DECISION.md](TECHNOLOGY_DECISION.md)** — Why Python + Pygame chosen
+
+### Phase Archives (`openspec/changes/archive/`)
+Each folder contains the full spec, design doc, and task list for that phase:
+- `2026-03-05-phase-1-canvas-player/` — Phase 1: Core Canvas & Player
+- `2026-03-05-phase-2-physics-hazards/` — Phase 2: Physics & Hazards
+- `2026-03-05-phase-3-rope-mechanics/` — Phase 3: Rope Mechanics
+- `2026-03-05-phase-4-ball-splitting/` — Phase 4: Ball Splitting & Win Condition
+- `2026-03-05-phase-5-multi-level/` — Phase 5: Multi-level & Variants
+- `2026-03-05-phase-6-polish-juice/` — Phase 6: Polish & Juice
+- `2026-03-06-phase-7-powerups/` — Phase 7: Power-Ups
+
+### Standalone Feature Specs (`openspec/specs/`)
+Feature-level specifications extracted from phases for independent reuse:
+`ball-size-hierarchy`, `ball-splitting`, `ball-visuals`, `camera-shake`, `canvas-player`,
+`countdown-skip`, `countdown-transitions`, `level-management`, `particle-effects`, `physics-hazards`, `rope-mechanics`
+
+### Active Changes (`openspec/changes/`)
+- `scoring-system/` — Scoring system implementation (in-progress)
+- `docs-restructuring/` — Documentation cleanup (in-progress)
 
 ---
 
