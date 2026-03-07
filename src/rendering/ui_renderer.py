@@ -241,6 +241,178 @@ class UIRenderer:
             self.flicker_timer = current_time
             self.show_flicker = not self.show_flicker
     
+    def render_statistics_screen(self, renderer, score_manager) -> None:
+        """Render a statistics overlay showing gameplay metrics.
+        
+        Args:
+            renderer: The renderer instance
+            score_manager: The ScoreManager instance
+        """
+        # Statistics display position (center of screen)
+        center_x = CONFIG["FIELD_WIDTH"] // 2
+        center_y = CONFIG["FIELD_HEIGHT"] // 2
+        line_height = 22
+        start_y = center_y - 150
+        
+        # Background panel for readability
+        panel_width = 400
+        panel_height = 320
+        panel_x = center_x - panel_width // 2
+        panel_y = center_y - panel_height // 2
+        
+        # Draw semi-transparent background
+        renderer.draw_rect(panel_x, panel_y, panel_width, panel_height, (0, 0, 0), alpha=180)
+        
+        # Title
+        renderer.draw_text(
+            "GAME STATISTICS",
+            center_x, start_y,
+            color="cyan",
+            size=28
+        )
+        
+        # Statistics content
+        stats = score_manager.statistics
+        y_offset = start_y + line_height * 2
+        
+        # Games played
+        renderer.draw_text(
+            f"Games Played: {stats.get('games_played', 0)}",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Total balls destroyed
+        y_offset += line_height
+        renderer.draw_text(
+            f"Total Balls Destroyed: {stats.get('total_balls_destroyed', 0)}",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Total power-ups collected
+        y_offset += line_height
+        renderer.draw_text(
+            f"Power-ups Collected: {stats.get('total_powerups_collected', 0)}",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Accuracy
+        y_offset += line_height
+        accuracy = score_manager.calculate_accuracy()
+        renderer.draw_text(
+            f"Accuracy: {accuracy:.1f}%",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Max combo achieved
+        y_offset += line_height
+        renderer.draw_text(
+            f"Max Combo: {stats.get('max_combo_achieved', 1)}",
+            center_x, y_offset,
+            color="yellow",
+            size=20
+        )
+        
+        # Total points earned
+        y_offset += line_height
+        renderer.draw_text(
+            f"Total Points Earned: {stats.get('total_points_earned', 0)}",
+            center_x, y_offset,
+            color="gold",
+            size=20
+        )
+        
+        # Play time
+        y_offset += line_height
+        total_playtime = stats.get('total_playtime', 0)
+        hours = int(total_playtime // 3600)
+        minutes = int((total_playtime % 3600) // 60)
+        renderer.draw_text(
+            f"Total Play Time: {hours}h {minutes}m",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Highest level reached
+        y_offset += line_height
+        renderer.draw_text(
+            f"Highest Level: {stats.get('highest_level_reached', 1)}",
+            center_x, y_offset,
+            color="white",
+            size=20
+        )
+        
+        # Instructions
+        y_offset += line_height * 1.5
+        renderer.draw_text(
+            "Press TAB to close",
+            center_x, y_offset,
+            color="gray",
+            size=16
+        )
+
+    def render_score_hud(self, renderer, score_manager, level_manager) -> None:
+        """Render the score HUD overlay showing current score, combo, and high scores.
+        
+        Args:
+            renderer: The renderer instance
+            score_manager: The ScoreManager instance
+            level_manager: The LevelManager instance
+        """
+        # Score display position (top left)
+        score_x = 20
+        score_y = 30
+        line_height = 25
+        
+        # Current score
+        renderer.draw_text(
+            f"Score: {score_manager.current_score}",
+            score_x, score_y,
+            color="white",
+            size=24
+        )
+        
+        # Combo multiplier (if active)
+        if score_manager.combo_multiplier > 1:
+            combo_y = score_y + line_height
+            combo_color = "yellow" if score_manager.combo_multiplier >= 5 else "white"
+            renderer.draw_text(
+                f"Combo x{score_manager.combo_multiplier}",
+                score_x, combo_y,
+                color=combo_color,
+                size=20
+            )
+        
+        # Level high score (if exists)
+        current_level = level_manager.get_current_level()
+        level_high_score = score_manager.get_level_high_score(current_level)
+        if level_high_score > 0:
+            high_score_y = score_y + (line_height * 2)
+            renderer.draw_text(
+                f"Level Best: {level_high_score}",
+                score_x, high_score_y,
+                color="magenta",
+                size=18
+            )
+        
+        # Overall high score
+        if score_manager.overall_high_score > 0:
+            overall_high_y = score_y + (line_height * 3)
+            renderer.draw_text(
+                f"Best: {score_manager.overall_high_score}",
+                score_x, overall_high_y,
+                color="magenta",
+                size=18
+            )
+
     def render_score_popups(self, renderer, score_manager) -> None:
         """Render score popups with floating animation."""
         for popup in score_manager.score_popups:
@@ -248,19 +420,29 @@ class UIRenderer:
             if alpha > 0:  # Only render if visible
                 color = popup.color[:3]  # Remove alpha channel for pygame font rendering
                 
-                # Show only the score value (no plus sign)
-                text = f"{int(popup.points)}"
+                # Calculate text dimensions for proper centering
+                text_size = popup.text_size
+                
+                # Show combo multiplier if active
+                if popup.show_combo and popup.combo_multiplier > 1:
+                    text = f"{int(popup.points)} x{popup.combo_multiplier}"
+                else:
+                    text = f"{int(popup.points)}"
                 
                 # Ensure text is a proper string for pygame
                 text = str(text)
                 
                 # Render text with shadow for better visibility using dynamic text size
                 shadow_color = (0, 0, 0)  # Black shadow
+                
+                # Draw shadow (offset by 1 pixel)
                 renderer.draw_text(
                     text, popup.x + 1, popup.y + 1, 
-                    color=shadow_color, size=popup.text_size
+                    color=shadow_color, size=text_size
                 )
+                
+                # Draw main text - centered on the popup position
                 renderer.draw_text(
                     text, popup.x, popup.y, 
-                    color=color, size=popup.text_size
+                    color=color, size=text_size
                 )

@@ -27,6 +27,10 @@ class ScorePopup:
         self.initial_y = y
         self.gravity = 200  # pixels/s² downward acceleration
         
+        # Combo display properties
+        self.show_combo = False
+        self.combo_multiplier = 1
+        
     def _calculate_text_size(self, points: int) -> int:
         """Calculate text size based on score value."""
         if points >= 1000:
@@ -106,9 +110,21 @@ class ScoreManager:
         
         # Create visual popup if position provided
         if x is not None and y is not None:
-            # Show only the base points (not total with multiplier)
-            popup_text = f"+{points}"
-            self.score_popups.append(ScorePopup(x, y, points, color))
+            # Include combo multiplier in popup if active
+            popup_points = points
+            if self.combo_multiplier > 1:
+                # For combo popups, show the total with multiplier
+                popup_points = final_points
+                color = CONFIG["COMBO_POPUP_COLOR"]
+            
+            # Create popup with combo info
+            popup = ScorePopup(x, y, popup_points, color)
+            
+            # Store combo multiplier for display
+            popup.show_combo = self.combo_multiplier > 1
+            popup.combo_multiplier = self.combo_multiplier
+            
+            self.score_popups.append(popup)
         
         # Update combo timer
         self.combo_timer = self.combo_window
@@ -128,9 +144,11 @@ class ScoreManager:
         """Add score for power-up collection."""
         self.increment_combo()  # Start/increment combo
         
-        # Bonus score power-ups give extra points
+        # Bonus score power-ups give extra points with special styling
         if power_up_type == "BONUS_SCORE":
-            return self.add_score(self.bonus_power_up_score, x, y, CONFIG["COMBO_POPUP_COLOR"])
+            # Use special gold color for bonus score popups
+            bonus_color = (255, 215, 0)  # Gold color
+            return self.add_score(self.bonus_power_up_score, x, y, bonus_color)
         else:
             return self.add_score(self.power_up_score, x, y, CONFIG["COMBO_POPUP_COLOR"])
     
@@ -159,12 +177,16 @@ class ScoreManager:
     
     def increment_combo(self):
         """Increment combo multiplier and update combo statistics."""
-        self.combo_multiplier = min(self.combo_multiplier + 1, CONFIG["MAX_COMBO_MULTIPLIER"])
+        if self.combo_timer <= 0:
+            # Start new combo
+            self.combo_multiplier = 2
+        else:
+            # Increment existing combo
+            self.combo_multiplier = min(self.combo_multiplier + 1, CONFIG["MAX_COMBO_MULTIPLIER"])
+        
+        self.combo_timer = self.combo_window
         self._update_statistic("max_combo_achieved", self.combo_multiplier)
         self._update_statistic("total_combos_started", 1)
-        if self.combo_timer <= 0:
-            self.combo_multiplier = 2  # start new combo
-        self.combo_timer = self.combo_window
     
     def add_ball_destruction(self, ball_size_level: int):
         """Track ball destruction statistics."""

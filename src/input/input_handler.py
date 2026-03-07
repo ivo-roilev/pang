@@ -32,6 +32,8 @@ class InputHandler:
         self._debug_just_pressed = False
         self._any_key_was_pressed = False
         self._any_key_just_pressed = False
+        self._stats_was_pressed = False
+        self._stats_just_pressed = False
     
     def update(self):
         """
@@ -49,6 +51,10 @@ class InputHandler:
         current_debug_pressed = bool(self.keys and self.keys[pygame.K_F3])
         self._debug_just_pressed = current_debug_pressed and not self._debug_was_pressed
         self._debug_was_pressed = current_debug_pressed
+
+        current_stats_pressed = bool(self.keys and self.keys[pygame.K_TAB])
+        self._stats_just_pressed = current_stats_pressed and not self._stats_was_pressed
+        self._stats_was_pressed = current_stats_pressed
 
         # Track any key press (edge-triggered) for countdown skipping
         current_any_pressed = bool(self.keys and any(self.keys))
@@ -111,3 +117,14 @@ class InputHandler:
             bool: True if any key was just pressed this frame, False otherwise
         """
         return self._any_key_just_pressed
+
+    def is_stats_toggle_pressed(self):
+        """
+        Check if statistics screen toggle (TAB) was triggered this frame.
+
+        Returns True only on the key-down edge, not while held.
+
+        Returns:
+            bool: True if TAB was just pressed this frame, False otherwise
+        """
+        return self._stats_just_pressed

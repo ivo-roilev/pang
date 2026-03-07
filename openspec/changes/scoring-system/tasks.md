@@ -25,18 +25,18 @@
 
 ## 5. UI Integration
 
-- [ ] 5.1 Create score HUD rendering in UIRenderer
-- [ ] 5.2 Add combo multiplier visual feedback
-- [ ] 5.3 Implement high score indicators
-- [ ] 5.4 Add statistics display screen
+- [x] 5.1 Create score HUD rendering in UIRenderer
+- [x] 5.2 Add combo multiplier visual feedback
+- [x] 5.3 Implement high score indicators
+- [x] 5.4 Add statistics display screen
 
 ## 6. Game Integration
 
 - [x] 6.1 Wire ScoreManager into game loop
 - [x] 6.2 Add scoring events to ball destruction
 - [x] 6.3 Add scoring to power-up collection
-- [ ] 6.4 Integrate level completion scoring
-- [ ] 6.5 Connect combo system to gameplay actions
+- [x] 6.4 Integrate level completion scoring
+- [x] 6.5 Connect combo system to gameplay actions
 
 ## 7. Testing
 
@@ -84,15 +84,15 @@
 
 - [x] 12.1 Modify ScoreManager.add_ball_score to create popups with ball position and points
 - [x] 12.2 Modify ScoreManager.add_power_up_score to create popups with power-up position and points
-- [ ] 12.3 Add special handling for bonus score power-ups with distinct popup styling
-- [ ] 12.4 Integrate combo multiplier display in popup text when active
+- [x] 12.3 Add special handling for bonus score power-ups with distinct popup styling
+- [x] 12.4 Integrate combo multiplier display in popup text when active
 
 ## 13. UI Rendering Integration
 
 - [x] 13.1 Add popup rendering method to UIRenderer class — render_score_popups method
-- [ ] 13.2 Implement popup text rendering with proper font sizing and centering
+- [x] 13.2 Implement popup text rendering with proper font sizing and centering
 - [x] 13.3 Add popup rendering to main game loop — call after entities but before HUD
-- [ ] 13.4 Handle popup cleanup during level transitions and game state changes
+- [x] 13.4 Handle popup cleanup during level transitions and game state changes
 
 ## 9. Score Popup Configuration
 

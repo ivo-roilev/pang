@@ -58,6 +58,9 @@ class Game:
         # Game restart tracking
         self._restart_key_count = 0
         self._restart_last_key_time = 0.0
+        
+        # Statistics screen toggle
+        self.show_statistics_screen = False
 
     def init(self):
         """Initialize game systems."""
@@ -302,6 +305,10 @@ class Game:
             # Toggle debug overlay with F3
             if self.input_handler.is_debug_toggle_pressed():
                 self.show_debug_overlay = not self.show_debug_overlay
+            
+            # Toggle statistics screen with TAB
+            if self.input_handler.is_stats_toggle_pressed():
+                self.show_statistics_screen = not self.show_statistics_screen
 
             # Task 5: fire rope on key press (not while key is held).
             if self.input_handler.is_shoot_pressed():
@@ -432,6 +439,13 @@ class Game:
             
             # Phase 5: Check win condition and trigger level complete
             if self.ball_manager.check_win_condition():
+                # Add level completion bonus
+                self.score_manager.add_level_completion_bonus()
+                # Check for high score
+                current_level = self.level_manager.get_current_level()
+                if self.score_manager.check_high_score(current_level):
+                    # Could add visual indicator for new high score here
+                    pass
                 self.start_level_complete_pause()
         
         elif self.state == "initial_welcome":
@@ -485,6 +499,14 @@ class Game:
         
         # Phase 7: Render power-up UI overlay
         self.ui_renderer.render_power_up_hud(self.renderer, self.power_up_manager)
+        
+        # Render score HUD (only during playing state)
+        if self.state == "playing":
+            self.ui_renderer.render_score_hud(self.renderer, self.score_manager, self.level_manager)
+        
+        # Render statistics screen if active (only during playing state)
+        if self.show_statistics_screen and self.state == "playing":
+            self.ui_renderer.render_statistics_screen(self.renderer, self.score_manager)
         
         # Phase 5: Render state-specific overlays
         if self.state == "initial_welcome":
@@ -672,6 +694,13 @@ class Game:
         
         # Phase 7: Remove all active power-up effects from entities
         PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+        
+        # Clear score popups when starting new level
+        self.score_manager.clear_popups()
+        
+        # Reset combo for new level
+        self.score_manager.combo_multiplier = 1
+        self.score_manager.combo_timer = 0
     
     def update_game_over(self):
         """Update game over state and handle restart input.
