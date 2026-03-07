@@ -52,14 +52,14 @@
 
 ### 6. Fix DECISIONS.md
 
-- [ ] 6.1 Remove the original planning-era phase list (Phase 5 = "Sound, Scores & Lives", Phase 6 = "Difficulty Scaling", Phase 7 = "Power-ups (Optional)")
-- [ ] 6.2 Keep the "Phase Structure Evolution" section but frame it clearly as historical ("Original → Implemented") 
-- [ ] 6.3 Update "Optional Phase 7" section to reflect power-ups were fully implemented
-- [ ] 6.4 Update "Open Questions" — mark resolved items (tech stack, power-up rates, difficulty curve) as resolved; note lives system was descoped
-- [ ] 6.5 Fix all `.js` file extensions to `.py` in code examples (File Organization, Entity System, etc.)
-- [ ] 6.6 Fix JavaScript code syntax to Python syntax in entity and game loop pattern examples
-- [ ] 6.7 Replace duplicated tech stack details with reference to TECHNOLOGY_DECISION.md (keep only a 1-2 line summary)
-- [ ] 6.8 Grep DECISIONS.md for `.js` — confirm 0 hits
+- [x] 6.1 Remove the original planning-era phase list (Phase 5 = "Sound, Scores & Lives", Phase 6 = "Difficulty Scaling", Phase 7 = "Power-ups (Optional)")
+- [x] 6.2 Keep the "Phase Structure Evolution" section but frame it clearly as historical ("Original → Implemented") 
+- [x] 6.3 Update "Optional Phase 7" section to reflect power-ups were fully implemented
+- [x] 6.4 Update "Open Questions" — mark resolved items (tech stack, power-up rates, difficulty curve) as resolved; note lives system was descoped
+- [x] 6.5 Fix all `.js` file extensions to `.py` in code examples (File Organization, Entity System, etc.)
+- [x] 6.6 Fix JavaScript code syntax to Python syntax in entity and game loop pattern examples
+- [x] 6.7 Replace duplicated tech stack details with reference to TECHNOLOGY_DECISION.md (keep only a 1-2 line summary)
+- [x] 6.8 Grep DECISIONS.md for `.js` — confirm 0 hits
 
 ### 7. Fix TECHNOLOGY_DECISION.md
 

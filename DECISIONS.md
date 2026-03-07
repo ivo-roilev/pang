@@ -13,14 +13,16 @@ This document captures architectural and process decisions made during project p
 - Produces playable milestones for validation
 - Allows revisiting earlier phases without disrupting later work
 
-**Phases:**
+**Phases (implemented):**
 1. Core Canvas & Player (rendering, input)
 2. Physics & Hazards (gravity, collision)
 3. Rope & Ball-Rope Interaction (projectiles)
 4. Ball Splitting & Win Condition (complexity)
-5. Sound, Scores & Lives (game management)
-6. Difficulty Scaling (balance)
-7. Power-ups (polish, optional)
+5. Multi-level & Variants (content depth)
+6. Polish & Juice (visual enhancements)
+7. Power-ups (fully implemented — see Phase Structure Evolution below)
+
+See [GAME_DESIGN.md](GAME_DESIGN.md) for detailed phase descriptions and rationale.
 
 ---
 
@@ -76,7 +78,7 @@ main
 **Examples:**
 - ✅ "Add player movement boundaries"
 - ✅ "Implement ball-rope collision detection"
-- ❌ "Update player.js" (too vague)
+- ❌ "Update player.py" (too vague)
 - ❌ "Fix typo" (unless critical bug)
 
 **Rationale:**
@@ -99,11 +101,11 @@ main
 **Structure:**
 ```
 src/
-├─ entities/      (Ball.js, Player.js, Rope.js)
-├─ physics/       (Collision.js, Gravity.js)
-├─ rendering/     (Renderer.js, CanvasRenderer.js)
-├─ input/         (InputHandler.js)
-└─ Game.js
+├─ entities/      (ball.py, player.py, rope.py, ball_manager.py, level_manager.py)
+├─ physics/       (collision.py)
+├─ rendering/     (renderer.py, pygame_renderer.py, camera.py, particle_system.py, ui_renderer.py)
+├─ input/         (input_handler.py)
+└─ game.py
 ```
 
 **Rationale:**
@@ -172,12 +174,15 @@ src/
 **Decision:** Object-oriented entities (not full ECS)
 
 **Pattern:**
-```javascript
-class Entity {
-    position, velocity, dimensions
-    update(deltaTime)
-    render(renderer)
-}
+```python
+class Entity:
+    def __init__(self):
+        self.position = {"x": 0, "y": 0}
+        self.velocity = {"x": 0, "y": 0}
+        self.dimensions = {"width": 0, "height": 0}
+
+    def update(self, delta_time): ...
+    def render(self, renderer): ...
 ```
 
 **Rationale:**
@@ -196,11 +201,13 @@ class Entity {
 **Decision:** Standard game loop (update before render)
 
 **Structure:**
-```
-loop(deltaTime):
-    handleInput()
-    update(deltaTime)
-    render()
+```python
+def start(self):
+    while self.running:
+        delta_time = ...
+        self.input_handler.update()
+        self.update(delta_time)
+        self.render()
 ```
 
 **Rationale:**
@@ -227,13 +234,17 @@ loop(deltaTime):
 
 ---
 
-### Optional Phase 7
-**Decision:** Power-ups marked as optional
+### Phase 7 — Power-ups (Fully Implemented)
+**Original decision:** Power-ups marked as optional stretch goal
 
-**Rationale:**
-- Not core gameplay (Phases 1-6 produce complete game)
-- Good stretch goal if time permits
-- Can be added post-release
+**Actual outcome:** Power-ups were fully implemented in Phase 7, including:
+- 6 power-up types: Speed Boost, Shield, Multi-Rope, Anchor Rope, Slow Time, Freeze
+- Stacking timed effects with independent timers
+- Exclusive rope modes (Multi-Rope vs Anchor Rope)
+- Power-up HUD overlay, particle effects on collection
+- Level-gated unlock system and weighted random spawning
+
+Phases 1–7 produce the complete game.
 
 ---
 
@@ -271,75 +282,39 @@ loop(deltaTime):
 
 ---
 
-## Open Questions
+## Open Questions (Resolved)
 
-These decisions are intentionally deferred:
+All originally deferred questions have been resolved:
 
-1. **Technology stack** - Decide at Phase 1 start based on goals
-2. **Score calculation** - Decide at Phase 5 based on gameplay feel
-3. **Lives system details** - Decide at Phase 5 (3 lives? Per level? Total?)
-4. **Difficulty curve** - Decide at Phase 6 after playtesting Phases 1-5
-5. **Power-up drop rates** - Decide at Phase 7 if implemented
+1. **Technology stack** ✅ — Python 3.9+ with Pygame 2.x. See [TECHNOLOGY_DECISION.md](TECHNOLOGY_DECISION.md) for full rationale.
+2. **Score calculation** ✅ — Size-based points (10/20/40/80/160) with combo multiplier up to 10×, power-up bonuses, and level completion bonus. Implemented in scoring-system change.
+3. **Lives system** ✅ (descoped) — Lives system was intentionally removed from scope. Single life per game; game over on ball contact. Restart by pressing any key 3 times.
+4. **Difficulty curve** ✅ — Progressive ball count and size scaling per level via mathematical generation formula in LevelManager.
+5. **Power-up drop rates** ✅ — Level-gated spawn chances: 0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+. Weighted random selection by rarity within spawning levels.
 
 ---
 
 ## Technology Stack
 
-### Language & Framework
-**Decision:** Python 3.9+ with Pygame 2.x
+**Decision:** Python 3.9+ with Pygame 2.x (entry point: `src/main.py`, install: `pip install pygame`)
 
-**Why Python:**
-- Beginner-friendly (junior developer focus)
-- Rapid iteration (no compilation)
-- Clear syntax (focus on game concepts, not language quirks)
-- Strong community for game dev
-- Ideal for learning game loops, physics, state management
-
-**Why Pygame:**
-- Mature and stable
-- Well-documented
-- Suitable for Phases 1-7
-- Cross-platform (Linux, macOS, Windows)
-
-**Rationale (per Rule 8 - Platform Agnosticism):**
-- Python chosen for Phase 1 speed and learning value
-- BUT architecture keeps game logic separate from rendering
-- Allows later porting to JavaScript (web), Rust, C++, etc.
-- **Only the Renderer implementation is Pygame-specific**
-- Game logic, physics, entities are platform-agnostic
-
-**Alternatives considered:**
-- JavaScript/Canvas → Better for web, but larger setup; deferred to potential "web port" phase
-- C++/Raylib → More professional, but too complex for junior dev learning
-- Console/ASCII → More portable, but limits Phases 5-7; worse for learning rendering
-- Rust → Great language, but steep learning curve + slower Phase 1 implementation
-
-**Setup Required:**
-```bash
-# Minimal dependencies
-pip install pygame
-```
-
-**Entry Point:**
-```
-src/main.py
-```
+Full rationale, porting strategy, and alternatives considered are documented in [TECHNOLOGY_DECISION.md](TECHNOLOGY_DECISION.md).
 
 ---
 
-## Phase Structure Evolution
+## Phase Structure Evolution (Historical)
 
-**Decision:** Updated Phase 5-7 structure to reflect newer development decisions
+The Phase 5-7 plan changed once during development. Both versions are recorded here as history.
 
-**Original Structure (Phase 1-2 Planning):**
+**Original plan (Phase 1-2 planning era):**
 - Phase 5: Sound, Scores & Lives
-- Phase 6: Difficulty Scaling  
+- Phase 6: Difficulty Scaling
 - Phase 7: Power-ups (Optional)
 
-**Evolved Structure (After Phase 3 Completion):**
+**Implemented plan (decided after Phase 3 completion):**
 - Phase 5: Multi-level & Variants
 - Phase 6: Polish & Juice
-- Phase 7: Scoring & Progression
+- Phase 7: Scoring & Progression (power-ups fully implemented, not optional)
 
 **Why the Change:**
 1. **Better Complexity Progression:** Multi-level content before visual polish creates more logical flow
