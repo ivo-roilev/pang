@@ -23,15 +23,26 @@ class TestLevelProgression(unittest.TestCase):
         """Advance game from initial welcome to level countdown."""
         self.game.welcome_start_time = 0
         self.game.update_initial_welcome()
+        
+        # Fast-forward through all welcome messages (4 messages = 4 seconds)
+        for _ in range(4):
+            self.game.current_message_index = _
+            self.game.welcome_start_time = 0
+            self.game.update_initial_welcome()
+        
+        # Should now be in countdown state
+        self.assertEqual(self.game.state, "level_countdown", "Should enter countdown after welcome")
 
     def _fast_forward_to_playing(self):
         """Advance game from non-playing intro states to playing."""
         self._fast_forward_to_level_countdown()
         self.game.countdown_start_time = 0
         self.game.update_countdown()
+        
+        # Should now be in playing state
+        self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
     
     def test_complete_level_flow(self):
-        """Test complete level from start to finish."""
         # Temporarily disable debug level for this test
         original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
         CONFIG["DEBUG_START_LEVEL"] = None

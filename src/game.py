@@ -545,11 +545,15 @@ class Game:
             elapsed = current_time - self.welcome_start_time
             
             # Calculate which message should be shown based on elapsed time
-            calculated_index = int(elapsed)
+            # Each message gets 1 second, except copyright which gets 2 seconds
+            if self.current_message_index < 2:  # "Welcome to Pang!" or "Copyright..."
+                message_duration = 1.0
+            else:  # "3" or "2" countdown numbers
+                message_duration = 1.0
             
-            # Only update if it's a progression (don't go backwards after skipping)
-            if calculated_index > self.current_message_index:
-                self.current_message_index = calculated_index
+            if elapsed >= message_duration:
+                self.current_message_index += 1
+                self.welcome_start_time = current_time  # Reset timer for next message
         
         if self.current_message_index >= len(CONFIG["WELCOME_MESSAGES"]):
             # Welcome finished, start level 1 countdown
@@ -638,6 +642,16 @@ class Game:
         """Update game over state and handle restart input."""
         current_time = time.time()
         
+        # Check for 'R' key for immediate restart (alternative to 3-key sequence)
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_r]:
+            print(f"DEBUG: Immediate restart with 'R' key")
+            self.restart_game()
+            return
+        
+        # Debug: Print game over state info
+        print(f"DEBUG: Game over update - state: {self.state}, key_count: {self._restart_key_count}, any_key: {self.input_handler.is_any_key_pressed()}")
+        
         # Check for key press
         if self.input_handler.is_any_key_pressed():
             # Reset counter if too much time has passed (2 seconds timeout)
@@ -646,9 +660,11 @@ class Game:
             
             self._restart_key_count += 1
             self._restart_last_key_time = current_time
+            print(f"DEBUG: Key pressed! Count: {self._restart_key_count}")
             
             # Check if 3 keys have been pressed
             if self._restart_key_count >= 3:
+                print(f"DEBUG: Restarting game! 3 keys pressed")
                 self.restart_game()
         else:
             # Reset counter if timeout expires
@@ -701,6 +717,9 @@ class Game:
         # Reset restart tracking
         self._restart_key_count = 0
         self._restart_last_key_time = 0
+        
+        # Reset input handler to clear any stuck key states
+        self.input_handler = InputHandler()
         
         # Return to initial welcome state
         self.start_initial_welcome()
