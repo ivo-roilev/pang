@@ -80,18 +80,15 @@ class PowerUpManager:
     
     def spawn_from_ball(self, ball_x: float, ball_y: float) -> Optional[PowerUp]:
         """Attempt to spawn a power-up from a destroyed ball.
-        
-        Different types of power-ups can coexist on the field and as active
-        effects simultaneously. However, a given type cannot spawn again while
-        an instance of that same type is already on the field (falling or
-        resting) or active as an effect on the player.  In particular, an active
-        rope power-up (MULTI_ROPE or ANCHOR_ROPE) will never drop from a ball —
-        the player always receives a different type instead.
-        
+
+        Each unlocked type is rolled independently.  If multiple types win their
+        roll, the one with the highest unlock_level drops (tiebreak: lowest
+        spawn_weight).  Only the active rope mode is excluded from dropping.
+
         Args:
             ball_x: X position of the destroyed ball
             ball_y: Y position of the destroyed ball
-            
+
         Returns:
             The spawned power-up if successful, None otherwise
         """
@@ -100,31 +97,17 @@ class PowerUpManager:
         if forced_type is not None:
             power_up_type = PowerUpType(forced_type)
         else:
-            # Normal path: roll spawn chance and select weighted type.
-            # _select_power_up_type already excludes in-play types from the pool.
-            if not self._roll_spawn_chance():
-                return None
-            
-            power_up_type = self._select_power_up_type()
+            # Normal path: independent per-type Bernoulli rolls.
+            power_up_type = self._roll_all_types()
             if power_up_type is None:
                 return None
-        
-        # Final guard: if the selected type is already active (most relevant for
-        # the debug path; the normal path's _select_power_up_type already excludes
-        # active types), re-select once.  This is also the explicit guarantee that
-        # an active rope power-up (MULTI_ROPE or ANCHOR_ROPE) can never drop again
-        # while it is in effect — the player will always get a *different* type.
-        if power_up_type in self._get_active_types():
-            power_up_type = self._select_power_up_type()
-            if power_up_type is None:
-                return None  # No other eligible types available; skip the drop
-        
+
         # Add random horizontal offset to avoid stacking on the same spot
         offset_x = random.uniform(-CONFIG["POWER_UP_SPAWN_OFFSET"], CONFIG["POWER_UP_SPAWN_OFFSET"])
-        
+
         power_up = PowerUp(ball_x + offset_x, ball_y, power_up_type)
         self.power_ups.append(power_up)
-        
+
         return power_up
     
     def check_collection(self, player_bounds: tuple) -> Optional[PowerUp]:
@@ -272,69 +255,50 @@ class PowerUpManager:
         self._recently_expired.clear()
     
     def _get_active_types(self) -> set:
-        """Return the set of power-up types currently in play.
-        
-        A type is "in play" if it is on the field (falling or resting, not yet
-        collected) or currently active as an effect on the player (rope mode or
-        timed effect). Used to prevent duplicate spawns of the same type.
-        
+        """Return the set of power-up types that are blocked from dropping.
+
+        Only the currently active rope mode is excluded.  Timed effects can
+        drop freely (collecting one while it is already active simply refreshes
+        the timer).
+
         Returns:
-            Set of PowerUpType values that should not spawn again yet
+            Set of PowerUpType values that should not be rolled this pop
         """
         active = set()
-        # Active rope mode (permanent effect)
+        # Only block the active rope mode — no other exclusions
         if self.rope_effect is not None:
             active.add(self.rope_effect)
-        # Active timed effects
-        active.update(self.timed_effects.keys())
-        # Entities currently on the field
-        for power_up in self.power_ups:
-            if not power_up.collected:
-                active.add(power_up.type)
         return active
 
-    def _roll_spawn_chance(self) -> bool:
-        """Roll for power-up spawn chance based on current level.
-        
+    def _roll_all_types(self) -> Optional[PowerUpType]:
+        """Roll independently for every unlocked type; return the single winner.
+
+        Each unlocked, eligible type is evaluated with its own Bernoulli trial
+        (random.random() < spawn_weight).  If multiple types win, the one with
+        the highest unlock_level drops.  Ties are broken by lowest spawn_weight
+        (rarer type takes precedence).  Returns None when no types win.
+
         Returns:
-            True if spawn should occur, False otherwise
+            The winning PowerUpType, or None if no types rolled a hit
         """
-        if self.current_level <= 2:
-            spawn_rate = CONFIG["POWER_UP_SPAWN_RATES"]["level_1_2"]
-        elif self.current_level <= 5:
-            spawn_rate = CONFIG["POWER_UP_SPAWN_RATES"]["level_3_5"]
-        elif self.current_level <= 8:
-            spawn_rate = CONFIG["POWER_UP_SPAWN_RATES"]["level_6_8"]
-        else:
-            spawn_rate = CONFIG["POWER_UP_SPAWN_RATES"]["level_9_plus"]
-        
-        return random.random() < spawn_rate
-    
-    def _select_power_up_type(self) -> Optional[PowerUpType]:
-        """Select a power-up type from unlocked types using weighted random.
-        
-        Types that are already in play (on field or active as an effect) are
-        excluded from the pool, preventing duplicate spawns of the same type.
-        
-        Returns:
-            Selected power-up type, or None if no eligible types are available
-        """
-        active_types = self._get_active_types()
-        unlocked_types = []
-        weights = []
-        
-        for type_name, config in CONFIG["POWER_UP_TYPES"].items():
-            if config["unlock_level"] <= self.current_level:
-                power_up_type = PowerUpType(type_name)
-                # Skip types that are already on the field or active as effects
-                if power_up_type not in active_types:
-                    unlocked_types.append(power_up_type)
-                    weights.append(config["spawn_weight"])
-        
-        if not unlocked_types:
+        blocked = self._get_active_types()
+        winners = []
+
+        for type_name, cfg in CONFIG["POWER_UP_TYPES"].items():
+            if cfg["unlock_level"] > self.current_level:
+                continue  # Not yet unlocked
+            power_up_type = PowerUpType(type_name)
+            if power_up_type in blocked:
+                continue  # Active rope mode — skip
+            if random.random() < cfg["spawn_weight"]:
+                winners.append((power_up_type, cfg["unlock_level"], cfg["spawn_weight"]))
+
+        if not winners:
             return None
-        
-        return random.choices(unlocked_types, weights=weights)[0]
+
+        # Pick the winner: highest unlock_level; tiebreak by lowest spawn_weight
+        winners.sort(key=lambda w: (-w[1], w[2]))
+        return winners[0][0]
     
     def get_power_ups(self) -> List[PowerUp]:
         """Return a copy of all active power-up entities on the field."""

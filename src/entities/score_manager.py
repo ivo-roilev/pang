@@ -86,7 +86,6 @@ class ScoreManager:
         
         # Scoring configuration
         self.ball_base_scores = CONFIG["BALL_BASE_SCORES"]
-        self.power_up_score = CONFIG["POWER_UP_SCORE"]
         self.bonus_power_up_score = CONFIG["BONUS_POWER_UP_SCORE"]
         self.level_completion_bonus = CONFIG["LEVEL_COMPLETION_BONUS"]
         self.combo_window = CONFIG["COMBO_WINDOW"]
@@ -118,14 +117,23 @@ class ScoreManager:
         return self.add_score(base_points, x, y, CONFIG["SCORE_POPUP_COLOR"])
     
     def add_power_up_score(self, power_up_type: str, x: float, y: float) -> int:
-        """Add score for power-up collection."""
-        # Bonus score power-ups give extra points with special styling
+        """Add score for power-up collection.
+
+        Only BONUS_SCORE awards points (1000, a full level-clear equivalent).
+        All other power-up types are gameplay advantages, not scoring events.
+
+        Args:
+            power_up_type: The type name string of the collected power-up
+            x: X position for score popup
+            y: Y position for score popup
+
+        Returns:
+            Points awarded (1000 for BONUS_SCORE, 0 for all other types)
+        """
         if power_up_type == "BONUS_SCORE":
-            # Use special gold color for bonus score popups
             bonus_color = (255, 215, 0)  # Gold color
             return self.add_score(self.bonus_power_up_score, x, y, bonus_color)
-        else:
-            return self.add_score(self.power_up_score, x, y, CONFIG["COMBO_POPUP_COLOR"])
+        return 0
     
     def add_level_completion_bonus(self) -> int:
         """Add level completion bonus."""

@@ -290,7 +290,7 @@ All originally deferred questions have been resolved:
 2. **Score calculation** ✅ — Size-based points (10/20/40/80/160) with combo multiplier up to 10×, power-up bonuses, and level completion bonus. Implemented in scoring-system change.
 3. **Lives system** ✅ (descoped) — Lives system was intentionally removed from scope. Single life per game; game over on ball contact. Restart by pressing any key 3 times.
 4. **Difficulty curve** ✅ — Progressive ball count and size scaling per level via mathematical generation formula in LevelManager.
-5. **Power-up drop rates** ✅ — Level-gated spawn chances: 0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+. Weighted random selection by rarity within spawning levels.
+5. **Power-up drop rates** ✅ — Independent per-type Bernoulli rolls (power-up-drop-rework). Each unlocked type independently rolls `random.random() < spawn_weight`. Density emerges naturally from unlock count. See change notes below.
 
 ---
 
@@ -359,6 +359,16 @@ The Phase 5-7 plan changed once during development. Both versions are recorded h
   - **Hidden cursor:** Mouse cursor hidden over game window for cleaner visual presentation
   - **Any-key countdown skip:** Changed countdown skip from space-only to any key via new `is_any_key_pressed()` input method
   - **One power-up limit (superseded):** Originally only one power-up could exist at a time (on field or as active effect). This rule was later redesigned — see "stacking power-up system" entry below.
+- **2026-03-07 (power-up-drop-rework):** Overhauled power-up drop selection model
+  - **Independent per-type rolls:** Replaced the single global spawn roll + weighted `random.choices` pool with independent Bernoulli trials per unlocked type. `spawn_weight` is now an absolute per-ball probability, not a relative share. Adding new types no longer dilutes existing drop rates.
+  - **Multi-winner resolution:** When multiple types win their roll, the one with the highest `unlock_level` drops (tiebreak: lowest `spawn_weight`). This ensures newer, higher-level types surface preferentially when two types roll lucky simultaneously.
+  - **New unlock order (odd levels from 3):** BONUS_SCORE (3) → ANCHOR_ROPE (5) → SLOW_TIME (7) → MULTI_ROPE (9) → SPEED_BOOST (11) → FREEZE (13) → SHIELD (15). Density ramp: 0% at levels 1–2, ~15% at 3, ~62% at 5, ~72% at 7, ~90% at 9, ~92% at 11, ~95% at 13, ~98% at 15.
+  - **Rope-only exclusion:** Only the active rope mode is blocked from dropping again. Timed effects can drop while already active (refreshes their timer on collection).
+  - **Splitting balls only:** Smallest balls (size_level == 1) never produce drops — `can_split()` guard added before `spawn_from_ball` in `game.py`.
+  - **No score for collecting power-ups:** Collecting any type except BONUS_SCORE now awards 0 points. BONUS_SCORE awards 1000 (matching level completion bonus). Power-ups are gameplay advantages, not scoring events.
+  - **`POWER_UP_SPAWN_RATES` removed:** The tier-based global spawn rate table is gone. Level gating is entirely handled by per-type `unlock_level`.
+  - **`rarity` field removed:** Superseded by `spawn_weight` + `unlock_level` — no longer meaningful.
+
 - **2026-03-06 (power-up rebalance):** Three power-up changes after further playtesting
   - **Piercing Rope removed:** Eliminated entirely — overlapped conceptually with Anchor Rope, simplified rope system to one special type. Enum, config, effects, player flag, rope flag, tests all cleaned up.
   - **Multi-Rope permanent:** Duration changed from 5.0s to None (no time-based expiry). Effect persists until replaced by collecting a different power-up.

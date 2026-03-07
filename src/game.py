@@ -221,8 +221,10 @@ class Game:
             gravity=CONFIG["POP_PARTICLE_GRAVITY"]
         )
         
-        # Phase 7: Attempt to spawn power-up from destroyed ball
-        self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
+        # Phase 7: Attempt to spawn power-up — only splitting balls drop power-ups.
+        # Smallest balls (size_level == 1) disappear cleanly with no drop.
+        if hit_ball.can_split():
+            self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
         
         # Add scoring event for ball destruction
         points = self.score_manager.add_ball_score(

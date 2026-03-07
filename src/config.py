@@ -91,70 +91,60 @@ CONFIG = {
     "CONFETTI_RADIUS": 3,       # Smaller particles for firework-like sparkle
     "CONFETTI_GRAVITY": 150,     # Stronger gravity to bring them down faster
     
-    # Phase 7 - Power-Up System
+    # Phase 7 / power-up-drop-rework - Power-Up System
+    # spawn_weight is an ABSOLUTE per-ball probability (0.0–1.0), not a relative weight.
+    # Each unlocked type is rolled independently on every ball destruction (splitting balls only).
+    # Density grows naturally as more types unlock at each odd level starting at 3.
     "POWER_UP_TYPES": {
-        "MULTI_ROPE": {
-            "unlock_level": 3,
-            "rarity": "common",       # 40% of spawns
-            "duration": None,          # Permanent until replaced
-            "spawn_weight": 0.40,
-            "color": (255, 200, 0),    # Orange
+        "BONUS_SCORE": {
+            "unlock_level": 3,         # First drop — gentle introduction
+            "duration": None,          # Instant effect
+            "spawn_weight": 0.15,      # 15% per pop once unlocked
+            "color": (255, 215, 0),    # Gold
             "shape": "star"
         },
-        "SPEED_BOOST": {
-            "unlock_level": 5,
-            "rarity": "common",       # 30% of spawns
-            "duration": 5.0,
-            "spawn_weight": 0.30,
-            "color": (0, 255, 255),    # Cyan
-            "shape": "circle"
-        },
-        "SHIELD": {
-            "unlock_level": 7,
-            "rarity": "uncommon",     # 15% of spawns
-            "duration": 5.0,
-            "spawn_weight": 0.15,
-            "color": (255, 255, 0),    # Yellow
-            "shape": "shield"
-        },
         "ANCHOR_ROPE": {
-            "unlock_level": 9,
-            "rarity": "rare",         # 4% of spawns
+            "unlock_level": 5,         # Second unlock
             "duration": None,          # Permanent until replaced
-            "spawn_weight": 0.04,
+            "spawn_weight": 0.66,      # 66% — dominant rope drop at this range
             "color": (128, 128, 128),  # Gray
             "shape": "anchor"
         },
         "SLOW_TIME": {
-            "unlock_level": 11,
-            "rarity": "rare",         # 0.9% of spawns
+            "unlock_level": 7,
             "duration": 10.0,
-            "spawn_weight": 0.009,
+            "spawn_weight": 0.25,
             "color": (100, 200, 255),  # Light blue
             "shape": "clock"
         },
+        "MULTI_ROPE": {
+            "unlock_level": 9,
+            "duration": None,          # Permanent until replaced
+            "spawn_weight": 0.66,      # 66% — dominant rope drop at this range
+            "color": (255, 200, 0),    # Orange
+            "shape": "star"
+        },
+        "SPEED_BOOST": {
+            "unlock_level": 11,
+            "duration": 5.0,
+            "spawn_weight": 0.20,
+            "color": (0, 255, 255),    # Cyan
+            "shape": "circle"
+        },
         "FREEZE": {
             "unlock_level": 13,
-            "rarity": "ultra_rare",   # 0.1% of spawns
             "duration": 3.0,
-            "spawn_weight": 0.001,
+            "spawn_weight": 0.40,
             "color": (200, 255, 255),  # Light cyan
             "shape": "snowflake"
         },
-        "BONUS_SCORE": {
-            "unlock_level": 2,
-            "rarity": "uncommon",     # 5% of spawns
-            "duration": None,          # Instant effect
-            "spawn_weight": 0.05,
-            "color": (255, 215, 0),    # Gold
-            "shape": "star"
-        }
-    },
-    "POWER_UP_SPAWN_RATES": {
-        "level_1_2": 0.0,    # no bonuses on the lower levels
-        "level_3_5": 0.30,    # 30% chance
-        "level_6_8": 0.50,    # Every second ball drops a bonus
-        "level_9_plus": 1.0,  # Bonus galore!
+        "SHIELD": {
+            "unlock_level": 15,
+            "duration": 5.0,
+            "spawn_weight": 0.50,
+            "color": (255, 255, 0),    # Yellow
+            "shape": "shield"
+        },
     },
     "POWER_UP_LIFETIME": 5.0,      # seconds before auto-despawn
     "POWER_UP_SIZE": 20,             # 20x20px collectible icons
@@ -189,8 +179,7 @@ CONFIG = {
         4: 80,
         5: 160,  # largest balls
     },
-    "POWER_UP_SCORE": 50,
-    "BONUS_POWER_UP_SCORE": 500,  # Special bonus score power-up
+    "BONUS_POWER_UP_SCORE": 1000,  # Collecting BONUS_SCORE is worth a full level-clear
     "LEVEL_COMPLETION_BONUS": 1000,
     "COMBO_WINDOW": 2.0,  # seconds for combo timing
     "MAX_COMBO_MULTIPLIER": 10,

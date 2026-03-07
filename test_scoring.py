@@ -25,9 +25,9 @@ def test_scoring_system():
     points = score_manager.add_ball_score(3, 400, 300)
     print(f"Added ball score (level 3): {points}, Total: {score_manager.current_score}")
     
-    # Add power-up score
+    # Add power-up score — non-BONUS types now award 0 points (gameplay advantage, not scoring)
     points = score_manager.add_power_up_score("MULTI_ROPE", 400, 300)
-    print(f"Added power-up score: {points}, Total: {score_manager.current_score}")
+    print(f"Added power-up score (MULTI_ROPE, should be 0): {points}, Total: {score_manager.current_score}")
     
     # Test combo system
     score_manager.increment_combo()
@@ -35,9 +35,9 @@ def test_scoring_system():
     print(f"Added ball score with combo: {points}, Total: {score_manager.current_score}")
     print(f"Combo multiplier: {score_manager.combo_multiplier}")
     
-    # Test bonus score power-up
+    # Test bonus score power-up (should award 1000)
     points = score_manager.add_power_up_score("BONUS_SCORE", 400, 300)
-    print(f"Added bonus score power-up: {points}, Total: {score_manager.current_score}")
+    print(f"Added bonus score power-up (should be 1000): {points}, Total: {score_manager.current_score}")
     
     # Test level completion bonus
     bonus = score_manager.add_level_completion_bonus()
