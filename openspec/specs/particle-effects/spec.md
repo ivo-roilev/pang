@@ -1,7 +1,7 @@
 # particle-effects Specification
 
 ## Purpose
-TBD - created by archiving change phase-6-polish-juice. Update Purpose after archive.
+Defines the particle system used for visual-only effects such as ball destruction bursts and power-up collection sparks. The ParticleSystem manages particle lifecycle (spawn, update, expire) with a configurable cap on total active particles. Extracted from Phase 6 for independent reuse.
 ## Requirements
 ### Requirement: Particle system manages visual-only particles
 The system SHALL provide a `ParticleSystem` class that manages a collection of `Particle` objects. Each particle has position, velocity, lifetime, age, color, and radius. The system SHALL update all particles each frame and remove particles whose age exceeds their lifetime. The system SHALL cap total active particles at 200.

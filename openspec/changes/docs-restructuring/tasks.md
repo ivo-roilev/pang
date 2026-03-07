@@ -87,13 +87,13 @@
 
 ### 11. Fix Standalone Spec Purpose Fields
 
-- [ ] 11.1 Fill purpose field in `openspec/specs/ball-size-hierarchy/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
-- [ ] 11.2 Fill purpose field in `openspec/specs/ball-visuals/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
-- [ ] 11.3 Fill purpose field in `openspec/specs/camera-shake/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
-- [ ] 11.4 Fill purpose field in `openspec/specs/countdown-transitions/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
-- [ ] 11.5 Fill purpose field in `openspec/specs/level-management/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
-- [ ] 11.6 Fill purpose field in `openspec/specs/particle-effects/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
-- [ ] 11.7 Grep `openspec/specs/` for "TBD" — confirm 0 hits
+- [x] 11.1 Fill purpose field in `openspec/specs/ball-size-hierarchy/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
+- [x] 11.2 Fill purpose field in `openspec/specs/ball-visuals/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
+- [x] 11.3 Fill purpose field in `openspec/specs/camera-shake/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
+- [x] 11.4 Fill purpose field in `openspec/specs/countdown-transitions/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
+- [x] 11.5 Fill purpose field in `openspec/specs/level-management/spec.md` (currently "TBD - created by archiving change phase-5-multi-level")
+- [x] 11.6 Fill purpose field in `openspec/specs/particle-effects/spec.md` (currently "TBD - created by archiving change phase-6-polish-juice")
+- [x] 11.7 Grep `openspec/specs/` for "TBD" — confirm 0 hits
 
 ### 12. Fix GAME_DESIGN.md Spawn Chance Inconsistency
 
@@ -114,11 +114,11 @@
 
 ### 15. Group B Verification
 
-- [ ] 15.1 Grep DECISIONS.md for `.js` — expect 0 hits
-- [ ] 15.2 Grep `openspec/specs/` for "TBD" — expect 0 hits
-- [ ] 15.3 Confirm copilot-instructions.md status matches README.md status
-- [ ] 15.4 Confirm GAME_DESIGN.md spawn chance values are internally consistent
-- [ ] 15.5 Confirm every root `.md` file has explicit references to its related detail docs
+- [x] 15.1 Grep DECISIONS.md for `.js` — expect 0 hits
+- [x] 15.2 Grep `openspec/specs/` for "TBD" — expect 0 hits
+- [x] 15.3 Confirm copilot-instructions.md status matches README.md status
+- [x] 15.4 Confirm GAME_DESIGN.md spawn chance values are internally consistent
+- [x] 15.5 Confirm every root `.md` file has explicit references to its related detail docs
 
 ---
 

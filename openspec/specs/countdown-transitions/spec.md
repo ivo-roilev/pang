@@ -1,7 +1,7 @@
 # countdown-transitions Specification
 
 ## Purpose
-TBD - created by archiving change phase-5-multi-level. Update Purpose after archive.
+Defines the countdown and transition message system used between game states. Covers the initial welcome sequence ("Ready?" / "Start!") shown on launch, level countdown messages between levels, and level complete pause messages. Extracted from Phase 5 for independent reuse.
 ## Requirements
 ### Requirement: Welcoming Message System
 The system SHALL display a welcoming message sequence when the game first starts, separate from level countdowns.

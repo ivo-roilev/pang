@@ -1,7 +1,7 @@
 # ball-visuals Specification
 
 ## Purpose
-TBD - created by archiving change phase-6-polish-juice. Update Purpose after archive.
+Defines ball color rendering rules — each ball renders in a size-based red gradient (light pink for the smallest, dark crimson for the largest). This spec ensures visual distinction between ball sizes and is independent of physics or splitting logic. Extracted from Phase 6 for independent reuse.
 ## Requirements
 ### Requirement: Balls render in size-based red gradient
 Each ball SHALL render in a color determined by its size level, using a gradient of red shades. The color mapping SHALL be: size 1 = (255, 180, 180) light pink, size 2 = (255, 100, 100) salmon, size 3 = (255, 50, 50) bright red, size 4 = (200, 0, 0) deep red, size 5+ = (140, 0, 0) dark crimson. Size levels beyond the defined list SHALL use the last (darkest) color.

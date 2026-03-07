@@ -1,7 +1,7 @@
 # level-management Specification
 
 ## Purpose
-TBD - created by archiving change phase-5-multi-level. Update Purpose after archive.
+Defines the progressive level system where each level increases difficulty through size-based ball configurations. The LevelManager generates level content using a mathematical formula that scales ball count and size with level number. Extracted from Phase 5 for independent reuse.
 ## Requirements
 ### Requirement: Progressive Level System
 The system SHALL implement a progressive level system where each level increases difficulty through size-based ball configurations.

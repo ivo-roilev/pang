@@ -1,7 +1,7 @@
 # ball-size-hierarchy Specification
 
 ## Purpose
-TBD - created by archiving change phase-5-multi-level. Update Purpose after archive.
+Defines the ball size tier system with specific radius values and splitting behavior. Each tier has a fixed radius, a color from the red gradient, and splitting rules — all tiers except the smallest split into two balls of the next tier down when destroyed. Extracted from Phase 5 for independent reuse.
 ## Requirements
 ### Requirement: Ball Size Tier Definition
 The system SHALL define ball size tiers with specific radius values and splitting behavior, allowing unlimited larger sizes.

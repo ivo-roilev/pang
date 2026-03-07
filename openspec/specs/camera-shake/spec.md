@@ -1,7 +1,7 @@
 # camera-shake Specification
 
 ## Purpose
-TBD - created by archiving change phase-6-polish-juice. Update Purpose after archive.
+Defines the camera shake effect triggered on player-ball collision. The Camera class manages a screen offset that is applied during rendering to simulate impact feedback. Shake intensity and duration are configurable. Extracted from Phase 6 for independent reuse.
 ## Requirements
 ### Requirement: Camera provides screen offset for shake effects
 The system SHALL provide a `Camera` class that manages a screen offset (x, y) for visual shake effects. The camera SHALL have a `start_shake(intensity, duration)` method, an `update(delta_time)` method, and a `get_offset()` method that returns the current displacement.
