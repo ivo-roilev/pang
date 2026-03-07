@@ -41,10 +41,10 @@
 
 ### 5. Group A Verification
 
-- [ ] 5.1 Confirm root directory has exactly 8 `.md` files: README, GAME_DESIGN, DECISIONS, TECHNOLOGY_DECISION, GLOSSARY, TECHNICAL_GLOSSARY, INITIAL_REQUEST, copilot-instructions
-- [ ] 5.2 Confirm `openspec/specs/` has 11 feature spec folders (multi-tier-balls removed)
-- [ ] 5.3 Grep for `CONTRADICTION_ANALYSIS` across all `.md` files — expect 0 hits
-- [ ] 5.4 Grep for `PLAYTESTING_GUIDE_PHASE_6` at root level — expect 0 hits
+- [x] 5.1 Confirm root directory has exactly 8 `.md` files: README, GAME_DESIGN, DECISIONS, TECHNOLOGY_DECISION, GLOSSARY, TECHNICAL_GLOSSARY, INITIAL_REQUEST, copilot-instructions
+- [x] 5.2 Confirm `openspec/specs/` has 11 feature spec folders (multi-tier-balls removed)
+- [x] 5.3 Grep for `CONTRADICTION_ANALYSIS` across all `.md` files — expect 0 hits
+- [x] 5.4 Grep for `PLAYTESTING_GUIDE_PHASE_6` at root level — expect 0 hits
 
 ---
 
