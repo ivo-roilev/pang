@@ -24,19 +24,19 @@ The power-up manager SHALL calculate spawn probability based on the current leve
 
 #### Scenario: Level 1–2 spawn rate
 - **WHEN** current level is 1 or 2
-- **THEN** spawn chance is 15% per ball destroyed (but no types are unlocked, so no spawns occur)
+- **THEN** spawn chance is 0% per ball destroyed (no bonuses on lower levels)
 
 #### Scenario: Level 3–5 spawn rate
 - **WHEN** current level is 3, 4, or 5
-- **THEN** spawn chance is 20% per ball destroyed
+- **THEN** spawn chance is 30% per ball destroyed
 
 #### Scenario: Level 6–8 spawn rate
 - **WHEN** current level is 6, 7, or 8
-- **THEN** spawn chance is 25% per ball destroyed
+- **THEN** spawn chance is 50% per ball destroyed (every second ball drops a bonus)
 
 #### Scenario: Level 9+ spawn rate
 - **WHEN** current level is 9 or higher
-- **THEN** spawn chance is 30% per ball destroyed
+- **THEN** spawn chance is 100% per ball destroyed (bonus galore!)
 
 ---
 

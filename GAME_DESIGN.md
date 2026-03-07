@@ -117,7 +117,7 @@ Spawn chance increases with level (15% → 30%), and rarity tiers control type d
 - Level-based unlocks (Multi-Rope at level 3 through Freeze at level 13)
 - Multi-Rope and Anchor Rope are permanent until replaced by another power-up or the level ends
 - **Rope slot rules:** Multi-Rope and Anchor Rope are mutually exclusive modes with different slot behaviours. Multi-Rope raises the rope limit to 3; all ropes behave like the standard rope — they extend upward and disappear when they hit the ceiling. Anchor Rope keeps the single-rope limit; fired ropes stick to the ceiling instead of disappearing and hold their slot until a ball destroys them, preventing the player from firing again until then.
-- Spawn chance scales with level (15% → 30%), weighted rarity selection
+- Spawn chance scales with level (0% → 30% → 50% → 100%), weighted rarity selection
 - Expiration warning: icon/timer flicker in last 1.5 seconds
 - Power-Up UI: active icon, duration timer bar, collection particle burst
 - Rope enhancements: multiple simultaneous ropes, anchoring
