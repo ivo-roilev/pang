@@ -126,48 +126,48 @@
 
 ### 16. Create ABOUT.md (T1.a — Game Pitch)
 
-- [ ] 16.1 Read first paragraph of GAME_DESIGN.md for source content
-- [ ] 16.2 Create `ABOUT.md` at project root: 10-15 line player-facing game pitch in excited, concise tone
-- [ ] 16.3 Mention: ropes, ball splitting, power-ups (name at least 3), progressive levels, lose condition
-- [ ] 16.4 Verify no technical terms, phase numbers, pixel values, or config references
+- [x] 16.1 Read first paragraph of GAME_DESIGN.md for source content
+- [x] 16.2 Create `docs/ABOUT.md`: 10-15 line player-facing game pitch in excited, concise tone
+- [x] 16.3 Mention: ropes, ball splitting, power-ups (name at least 3), progressive levels, lose condition
+- [x] 16.4 Verify no technical terms, phase numbers, pixel values, or config references
 
 ### 17. Create PLAYER_GUIDE.md (T1.b — Player Manual)
 
-- [ ] 17.1 Read GLOSSARY.md fully — identify all content to restructure
-- [ ] 17.2 Read README.md controls section for keyboard mappings
-- [ ] 17.3 Create `PLAYER_GUIDE.md` with these sections in order: Controls, Objective, The Ball, The Rope, Ball Splitting, Levels, Power-Ups, Visual Cues, Game Over & Restart
-- [ ] 17.4 Power-Ups section: include a table with all 6 types showing name, effect, unlock level, and duration
-- [ ] 17.5 Source all content from existing GLOSSARY.md entries — do not invent new mechanics
-- [ ] 17.6 Verify all 9 sections are present and substantive
+- [x] 17.1 Read GLOSSARY.md fully — identify all content to restructure
+- [x] 17.2 Read README.md controls section for keyboard mappings
+- [x] 17.3 Create `docs/PLAYER_GUIDE.md` with these sections in order: Controls, Objective, The Ball, The Rope, Ball Splitting, Levels, Power-Ups, Visual Cues, Game Over & Restart
+- [x] 17.4 Power-Ups section: include a table with all 6 types showing name, effect, unlock level, and duration
+- [x] 17.5 Source all content from existing GLOSSARY.md entries — do not invent new mechanics
+- [x] 17.6 Verify all 9 sections are present and substantive
 
 ### 18. Trim GLOSSARY.md to Appendix
 
-- [ ] 18.1 Shorten each glossary entry to 1-2 sentences maximum
-- [ ] 18.2 Replace detailed explanations with "See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details" links
-- [ ] 18.3 Keep alphabetical structure intact
-- [ ] 18.4 Verify no terms were removed — every previous entry still exists (just shortened)
+- [x] 18.1 Shorten each glossary entry to 1-2 sentences maximum
+- [x] 18.2 Replace detailed explanations with "See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details" links
+- [x] 18.3 Keep alphabetical structure intact
+- [x] 18.4 Verify no terms were removed — every previous entry still exists (just shortened)
 
 ### 19. Restructure README.md with Reading Guide
 
-- [ ] 19.1 Add a reading guide table at the very top of README.md routing Players → PLAYER_GUIDE.md, Reviewers/Managers → README + GAME_DESIGN, Developers → DECISIONS + openspec/
-- [ ] 19.2 Add the ABOUT.md game pitch (or a link to it) near the top for project context
-- [ ] 19.3 Add a clear visual divider (`---`) between the manager-friendly top half (status, features) and developer-friendly bottom half (install, tests, structure, config)
-- [ ] 19.4 Verify managers can stop reading at the divider with a complete picture
+- [x] 19.1 Add a reading guide table at the very top of README.md routing Players → PLAYER_GUIDE.md, Reviewers/Managers → README + GAME_DESIGN, Developers → DECISIONS + openspec/
+- [x] 19.2 Add the ABOUT.md game pitch (or a link to it) near the top for project context
+- [x] 19.3 Add a clear visual divider (`---`) between the manager-friendly top half (status, features) and developer-friendly bottom half (install, tests, structure, config)
+- [x] 19.4 Verify managers can stop reading at the divider with a complete picture
 
 ### 20. Trim GAME_DESIGN.md for Manager Audience
 
-- [ ] 20.1 Replace specific pixel values (e.g., "5px radius", "20×20px") with plain-English descriptions ("small/medium/large")
-- [ ] 20.2 Remove config key references (e.g., "CONFIG['BALL_COLORS']") — replace with "See openspec/specs/ for implementation details"
-- [ ] 20.3 Remove internal architecture references — replace with plain English
-- [ ] 20.4 Grep GAME_DESIGN.md for `px` — expect 0 hits
-- [ ] 20.5 Grep GAME_DESIGN.md for `CONFIG\[` — expect 0 hits
+- [x] 20.1 Replace specific pixel values (e.g., "5px radius", "20×20px") with plain-English descriptions ("small/medium/large")
+- [x] 20.2 Remove config key references (e.g., "CONFIG['BALL_COLORS']") — replace with "See openspec/specs/ for implementation details"
+- [x] 20.3 Remove internal architecture references — replace with plain English
+- [x] 20.4 Grep GAME_DESIGN.md for `px` — expect 0 hits
+- [x] 20.5 Grep GAME_DESIGN.md for `CONFIG\[` — expect 0 hits
 
 ### 21. Group C Verification
 
-- [ ] 21.1 Confirm ABOUT.md exists at root (10-20 lines, no technical terms)
-- [ ] 21.2 Confirm PLAYER_GUIDE.md exists at root with all 9 sections and complete power-up table
-- [ ] 21.3 Confirm GLOSSARY.md entries are max 2 sentences each with links to PLAYER_GUIDE.md
-- [ ] 21.4 Confirm README.md has reading guide table as first content section
-- [ ] 21.5 Confirm README.md has `---` divider between manager and developer sections
-- [ ] 21.6 Confirm root directory has exactly 10 `.md` files (8 existing + ABOUT.md + PLAYER_GUIDE.md)
-- [ ] 21.7 Scan all root `.md` files for broken internal markdown links — expect 0 broken links
+- [x] 21.1 Confirm `docs/ABOUT.md` exists (10-20 lines, no technical terms)
+- [x] 21.2 Confirm `docs/PLAYER_GUIDE.md` exists with all 9 sections and complete power-up table
+- [x] 21.3 Confirm `docs/GLOSSARY.md` entries are max 2 sentences each with links to PLAYER_GUIDE.md
+- [x] 21.4 Confirm README.md has reading guide table as first content section
+- [x] 21.5 Confirm README.md has `---` divider between manager and developer sections
+- [x] 21.6 Confirm root directory has exactly 2 `.md` files (README, copilot-instructions) and `docs/` has exactly 8 `.md` files
+- [x] 21.7 Scan all root and `docs/` `.md` files for broken internal markdown links — expect 0 broken links

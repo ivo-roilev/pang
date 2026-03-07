@@ -1,6 +1,16 @@
-# Pang Game - Phase 7: Power-Ups
+# Pang Game
 
-An incremental game development project following learning principles and spec-driven development.
+> **What is this?** See [docs/ABOUT.md](docs/ABOUT.md) for a quick game pitch.
+
+## Where to Start
+
+| I am a… | Start here |
+|---------|-----------|
+| **Player** | [docs/PLAYER_GUIDE.md](docs/PLAYER_GUIDE.md) — controls, objectives, power-ups |
+| **Reviewer / Manager** | This file + [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — what was built and why |
+| **Developer** | [docs/DECISIONS.md](docs/DECISIONS.md) + `openspec/` — architecture and task history |
+
+---
 
 ## Current Status
 
@@ -70,9 +80,11 @@ An incremental game development project following learning principles and spec-d
 - ✅ Stacked power-up HUD (one row per active effect, rope shown without timer bar)
 - ✅ `DEBUG_FORCE_POWER_UP` config key to force a specific type on every ball pop
 
-> See [GAME_DESIGN.md](GAME_DESIGN.md) for full design rationale, phase breakdown, and architectural decisions.
+> See [GAME_DESIGN.md](docs/GAME_DESIGN.md) for full design rationale, phase breakdown, and architectural decisions.
 
 ---
+
+> **For developers and contributors:** Installation, tests, configuration, and architecture are in the sections below.
 
 ## Requirements
 
@@ -234,10 +246,10 @@ position += velocity * delta_time
 ## Documentation
 
 ### Root Documents
-- **[INITIAL_REQUEST.md](INITIAL_REQUEST.md)** — Project rules and philosophy (all 10 rules)
-- **[GAME_DESIGN.md](GAME_DESIGN.md)** — Complete 7-phase game design and rationale
-- **[DECISIONS.md](DECISIONS.md)** — Architectural decisions with rationale and alternatives
-- **[TECHNOLOGY_DECISION.md](TECHNOLOGY_DECISION.md)** — Why Python + Pygame chosen
+- **[INITIAL_REQUEST.md](docs/INITIAL_REQUEST.md)** — Project rules and philosophy (all 10 rules)
+- **[GAME_DESIGN.md](docs/GAME_DESIGN.md)** — Complete 7-phase game design and rationale
+- **[DECISIONS.md](docs/DECISIONS.md)** — Architectural decisions with rationale and alternatives
+- **[TECHNOLOGY_DECISION.md](docs/TECHNOLOGY_DECISION.md)** — Why Python + Pygame chosen
 
 ### Phase Archives (`openspec/changes/archive/`)
 Each folder contains the full spec, design doc, and task list for that phase:
@@ -274,7 +286,7 @@ This is a learning project following strict development principles:
 9. Cascading git branches (main → phase-1 → phase-2 → ...)
 10. Separate files by concern (not one class per file)
 
-See **INITIAL_REQUEST.md** for complete rules.
+See **[docs/INITIAL_REQUEST.md](docs/INITIAL_REQUEST.md)** for complete rules.
 
 ---
 

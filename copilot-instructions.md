@@ -10,7 +10,7 @@ You are working on **Pang**, an incremental game development project following s
 
 ### Critical Rules
 
-See [INITIAL_REQUEST.md](INITIAL_REQUEST.md) for the full list of 10 project rules. Key reminders:
+See [INITIAL_REQUEST.md](docs/INITIAL_REQUEST.md) for the full list of 10 project rules. Key reminders:
 
 - **One task at a time** — stop for user review after each task (Rule 4)
 - **Document all decisions** — rationale + alternatives in DECISIONS.md (Rule 3)
@@ -20,10 +20,10 @@ See [INITIAL_REQUEST.md](INITIAL_REQUEST.md) for the full list of 10 project rul
 
 ### Key Files to Reference
 
-- **INITIAL_REQUEST.md** - All 10 project rules (source of truth)
-- **GAME_DESIGN.md** - Game mechanics and 7-phase breakdown
-- **DECISIONS.md** - All architectural decisions with rationale
-- **TECHNOLOGY_DECISION.md** - Why Python + Pygame chosen
+- **INITIAL_REQUEST.md** — All 10 project rules (source of truth): `docs/INITIAL_REQUEST.md`
+- **GAME_DESIGN.md** — Game mechanics and 7-phase breakdown: `docs/GAME_DESIGN.md`
+- **DECISIONS.md** — All architectural decisions with rationale: `docs/DECISIONS.md`
+- **TECHNOLOGY_DECISION.md** — Why Python + Pygame chosen: `docs/TECHNOLOGY_DECISION.md`
 - **openspec/changes/archive/** - Completed phase specs (Phases 1–7)
 - **openspec/changes/scoring-system/** - Active change (scoring system, in-progress)
 
@@ -34,7 +34,7 @@ See [INITIAL_REQUEST.md](INITIAL_REQUEST.md) for the full list of 10 project rul
 - **Rendering:** Abstract `Renderer` interface + `PygameRenderer` implementation
 - **Architecture:** Entities with OOP pattern (not ECS)
 - **Testing:** Unit tests for logic, manual playtesting for feel
-- See [TECHNOLOGY_DECISION.md](TECHNOLOGY_DECISION.md) for full rationale and porting strategy
+- See [TECHNOLOGY_DECISION.md](docs/TECHNOLOGY_DECISION.md) for full rationale and porting strategy
 
 ### Current Status
 
@@ -51,7 +51,7 @@ See [INITIAL_REQUEST.md](INITIAL_REQUEST.md) for the full list of 10 project rul
 | 7 | Power-ups | ✅ Complete |
 
 **Active change:** `scoring-system` — see `openspec/changes/scoring-system/`  
-See [GAME_DESIGN.md](GAME_DESIGN.md) for full phase descriptions and rationale.
+See [GAME_DESIGN.md](docs/GAME_DESIGN.md) for full phase descriptions and rationale.
 
 ### Code Structure
 
@@ -123,8 +123,8 @@ When implementing, if you make a **new decision**, add it to DECISIONS.md with:
 **Why:** Prevents terminology drift across phases and documentation.
 
 **Glossaries:**
-- [GLOSSARY.md](GLOSSARY.md) - Player-focused game terms (Ball, Rope, Hazard, etc.)
-- [TECHNICAL_GLOSSARY.md](TECHNICAL_GLOSSARY.md) - Developer-focused technical terms (Entity, Collision, Physics, etc.)
+- [GLOSSARY.md](docs/GLOSSARY.md) - Player-focused game terms (Ball, Rope, Hazard, etc.)
+- [TECHNICAL_GLOSSARY.md](docs/TECHNICAL_GLOSSARY.md) - Developer-focused technical terms (Entity, Collision, Physics, etc.)
 
 **When to Update:**
 - Introducing any new game concept or entity (e.g., "rope," "power-up") → Update GLOSSARY.md

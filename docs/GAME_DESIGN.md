@@ -82,7 +82,7 @@ Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on 
 **Learning:** Content design, level progression
 
 - Progressive level system with size-based progression (Level 1: 1 Medium ball, Level 2: 1 Medium + 1 Small, Level 3: 1 Large ball, Level 4: 1 Large + 1 Small, etc.)
-- Multi-tier ball size system: Each ball splits into 2 smaller balls (Small: 5px → Medium: 10px → Large: 20px → unlimited larger sizes), smallest balls disappear when hit
+- Multi-tier ball size system: Each ball splits into 2 smaller balls (from extra-large down through large, medium, small, to extra-small), smallest balls disappear when hit
 - Consecutive balls move in opposite horizontal directions
 - Countdown system for level transitions: "Ready! 5.4.3.2.1" → "Start" → (1 sec) → Game
 - Level completion flow: "You won level X! 5.4.3.2.1" → "Start" → (1 sec) → Next level
@@ -140,7 +140,7 @@ Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on 
 
 ## Architectural Decisions
 
-See [openspec/changes/phase-1-canvas-player/](openspec/changes/phase-1-canvas-player/) for detailed architecture documentation.
+See [openspec/changes/phase-1-canvas-player/](../openspec/changes/phase-1-canvas-player/) for detailed architecture documentation.
 
 **Key patterns:**
 - Group code by concern (entities/, physics/, rendering/)
