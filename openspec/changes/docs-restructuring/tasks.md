@@ -110,7 +110,7 @@
 
 ### 14. Create Archive README
 
-- [ ] 14.1 Create `openspec/changes/archive/README.md` explaining: archive folders contain point-in-time snapshots from each phase; `openspec/specs/` is the canonical source for current specifications; archived files are immutable history; specs/ subfolders within each archive may differ from canonical specs
+- [x] 14.1 Create `openspec/changes/archive/README.md` explaining: archive folders contain point-in-time snapshots from each phase; `openspec/specs/` is the canonical source for current specifications; archived files are immutable history; specs/ subfolders within each archive may differ from canonical specs
 
 ### 15. Group B Verification
 
