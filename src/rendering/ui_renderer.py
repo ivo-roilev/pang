@@ -240,3 +240,24 @@ class UIRenderer:
         if current_time - self.flicker_timer >= self.flicker_interval:
             self.flicker_timer = current_time
             self.show_flicker = not self.show_flicker
+    
+    def render_score_popups(self, renderer, score_manager) -> None:
+        """Render score popups with floating animation."""
+        for popup in score_manager.score_popups:
+            alpha = popup.get_alpha()
+            if alpha > 0:  # Only render if visible
+                color = (*popup.color[:3], alpha)  # Add alpha to RGB
+                text = f"+{popup.points}"
+                if score_manager.combo_multiplier > 1:
+                    text += f" x{score_manager.combo_multiplier}"
+                
+                # Render text with shadow for better visibility
+                shadow_color = (0, 0, 0, alpha // 2)
+                renderer.draw_text(
+                    popup.x + 1, popup.y + 1, text, 
+                    font_size=20, color=shadow_color
+                )
+                renderer.draw_text(
+                    popup.x, popup.y, text, 
+                    font_size=20, color=color
+                )

@@ -30,6 +30,8 @@ class PowerUpEffects:
             PowerUpEffects._apply_slow_time(balls)
         elif effect_type == PowerUpType.FREEZE:
             PowerUpEffects._apply_freeze(balls)
+        elif effect_type == PowerUpType.BONUS_SCORE:
+            PowerUpEffects._apply_bonus_score(player)
     
     @staticmethod
     def remove_effect(effect_type: PowerUpType, player, balls: List) -> None:
@@ -148,6 +150,14 @@ class PowerUpEffects:
             ball.velocity["x"] = 0
             ball.velocity["y"] = 0
             ball.frozen = True
+    
+    @staticmethod
+    def _apply_bonus_score(player) -> None:
+        """Apply bonus score effect - instant points, no duration."""
+        # Bonus score power-ups are instant effects that don't modify player state
+        # The score is handled by the ScoreManager when the power-up is collected
+        # This method exists for consistency with other power-up effects
+        pass
     
     @staticmethod
     def _remove_freeze(balls: List) -> None:

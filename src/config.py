@@ -140,6 +140,14 @@ CONFIG = {
             "spawn_weight": 0.001,
             "color": (200, 255, 255),  # Light cyan
             "shape": "snowflake"
+        },
+        "BONUS_SCORE": {
+            "unlock_level": 2,
+            "rarity": "uncommon",     # 5% of spawns
+            "duration": None,          # Instant effect
+            "spawn_weight": 0.05,
+            "color": (255, 215, 0),    # Gold
+            "shape": "star"
         }
     },
     "POWER_UP_SPAWN_RATES": {
@@ -172,4 +180,23 @@ CONFIG = {
     # Debug: Start the game directly at this level number, skipping the welcome screen.
     # Set to None for normal startup at level 1.
     "DEBUG_START_LEVEL": 5,
+    
+    # Scoring System Configuration
+    "BALL_BASE_SCORES": {
+        1: 10,   # smallest balls
+        2: 20,
+        3: 40,
+        4: 80,
+        5: 160,  # largest balls
+    },
+    "POWER_UP_SCORE": 50,
+    "BONUS_POWER_UP_SCORE": 500,  # Special bonus score power-up
+    "LEVEL_COMPLETION_BONUS": 1000,
+    "COMBO_WINDOW": 2.0,  # seconds for combo timing
+    "MAX_COMBO_MULTIPLIER": 10,
+    "SCORE_POPUP_LIFETIME": 2.0,  # seconds
+    "SCORE_POPUP_VELOCITY": -50,  # initial upward velocity
+    "SCORE_POPUP_COLOR": (255, 255, 255),  # white
+    "COMBO_POPUP_COLOR": (255, 215, 0),  # gold
+    "HIGH_SCORE_COLOR": (255, 0, 255),  # magenta
 }

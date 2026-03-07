@@ -17,6 +17,7 @@ class PowerUpType(Enum):
     ANCHOR_ROPE = "ANCHOR_ROPE"
     SLOW_TIME = "SLOW_TIME"
     FREEZE = "FREEZE"
+    BONUS_SCORE = "BONUS_SCORE"
 
 
 class PowerUp:

@@ -99,6 +99,10 @@ class Game:
         self.power_up_manager = PowerUpManager()
         self.ui_renderer = UIRenderer()
         
+        # Scoring System: Initialize ScoreManager
+        from entities.score_manager import ScoreManager
+        self.score_manager = ScoreManager()
+        
         # Start with initial welcome screen
         self.start_initial_welcome()
 
@@ -212,6 +216,14 @@ class Game:
         
         # Phase 7: Attempt to spawn power-up from destroyed ball
         self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
+        
+        # Add scoring event for ball destruction
+        self.score_manager.add_ball_score(
+            hit_ball.size_level, 
+            hit_ball.position["x"], 
+            hit_ball.position["y"]
+        )
+        self.score_manager.record_ball_destroyed()
         
         # Handle special rope behaviors
         if rope.is_anchor:
@@ -358,6 +370,13 @@ class Game:
                     self.player,
                     self.ball_manager.get_all_balls()
                 )
+                # Add scoring event for power-up collection
+                self.score_manager.add_power_up_score(
+                    collected_power_up.type.value,
+                    collected_power_up.x,
+                    collected_power_up.y
+                )
+                self.score_manager.record_powerup_collected()
                 # Render collection burst effect
                 self.ui_renderer.render_collection_burst(
                     self.renderer,
@@ -416,6 +435,9 @@ class Game:
         # Phase 7: Render power-up entities
         for power_up in self.power_up_manager.get_power_ups():
             power_up.render(self.renderer)
+        
+        # Render score popups (after entities, before HUD)
+        self.ui_renderer.render_score_popups(self.renderer, self.score_manager)
         
         # Phase 3: Render ropes before player so player can occlude them while overlapping.
         for rope in self.ropes:
