@@ -1,21 +1,21 @@
 ## 1. Foundation
 
-- [ ] 1.1 Create ScoreManager class in src/entities/score_manager.py
-- [ ] 1.2 Add scoring configuration to src/config.py
-- [ ] 1.3 Create high score storage file handling
+- [x] 1.1 Create ScoreManager class in src/entities/score_manager.py
+- [x] 1.2 Add scoring configuration to src/config.py
+- [x] 1.3 Create high score storage file handling
 
 ## 2. Core Scoring Implementation
 
-- [ ] 2.1 Implement base scoring events (ball destruction, power-up collection)
-- [ ] 2.2 Add combo system with time-based multipliers
-- [ ] 2.3 Implement level completion bonuses
-- [ ] 2.4 Add score calculation and validation
+- [x] 2.1 Implement base scoring events (ball destruction, power-up collection)
+- [x] 2.2 Add combo system with time-based multipliers
+- [x] 2.3 Implement level completion bonuses
+- [x] 2.4 Add score calculation and validation
 
 ## 3. Persistence Layer
 
-- [ ] 3.1 Implement JSON high score storage
-- [ ] 3.2 Add high score loading and validation
-- [ ] 3.3 Create fallback for corrupted/missing data
+- [x] 3.1 Implement JSON high score storage
+- [x] 3.2 Add high score loading and validation
+- [x] 3.3 Create fallback for corrupted/missing data
 
 ## 4. Statistics Tracking
 
@@ -32,9 +32,9 @@
 
 ## 6. Game Integration
 
-- [ ] 6.1 Wire ScoreManager into game loop
-- [ ] 6.2 Add scoring events to ball destruction
-- [ ] 6.3 Add scoring to power-up collection
+- [x] 6.1 Wire ScoreManager into game loop
+- [x] 6.2 Add scoring events to ball destruction
+- [x] 6.3 Add scoring to power-up collection
 - [ ] 6.4 Integrate level completion scoring
 - [ ] 6.5 Connect combo system to gameplay actions
 
@@ -52,6 +52,40 @@
 - [ ] 8.2 Update GAME_DESIGN.md with scoring mechanics
 - [ ] 8.3 Update TECHNICAL_GLOSSARY.md with ScoreManager
 - [ ] 8.4 Document scoring configuration options
+
+## 9. Visual Feedback System
+
+- [x] 9.1 Add score popup configuration to src/config.py — popup lifetime, velocity, colors, and limits
+- [x] 9.2 Add BONUS_SCORE power-up type to power-up configuration — unlock level, rarity, color, and shape
+- [x] 9.3 Add bonus score values and spawn weights to scoring configuration
+
+## 10. Score Popup Implementation
+
+- [x] 10.1 Create ScorePopup class in src/entities/score_manager.py — position, velocity, lifetime, and animation methods
+- [x] 10.2 Implement popup update logic — position updates, gravity effects, and lifetime management
+- [x] 10.3 Add popup list management to ScoreManager — creation, cleanup, and active popup tracking
+- [x] 10.4 Implement popup fade-out calculation — alpha transparency based on age
+
+## 11. Bonus Score Power-up Implementation
+
+- [x] 11.1 Add BONUS_SCORE to PowerUpType enum in src/entities/power_up.py
+- [x] 11.2 Implement instant bonus score effect in src/entities/power_up_effects.py — apply_bonus_score method
+- [ ] 11.3 Update PowerUpManager to handle bonus score spawning and collection
+- [ ] 11.4 Ensure bonus score power-ups don't replace active effects or interfere with power-up timing
+
+## 12. Scoring Event Integration
+
+- [x] 12.1 Modify ScoreManager.add_ball_score to create popups with ball position and points
+- [x] 12.2 Modify ScoreManager.add_power_up_score to create popups with power-up position and points
+- [ ] 12.3 Add special handling for bonus score power-ups with distinct popup styling
+- [ ] 12.4 Integrate combo multiplier display in popup text when active
+
+## 13. UI Rendering Integration
+
+- [x] 13.1 Add popup rendering method to UIRenderer class — render_score_popups method
+- [ ] 13.2 Implement popup text rendering with proper font sizing and centering
+- [x] 13.3 Add popup rendering to main game loop — call after entities but before HUD
+- [ ] 13.4 Handle popup cleanup during level transitions and game state changes
 
 ## 9. Score Popup Configuration
 

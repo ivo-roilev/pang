@@ -151,10 +151,10 @@ CONFIG = {
         }
     },
     "POWER_UP_SPAWN_RATES": {
-        "level_1_2": 0.0,    # 15% chance per ball destroyed
-        "level_3_5": 0.20,    # 20% chance
-        "level_6_8": 0.50,    # 25% chance
-        "level_9_plus": 1  # 30% chance
+        "level_1_2": 0.0,    # no bonuses on the lower levels
+        "level_3_5": 0.30,    # 30% chance
+        "level_6_8": 0.50,    # Every second ball drops a bonus
+        "level_9_plus": 1.0,  # Bonus galore!
     },
     "POWER_UP_LIFETIME": 5.0,      # seconds before auto-despawn
     "POWER_UP_SIZE": 20,             # 20x20px collectible icons

@@ -68,22 +68,31 @@ class TestCountdownSystem(unittest.TestCase):
     
     def test_countdown_completion_transition(self):
         """Test that countdown properly transitions to playing state."""
-        # Initialize game first
-        self.game.init()
+        # Temporarily disable debug level for this test
+        original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        CONFIG["DEBUG_START_LEVEL"] = None
         
-        # Start countdown
-        self.game.start_level_countdown()
-        
-        # Fast-forward through countdown
-        import time
-        self.game.countdown_start_time = time.time() - 5  # 5 seconds ago
-        self.game.update(0.1)  # Should finish countdown
-        
-        # Should transition to playing state
-        self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
-        
-        # Should have balls for the level
-        self.assertGreater(self.game.ball_manager.get_ball_count(), 0, "Should have balls after countdown")
+        try:
+            # Initialize game first
+            self.game.init()
+            
+            # Start countdown
+            self.game.start_level_countdown()
+            
+            # Fast-forward through countdown
+            import time
+            self.game.countdown_start_time = time.time() - 5  # 5 seconds ago
+            self.game.update(0.1)  # Should finish countdown
+            
+            # Should transition to playing state
+            self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
+            
+            # Should have balls for the level
+            self.assertGreater(self.game.ball_manager.get_ball_count(), 0, "Should have balls after countdown")
+            
+        finally:
+            # Restore original debug level
+            CONFIG["DEBUG_START_LEVEL"] = original_debug_level
     
     def test_countdown_input_prevention(self):
         """Test that input is prevented during countdown."""

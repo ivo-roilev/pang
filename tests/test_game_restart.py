@@ -89,35 +89,47 @@ class TestGameRestart(unittest.TestCase):
     
     def test_restart_game_method(self):
         """Test restart_game method resets all game state."""
-        # Set game to playing state with some progress
-        self.game.state = "playing"
-        self.game.level_manager.current_level = 3
-        self.game.player.position["x"] = 200
-        self.game.player.speed_multiplier = 1.5
-        self.game.player.is_invincible = True
-        self.game.player.max_ropes = 3
-        self.game.player.anchor_rope = True
-        self.game.ropes = [Mock()]
-        self.game._restart_key_count = 2
+        # Temporarily disable debug level for this test
+        original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        CONFIG["DEBUG_START_LEVEL"] = None
         
-        # Add some balls
-        from src.entities.ball import Ball
-        self.game.ball_manager.add_ball(Ball(100, 100, 2, 1))
-        
-        # Call restart
-        self.game.restart_game()
-        
-        # Verify everything is reset
-        self.assertEqual(self.game.state, "initial_welcome")
-        self.assertEqual(self.game.level_manager.current_level, 1)
-        self.assertEqual(self.game.player.position["x"], CONFIG["FIELD_WIDTH"] // 2 - CONFIG["PLAYER_WIDTH"] // 2)
-        self.assertEqual(self.game.player.speed_multiplier, 1.0)
-        self.assertFalse(self.game.player.is_invincible)
-        self.assertEqual(self.game.player.max_ropes, 1)
-        self.assertFalse(self.game.player.anchor_rope)
-        self.assertEqual(len(self.game.ropes), 0)
-        self.assertEqual(self.game._restart_key_count, 0)
-        self.assertEqual(self.game.ball_manager.get_ball_count(), 1)  # Level 1 has 1 ball
+        try:
+            # Initialize game first to set up initial state
+            self.game.init()
+            
+            # Set game to playing state with some progress
+            self.game.state = "playing"
+            self.game.level_manager.current_level = 3
+            self.game.player.position["x"] = 200
+            self.game.player.speed_multiplier = 1.5
+            self.game.player.is_invincible = True
+            self.game.player.max_ropes = 3
+            self.game.player.anchor_rope = True
+            self.game.ropes = [Mock()]
+            self.game._restart_key_count = 2
+            
+            # Add some balls
+            from src.entities.ball import Ball
+            self.game.ball_manager.add_ball(Ball(100, 100, 2, 1))
+            
+            # Call restart
+            self.game.restart_game()
+            
+            # Verify everything is reset
+            self.assertEqual(self.game.state, "initial_welcome")
+            self.assertEqual(self.game.level_manager.current_level, 1)
+            self.assertEqual(self.game.player.position["x"], CONFIG["FIELD_WIDTH"] // 2 - CONFIG["PLAYER_WIDTH"] // 2)
+            self.assertEqual(self.game.player.speed_multiplier, 1.0)
+            self.assertFalse(self.game.player.is_invincible)
+            self.assertEqual(self.game.player.max_ropes, 1)
+            self.assertFalse(self.game.player.anchor_rope)
+            self.assertEqual(len(self.game.ropes), 0)
+            self.assertEqual(self.game._restart_key_count, 0)
+            self.assertEqual(self.game.ball_manager.get_ball_count(), 1)  # Level 1 has 1 ball
+            
+        finally:
+            # Restore original debug level
+            CONFIG["DEBUG_START_LEVEL"] = original_debug_level
     
     def test_restart_clears_power_ups(self):
         """Test restart clears all power-ups and effects."""

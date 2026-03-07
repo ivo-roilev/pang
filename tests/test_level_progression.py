@@ -32,45 +32,54 @@ class TestLevelProgression(unittest.TestCase):
     
     def test_complete_level_flow(self):
         """Test complete level from start to finish."""
-        # Initialize game
-        self.game.init()
+        # Temporarily disable debug level for this test
+        original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        CONFIG["DEBUG_START_LEVEL"] = None
         
-        # Should start in initial welcome state
-        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
+        try:
+            # Initialize game
+            self.game.init()
+            
+            # Should start in initial welcome state
+            self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
 
-        # Fast-forward through welcome and countdown
-        self._fast_forward_to_playing()
-        
-        # Should transition to playing state
-        self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
-        
-        # Should have balls for the level
-        initial_ball_count = self.game.ball_manager.get_ball_count()
-        self.assertGreater(initial_ball_count, 0, "Should have balls for level")
-        
-        # Clear all balls to trigger win condition
-        self.game.ball_manager.clear_all()
-        
-        # Update game (should detect win condition)
-        self.game.update(0.1)
-        
-        # Should transition to level complete pause
-        self.assertEqual(self.game.state, "level_complete_pause", "Should enter level complete pause")
-        
-        # Fast-forward through pause
-        self.game.level_complete_start_time = 0
-        self.game.update_level_complete_pause(0.1)
-        
-        # Should transition to countdown
-        self.assertEqual(self.game.state, "level_countdown", "Should enter countdown")
-        
-        # Fast-forward through countdown again
-        self.game.countdown_start_time = 0
-        self.game.update_countdown()
-        
-        # Should start next level
-        self.assertEqual(self.game.state, "playing", "Should start next level")
-        self.assertEqual(self.game.level_manager.get_current_level(), 2, "Should advance to level 2")
+            # Fast-forward through welcome and countdown
+            self._fast_forward_to_playing()
+            
+            # Should transition to playing state
+            self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
+            
+            # Should have balls for the level
+            initial_ball_count = self.game.ball_manager.get_ball_count()
+            self.assertGreater(initial_ball_count, 0, "Should have balls for level")
+            
+            # Clear all balls to trigger win condition
+            self.game.ball_manager.clear_all()
+            
+            # Update game (should detect win condition)
+            self.game.update(0.1)
+            
+            # Should transition to level complete pause
+            self.assertEqual(self.game.state, "level_complete_pause", "Should enter level complete pause")
+            
+            # Fast-forward through pause
+            self.game.level_complete_start_time = 0
+            self.game.update_level_complete_pause(0.1)
+            
+            # Should transition to countdown
+            self.assertEqual(self.game.state, "level_countdown", "Should enter countdown")
+            
+            # Fast-forward through countdown again
+            self.game.countdown_start_time = 0
+            self.game.update_countdown()
+            
+            # Should start next level
+            self.assertEqual(self.game.state, "playing", "Should start next level")
+            self.assertEqual(self.game.level_manager.get_current_level(), 2, "Should advance to level 2")
+            
+        finally:
+            # Restore original debug level
+            CONFIG["DEBUG_START_LEVEL"] = original_debug_level
     
     def test_ball_splitting_integration(self):
         """Test ball splitting within level progression."""
@@ -94,30 +103,39 @@ class TestLevelProgression(unittest.TestCase):
     
     def test_countdown_integration(self):
         """Test countdown system integration with level progression."""
-        # Initialize game
-        self.game.init()
+        # Temporarily disable debug level for this test
+        original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        CONFIG["DEBUG_START_LEVEL"] = None
         
-        # Should be in initial welcome state
-        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome")
+        try:
+            # Initialize game
+            self.game.init()
+            
+            # Should be in initial welcome state
+            self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome")
 
-        # Move to countdown state
-        self._fast_forward_to_level_countdown()
-        self.assertEqual(self.game.state, "level_countdown", "Should enter countdown after welcome")
-        
-        # Should prevent gameplay during countdown (input is ignored in countdown state)
-        initial_player_x = self.game.player.position["x"]
-        # Note: handle_input method doesn't exist, but input is ignored during countdown anyway
-        self.game.update(0.1)
-        
-        # Player should not have moved during countdown
-        self.assertEqual(self.game.player.position["x"], initial_player_x, "Player should not move during countdown")
-        
-        # Fast-forward through countdown
-        self.game.countdown_start_time = 0
-        self.game.update_countdown()
-        
-        # Should now be in playing state
-        self.assertEqual(self.game.state, "playing", "Should be playing after countdown")
+            # Move to countdown state
+            self._fast_forward_to_level_countdown()
+            self.assertEqual(self.game.state, "level_countdown", "Should enter countdown after welcome")
+            
+            # Should prevent gameplay during countdown (input is ignored in countdown state)
+            initial_player_x = self.game.player.position["x"]
+            # Note: handle_input method doesn't exist, but input is ignored during countdown anyway
+            self.game.update(0.1)
+            
+            # Player should not have moved during countdown
+            self.assertEqual(self.game.player.position["x"], initial_player_x, "Player should not move during countdown")
+            
+            # Fast-forward through countdown
+            self.game.countdown_start_time = 0
+            self.game.update_countdown()
+            
+            # Should transition to playing
+            self.assertEqual(self.game.state, "playing", "Should transition to playing after countdown")
+            
+        finally:
+            # Restore original debug level
+            CONFIG["DEBUG_START_LEVEL"] = original_debug_level
     
     def test_multi_level_sequence(self):
         """Test progression through multiple levels."""
@@ -223,24 +241,33 @@ class TestLevelProgression(unittest.TestCase):
     
     def test_state_machine_integration(self):
         """Test state machine transitions during level progression."""
-        # Initialize game
-        self.game.init()
+        # Temporarily disable debug level for this test
+        original_debug_level = CONFIG.get("DEBUG_START_LEVEL")
+        CONFIG["DEBUG_START_LEVEL"] = None
         
-        # Initial state should be initial welcome
-        self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
+        try:
+            # Initialize game
+            self.game.init()
+            
+            # Initial state should be initial welcome
+            self.assertEqual(self.game.state, "initial_welcome", "Should start in initial welcome state")
 
-        # Complete welcome and countdown
-        self._fast_forward_to_playing()
-        
-        # Should go to playing
-        self.assertEqual(self.game.state, "playing", "Should enter playing state")
-        
-        # Complete level by clearing the game's ball manager
-        self.game.ball_manager.clear_all()
-        self.game.update(0.1)
-        
-        # Should go to level complete pause
-        self.assertEqual(self.game.state, "level_complete_pause", "Should enter level complete pause")
+            # Complete welcome and countdown
+            self._fast_forward_to_playing()
+            
+            # Should go to playing
+            self.assertEqual(self.game.state, "playing", "Should enter playing state")
+            
+            # Complete level by clearing the game's ball manager
+            self.game.ball_manager.clear_all()
+            self.game.update(0.1)
+            
+            # Should go to level complete pause
+            self.assertEqual(self.game.state, "level_complete_pause", "Should enter level complete pause")
+            
+        finally:
+            # Restore original debug level
+            CONFIG["DEBUG_START_LEVEL"] = original_debug_level
         
         # Complete pause
         self.game.level_complete_start_time = 0

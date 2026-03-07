@@ -255,9 +255,9 @@ class UIRenderer:
                 shadow_color = (0, 0, 0, alpha // 2)
                 renderer.draw_text(
                     popup.x + 1, popup.y + 1, text, 
-                    font_size=20, color=shadow_color
+                    color=shadow_color, size=20
                 )
                 renderer.draw_text(
                     popup.x, popup.y, text, 
-                    font_size=20, color=color
+                    color=color, size=20
                 )
