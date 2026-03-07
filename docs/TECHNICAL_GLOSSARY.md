@@ -62,10 +62,10 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Related:** ScoreManager, UIRenderer, game loop integration.
 
 ### Power-Up Duplicate Prevention
-**Definition:** System in PowerUpManager that prevents spawning duplicate power-up types by re-rolling for different available types.
-**Context:** Part of power-up spawning system, ensures fair power-up distribution and prevents player frustration.
-**Implementation:** Maximum 3 attempts to find different power-up type before giving up.
-**Related:** PowerUpManager, _get_active_types(), _select_power_up_type().
+**Definition:** System in PowerUpManager that prevents a rope-mode power-up from dropping while that same rope mode is already active on the player.
+**Context:** Part of power-up spawning system. Only rope-type effects (MULTI_ROPE, ANCHOR_ROPE) are excluded — timed effects can always re-drop (their timer simply refreshes on collection).
+**Implementation:** `_get_active_types()` returns the current active rope mode (if any). `_roll_all_types()` skips any type present in that set before rolling.
+**Related:** PowerUpManager, _get_active_types(), _roll_all_types().
 
 ### Player
 **Definition:** The controllable character that the user manipulates via keyboard input.  

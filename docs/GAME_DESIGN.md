@@ -13,14 +13,15 @@ At first level, the game starts with a single, medium-sized ball that moves slow
 Power-ups drop from destroyed balls as collectible items that fall with gravity. The player must move to collect them before they auto-despawn (10 seconds). Multiple power-ups of different types can exist on the field and be active simultaneously, but the same type cannot spawn again while an instance of it is already on the field or active as an effect. **All power-ups are removed when a level ends; the player starts each new level in a standard state with no active effects.** Power-ups bob gently while falling but rest still on the ground, and flicker 5 times in the last 1.5 seconds before despawning.
 
 Six power-up types unlock progressively through levels:
-- **Multi-Rope** (level 3): Shoot up to 3 ropes simultaneously — permanent until replaced
-- **Speed Boost** (level 5): 50% faster movement
-- **Shield** (level 7): Single-use invincibility — absorbs one ball hit, then the player flashes 3 times as a grace period before becoming mortal again. The shield is consumed on impact even if the timer has not expired.
-- **Anchor Rope** (level 9): Every rope fired stays at the ceiling until a ball hits it — permanent until replaced or level ends
-- **Slow Time** (level 11): Balls move at 25% speed
+- **Bonus Score** (level 3): Instantly awards 1000 points — no duration
+- **Anchor Rope** (level 5): Every rope fired stays at the ceiling until a ball hits it — permanent until replaced or level ends
+- **Slow Time** (level 7): Balls move at 25% speed
+- **Multi-Rope** (level 9): Shoot up to 3 ropes simultaneously — permanent until replaced
+- **Speed Boost** (level 11): 50% faster movement
 - **Freeze** (level 13): Balls stop completely for 3 seconds
+- **Shield** (level 15): Single-use invincibility — absorbs one ball hit, then the player flashes 3 times as a grace period before becoming mortal again. The shield is consumed on impact even if the timer has not expired.
 
-Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+), and rarity tiers control type distribution (Common → Ultra-Rare). Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
+Each unlocked type rolls independently on every splitting-ball destruction using its own probability (`spawn_weight`). No drops occur on levels 1–2; density grows as more types unlock. Active rope modes (Multi-Rope, Anchor Rope) are excluded from the drop pool while in use. Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
 
 ---
 
@@ -111,17 +112,17 @@ Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on 
 ### Phase 7: Power-Ups
 **Learning:** Effect systems, manager orchestration, progressive unlocks
 
-- Six power-up types: Multi-Rope, Speed Boost, Shield, Anchor Rope, Slow Time, Freeze
+- Seven power-up types: Bonus Score, Anchor Rope, Slow Time, Multi-Rope, Speed Boost, Freeze, Shield
 - Power-ups drop from destroyed balls, fall with gravity, auto-despawn after 10 seconds
 - **Effect stacking:** Speed Boost, Shield, Slow Time, and Freeze stack independently — each has its own timer and they coexist without interfering. Rope effects (Multi-Rope, Anchor Rope) are mutually exclusive — collecting one rope type replaces the other
-- Level-based unlocks (Multi-Rope at level 3 through Freeze at level 13)
+- Level-based unlocks: Bonus Score (level 3), Anchor Rope (level 5), Slow Time (level 7), Multi-Rope (level 9), Speed Boost (level 11), Freeze (level 13), Shield (level 15)
 - Multi-Rope and Anchor Rope are permanent until replaced by another power-up or the level ends
 - **Rope slot rules:** Multi-Rope and Anchor Rope are mutually exclusive modes with different slot behaviours. Multi-Rope raises the rope limit to 3; all ropes behave like the standard rope — they extend upward and disappear when they hit the ceiling. Anchor Rope keeps the single-rope limit; fired ropes stick to the ceiling instead of disappearing and hold their slot until a ball destroys them, preventing the player from firing again until then.
-- Spawn chance scales with level (0% on levels 1–2, 30% on levels 3–5, 50% on levels 6–8, 100% on levels 9+), weighted rarity selection
-- **Smart duplicate prevention:** Re-rolls for different power-up type if duplicate would spawn (max 3 attempts)
+- **Independent drop rolls:** Each unlocked type rolls its own independent probability (`spawn_weight`) on every splitting-ball destruction. No drops on levels 1–2; density grows naturally as more types unlock. Smallest balls (size_level 1) never drop power-ups.
+- **Rope exclusion:** An active rope mode (Multi-Rope or Anchor Rope) is excluded from the drop pool for that ball; timed effects are always eligible.
 - **Score popups:** Dynamic text size and duration based on score value (0.5s-1.2s), no plus symbols, clear on level end
-- **Scoring System:** Simple point-based scoring without combo multipliers. Points awarded for ball destruction (based on size), power-up collection, and level completion. High score tracking for individual levels and overall best performance.
-- **Bonus Score Power-ups:** Special gold-colored power-ups that award 500 points instantly upon collection.
+- **Scoring System:** Simple point-based scoring without combo multipliers. Points awarded for ball destruction (based on size), level completion (1000 pts bonus), and BONUS_SCORE power-up collection (1000 pts). All other power-up types grant no score. High score tracking for individual levels and overall best performance.
+- **Bonus Score Power-ups:** Special gold star-shaped power-ups that award 1000 points instantly upon collection. Unlocks at level 3.
 - Expiration warning: icon/timer flicker in last 1.5 seconds
 - Power-Up UI: active icon, duration timer bar, collection particle burst
 - Rope enhancements: multiple simultaneous ropes, anchoring
