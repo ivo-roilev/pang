@@ -246,18 +246,23 @@ class UIRenderer:
         for popup in score_manager.score_popups:
             alpha = popup.get_alpha()
             if alpha > 0:  # Only render if visible
-                color = (*popup.color[:3], alpha)  # Add alpha to RGB
-                text = f"+{popup.points}"
+                color = popup.color[:3]  # Remove alpha channel for pygame font rendering
+                
+                # Create text string
+                text = f"+{int(popup.points)}"
                 if score_manager.combo_multiplier > 1:
                     text += f" x{score_manager.combo_multiplier}"
                 
+                # Ensure text is a proper string for pygame
+                text = str(text)
+                
                 # Render text with shadow for better visibility
-                shadow_color = (0, 0, 0, alpha // 2)
+                shadow_color = (0, 0, 0)  # Black shadow
                 renderer.draw_text(
-                    popup.x + 1, popup.y + 1, text, 
+                    text, popup.x + 1, popup.y + 1, 
                     color=shadow_color, size=20
                 )
                 renderer.draw_text(
-                    popup.x, popup.y, text, 
+                    text, popup.x, popup.y, 
                     color=color, size=20
                 )
