@@ -68,11 +68,11 @@
 
 ### 8. Fix copilot-instructions.md
 
-- [ ] 8.1 Update project status to "Phase 7 Complete + Scoring System In-Progress"
-- [ ] 8.2 Update code structure listing to show all current source files (entities/ball.py, entities/ball_manager.py, entities/power_up.py, etc.)
-- [ ] 8.3 Verify player-ball collision says "circle-rectangle collision" (should be done in task 1.4, confirm here)
-- [ ] 8.4 Replace duplicated 10-rules listing with reference to INITIAL_REQUEST.md
-- [ ] 8.5 Replace duplicated phase descriptions with reference to GAME_DESIGN.md
+- [x] 8.1 Update project status to "Phase 7 Complete + Scoring System In-Progress"
+- [x] 8.2 Update code structure listing to show all current source files (entities/ball.py, entities/ball_manager.py, entities/power_up.py, etc.)
+- [x] 8.3 Verify player-ball collision says "circle-rectangle collision" (should be done in task 1.4, confirm here)
+- [x] 8.4 Replace duplicated 10-rules listing with reference to INITIAL_REQUEST.md
+- [x] 8.5 Replace duplicated phase descriptions with reference to GAME_DESIGN.md
 
 ### 9. Fix GLOSSARY.md
 
