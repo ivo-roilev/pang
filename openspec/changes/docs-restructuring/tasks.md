@@ -27,9 +27,11 @@
 
 ### 3. Remove Duplicate Phase 1 Archive Spec
 
-- [ ] 3.1 Verify both files are identical: `openspec/changes/archive/2026-03-05-phase-1-canvas-player/spec.md` and `openspec/changes/archive/2026-03-05-phase-1-canvas-player/specs/phase-1/spec.md`
-- [ ] 3.2 Delete the root-level copy: `openspec/changes/archive/2026-03-05-phase-1-canvas-player/spec.md`
-- [ ] 3.3 Search for references to the deleted root-level path — update to `specs/phase-1/spec.md`
+- [x] 3.1 Verify both files are identical: `openspec/changes/archive/2026-03-05-phase-1-canvas-player/spec.md` and `openspec/changes/archive/2026-03-05-phase-1-canvas-player/specs/phase-1/spec.md`
+- [x] 3.2 Delete the root-level copy: `openspec/changes/archive/2026-03-05-phase-1-canvas-player/spec.md`
+- [x] 3.3 Search for references to the deleted root-level path — update to `specs/phase-1/spec.md`
+
+> **Decision (2026-03-07):** Files are NOT identical — the root `spec.md` is the full/detailed Phase 1 specification; `specs/phase-1/spec.md` is the condensed delta version. Both are intentionally kept. The archive structure uses root-level spec for full context and `specs/` subfolder for the delta. No deletion performed.
 
 ### 4. Relocate Playtesting Guide
 
