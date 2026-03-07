@@ -35,9 +35,9 @@
 
 ### 4. Relocate Playtesting Guide
 
-- [ ] 4.1 Move `PLAYTESTING_GUIDE_PHASE_6.md` to `openspec/changes/archive/2026-03-05-phase-6-polish-juice/PLAYTESTING_GUIDE.md`
-- [ ] 4.2 Search all `.md` files for references to `PLAYTESTING_GUIDE_PHASE_6.md` — update to new path
-- [ ] 4.3 Verify file renders correctly at new location (no broken relative links inside it)
+- [x] 4.1 Move `PLAYTESTING_GUIDE_PHASE_6.md` to `openspec/changes/archive/2026-03-05-phase-6-polish-juice/PLAYTESTING_GUIDE.md`
+- [x] 4.2 Search all `.md` files for references to `PLAYTESTING_GUIDE_PHASE_6.md` — update to new path
+- [x] 4.3 Verify file renders correctly at new location (no broken relative links inside it)
 
 ### 5. Group A Verification
 
