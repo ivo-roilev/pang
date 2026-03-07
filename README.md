@@ -268,7 +268,6 @@ Feature-level specifications extracted from phases for independent reuse:
 
 ### Active Changes (`openspec/changes/`)
 - `scoring-system/` — Scoring system implementation (in-progress)
-- `docs-restructuring/` — Documentation cleanup (in-progress)
 
 ---
 
