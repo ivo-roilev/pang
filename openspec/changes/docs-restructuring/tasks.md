@@ -17,13 +17,13 @@
 
 ### 2. Remove multi-tier-balls Spec
 
-- [ ] 2.1 Read `openspec/specs/multi-tier-balls/spec.md` fully
-- [ ] 2.2 Read `openspec/specs/ball-splitting/spec.md` and `openspec/specs/ball-size-hierarchy/spec.md` — confirm all non-scoring content is already covered
-- [ ] 2.3 Read `openspec/changes/scoring-system/specs/scoring/spec.md` — identify where to add the scoring complexity content
-- [ ] 2.4 Add "Size-Based Scoring Complexity" section to scoring/spec.md with hits-to-eliminate data for all ball tiers
-- [ ] 2.5 Verify moved content doesn't conflict with existing scoring spec content
-- [ ] 2.6 Delete `openspec/specs/multi-tier-balls/` folder
-- [ ] 2.7 Search all `.md` files for references to `multi-tier-balls` — update links to point to `ball-splitting` or `ball-size-hierarchy` as appropriate
+- [x] 2.1 Read `openspec/specs/multi-tier-balls/spec.md` fully
+- [x] 2.2 Read `openspec/specs/ball-splitting/spec.md` and `openspec/specs/ball-size-hierarchy/spec.md` — confirm all non-scoring content is already covered
+- [x] 2.3 Read `openspec/changes/scoring-system/specs/scoring/spec.md` — identify where to add the scoring complexity content
+- [x] 2.4 Add "Size-Based Scoring Complexity" section to scoring/spec.md with hits-to-eliminate data for all ball tiers
+- [x] 2.5 Verify moved content doesn't conflict with existing scoring spec content
+- [x] 2.6 Delete `openspec/specs/multi-tier-balls/` folder
+- [x] 2.7 Search all `.md` files for references to `multi-tier-balls` — update links to point to `ball-splitting` or `ball-size-hierarchy` as appropriate
 
 ### 3. Remove Duplicate Phase 1 Archive Spec
 
