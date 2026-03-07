@@ -158,11 +158,65 @@ class ScoreManager:
             self.combo_multiplier = 1
     
     def increment_combo(self):
-        """Increment combo multiplier."""
-        if self.combo_timer > 0:
-            self.combo_multiplier = min(self.combo_multiplier + 1, CONFIG["MAX_COMBO_MULTIPLIER"])
-        else:
+        """Increment combo multiplier and update combo statistics."""
+        self.combo_multiplier = min(self.combo_multiplier + 1, CONFIG["MAX_COMBO_MULTIPLIER"])
+        self._update_statistic("max_combo_achieved", self.combo_multiplier)
+        self._update_statistic("total_combos_started", 1)
+        if self.combo_timer <= 0:
             self.combo_multiplier = 2  # start new combo
+        self.combo_timer = self.combo_window
+    
+    def add_ball_destruction(self, ball_size_level: int):
+        """Track ball destruction statistics."""
+        self._update_statistic(f"balls_destroyed_level_{ball_size_level}", 1)
+        self._update_statistic("total_balls_destroyed", 1)
+    
+    def add_power_up_collection(self, power_up_type):
+        """Track power-up collection statistics."""
+        self._update_statistic(f"power_ups_collected_{power_up_type.value}", 1)
+        self._update_statistic("total_power_ups_collected", 1)
+    
+    def add_rope_fired(self):
+        """Track rope firing statistics."""
+        self._update_statistic("total_ropes_fired", 1)
+    
+    def add_level_completed(self, level: int):
+        """Track level completion statistics."""
+        self._update_statistic("levels_completed", 1)
+        self._update_statistic("highest_level_reached", max(
+            self.statistics.get("highest_level_reached", 0), level
+        ))
+    
+    def add_rope_hit(self):
+        """Track successful rope hit statistics."""
+        self._update_statistic("rope_hits", 1)
+    
+    def add_rope_miss(self):
+        """Track missed rope shot statistics."""
+        self._update_statistic("rope_misses", 1)
+    
+    def calculate_accuracy(self) -> float:
+        """Calculate rope firing accuracy as percentage."""
+        hits = self.statistics.get("rope_hits", 0)
+        misses = self.statistics.get("rope_misses", 0)
+        total = hits + misses
+        if total == 0:
+            return 0.0
+        return (hits / total) * 100.0
+    
+    def start_session(self):
+        """Initialize session-based metrics tracking."""
+        self.session_start_time = time.time()
+        self.session_start_score = self.current_score
+        self._update_statistic("total_sessions", 1)
+    
+    def end_session(self):
+        """Finalize session-based metrics."""
+        if hasattr(self, 'session_start_time'):
+            session_duration = time.time() - self.session_start_time
+            session_score_gained = self.current_score - self.session_start_score
+            self._update_statistic("total_playtime", session_duration)
+            self._update_statistic("session_score_gained", session_score_gained)
     
     def update_popups(self, delta_time: float):
         """Update score popups."""

@@ -19,9 +19,9 @@
 
 ## 4. Statistics Tracking
 
-- [ ] 4.1 Add gameplay statistics collection
-- [ ] 4.2 Implement accuracy tracking (rope hits/misses)
-- [ ] 4.3 Add session-based metrics aggregation
+- [x] 4.1 Add gameplay statistics collection
+- [x] 4.2 Implement accuracy tracking (rope hits/misses)
+- [x] 4.3 Add session-based metrics aggregation
 
 ## 5. UI Integration
 

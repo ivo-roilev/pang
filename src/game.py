@@ -181,6 +181,10 @@ class Game:
         
         self.ropes.append(new_rope)
         self.rope_active = True
+        
+        # Track rope firing statistics
+        self.score_manager.add_rope_fired()
+        
         return True
 
     def remove_rope(self, rope=None):
@@ -218,12 +222,14 @@ class Game:
         self.power_up_manager.spawn_from_ball(hit_ball.position["x"], hit_ball.position["y"])
         
         # Add scoring event for ball destruction
-        self.score_manager.add_ball_score(
+        points = self.score_manager.add_ball_score(
             hit_ball.size_level, 
             hit_ball.position["x"], 
             hit_ball.position["y"]
         )
-        self.score_manager.record_ball_destroyed()
+        
+        # Track ball destruction statistics
+        self.score_manager.add_ball_destruction(hit_ball.size_level)
         
         # Handle special rope behaviors
         if rope.is_anchor:
@@ -250,6 +256,9 @@ class Game:
         clock = pygame.time.Clock()
         self.last_time = pygame.time.get_ticks()
         
+        # Start session tracking
+        self.score_manager.start_session()
+        
         while self.running:
             current_time = pygame.time.get_ticks()
             delta_time = (current_time - self.last_time) / 1000.0
@@ -268,6 +277,9 @@ class Game:
             
             # Cap at target FPS
             clock.tick(CONFIG["TARGET_FPS"])
+        
+        # End session tracking
+        self.score_manager.end_session()
         
         pygame.quit()
 
@@ -329,6 +341,19 @@ class Game:
                     hit_ball = Collision.check_rope_ball_splitting_collision(rope, self.ball_manager)
                     if hit_ball:
                         self.handle_rope_ball_collision_with_ball(hit_ball, rope)
+                        # Track rope hit statistics
+                        self.score_manager.add_rope_hit()
+            
+            # Track rope misses (ropes that disappear without hitting balls)
+            for rope in self.ropes[:]:  # Copy list to avoid modification during iteration
+                if rope.active and not rope.anchored:
+                    # Check if rope is about to expire without hitting any ball
+                    if rope.position["y"] <= self.field.get_ceiling_y() + 10:  # Near ceiling
+                        # This rope will likely miss, count it as a miss
+                        # Only count once per rope to avoid double-counting
+                        if not hasattr(rope, 'miss_counted'):
+                            rope.miss_counted = True
+                            self.score_manager.add_rope_miss()
             
             # Check for player-ball collisions (game over / shield consume)
             for ball in self.ball_manager.get_all_balls():
@@ -379,7 +404,9 @@ class Game:
                     collected_power_up.x,
                     collected_power_up.y
                 )
-                self.score_manager.record_powerup_collected()
+                
+                # Track power-up collection statistics
+                self.score_manager.add_power_up_collection(collected_power_up.type)
                 # Render collection burst effect
                 self.ui_renderer.render_collection_burst(
                     self.renderer,
@@ -618,6 +645,10 @@ class Game:
         
         # Check for skip input (any key) or wait for victory message duration
         if self.input_handler.is_any_key_pressed() or elapsed >= CONFIG["LEVEL_COMPLETE_DURATION"]:
+            # Track level completion statistics
+            current_level = self.level_manager.get_current_level()
+            self.score_manager.add_level_completed(current_level)
+            
             # Advance to next level and start countdown
             self.level_manager.advance_level()
             self.start_level_countdown()
