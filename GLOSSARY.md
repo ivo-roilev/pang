@@ -1,5 +1,7 @@
 # Pang Game - Glossary
 
+> For **technical and developer terms**, see [TECHNICAL_GLOSSARY.md](TECHNICAL_GLOSSARY.md).
+
 ## Game Terms (Player-Focused)
 
 ### Player

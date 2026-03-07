@@ -104,9 +104,9 @@
 
 ### 13. Add Cross-References Between Glossaries
 
-- [ ] 13.1 Add a header note to GLOSSARY.md: "For technical and developer terms, see [TECHNICAL_GLOSSARY.md]"
-- [ ] 13.2 Add a header note to TECHNICAL_GLOSSARY.md: "For player-facing game terms, see [GLOSSARY.md]"
-- [ ] 13.3 Verify shared terms (Ball, Player, Field, Hazard, Rope, Collision) have complementary, non-contradictory definitions across both files
+- [x] 13.1 Add a header note to GLOSSARY.md: "For technical and developer terms, see [TECHNICAL_GLOSSARY.md]"
+- [x] 13.2 Add a header note to TECHNICAL_GLOSSARY.md: "For player-facing game terms, see [GLOSSARY.md]"
+- [x] 13.3 Verify shared terms (Ball, Player, Field, Hazard, Rope, Collision) have complementary, non-contradictory definitions across both files
 
 ### 14. Create Archive README
 
