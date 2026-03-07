@@ -170,7 +170,7 @@ class TestGameRestart(unittest.TestCase):
         self.assertEqual(self.game.camera._current_offset_y, 0.0)
     
     def test_restart_render_shows_progress(self):
-        """Test game over render shows only game over message (hidden feature)."""
+        """Test game over render shows game over message with score info."""
         # Set game to game over state with progress
         self.game.state = "game_over"
         self.game._restart_key_count = 2
@@ -182,15 +182,15 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no visual restart clues)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render: GAME OVER, score, best/new high
+        self.assertEqual(self.game.renderer.draw_text.call_count, 3)
         
-        # Check it's the game over message
+        # First call is the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]
         self.assertEqual(call_args[0][0], CONFIG["GAME_OVER_MESSAGE"])
     
     def test_restart_render_shows_instructions(self):
-        """Test game over render shows only game over message (hidden feature)."""
+        """Test game over render shows game over message with score info."""
         # Set game to game over state with no progress
         self.game.state = "game_over"
         self.game._restart_key_count = 0
@@ -201,15 +201,15 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no instructions)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render: GAME OVER, score, best/new high
+        self.assertEqual(self.game.renderer.draw_text.call_count, 3)
         
-        # Check it's the game over message
+        # First call is the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]
         self.assertEqual(call_args[0][0], CONFIG["GAME_OVER_MESSAGE"])
     
     def test_restart_render_shows_timeout_warning(self):
-        """Test game over render shows only game over message (hidden feature)."""
+        """Test game over render shows game over message with score info."""
         # Set game to game over state with progress and old timestamp
         self.game.state = "game_over"
         self.game._restart_key_count = 1
@@ -221,10 +221,10 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no instructions)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render: GAME OVER, score, best/new high
+        self.assertEqual(self.game.renderer.draw_text.call_count, 3)
         
-        # Check it's the game over message
+        # First call is the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]
         self.assertEqual(call_args[0][0], CONFIG["GAME_OVER_MESSAGE"])
 

@@ -112,30 +112,24 @@ class TestPowerUpManager(unittest.TestCase):
             result = self.manager._roll_all_types()
         self.assertNotEqual(result, PowerUpType.MULTI_ROPE)
 
-    def test_active_timed_effect_not_excluded_from_roll(self):
-        """An active timed effect remains eligible to drop (refreshes timer on collect)."""
+    def test_active_timed_effect_excluded_from_roll(self):
+        """An active timed effect is excluded from the drop pool (no duplicates)."""
         self.manager.set_level(11)  # SPEED_BOOST unlocked
         self.manager.activate_effect(PowerUpType.SPEED_BOOST)  # Already active
 
-        # SPEED_BOOST must still be reachable from the pool
-        found = False
-        with patch('entities.power_up_manager.random') as mock_random:
-            mock_random.random.return_value = 0.0  # All types win
-            # With SHIELD (unlock 15) not yet unlocked, MULTI_ROPE (9) has highest level
-            # but SPEED_BOOST also participates — just ensure it's not outright blocked
-            blocked = self.manager._get_active_types()
-        self.assertNotIn(PowerUpType.SPEED_BOOST, blocked)
+        blocked = self.manager._get_active_types()
+        self.assertIn(PowerUpType.SPEED_BOOST, blocked)
 
-    def test_get_active_types_rope_only(self):
-        """_get_active_types only returns the active rope mode, not timed effects."""
+    def test_get_active_types_blocks_rope_timed_and_on_field(self):
+        """_get_active_types includes active rope mode, active timed effects, and on-field types."""
         self.manager.activate_effect(PowerUpType.MULTI_ROPE)
         self.manager.activate_effect(PowerUpType.SPEED_BOOST)
         self.manager.power_ups.append(PowerUp(100, 100, PowerUpType.SHIELD))
 
         active = self.manager._get_active_types()
-        self.assertIn(PowerUpType.MULTI_ROPE, active)
-        self.assertNotIn(PowerUpType.SPEED_BOOST, active)
-        self.assertNotIn(PowerUpType.SHIELD, active)
+        self.assertIn(PowerUpType.MULTI_ROPE, active)   # active rope mode
+        self.assertIn(PowerUpType.SPEED_BOOST, active)  # active timed effect
+        self.assertIn(PowerUpType.SHIELD, active)       # on-field power-up
 
     # ------------------------------------------------------------------
     # spawn_from_ball integration
@@ -195,14 +189,14 @@ class TestPowerUpManager(unittest.TestCase):
         blocked = self.manager._get_active_types()
         self.assertNotIn(PowerUpType.ANCHOR_ROPE, blocked)
 
-    def test_spawn_allowed_with_active_timed_effects(self):
-        """Any type can spawn even when timed effects are already active."""
+    def test_spawn_blocked_with_active_timed_effects(self):
+        """A type already active as a timed effect cannot drop again."""
         self.manager.activate_effect(PowerUpType.SHIELD)
         self.manager.activate_effect(PowerUpType.SPEED_BOOST)
 
         blocked = self.manager._get_active_types()
-        self.assertNotIn(PowerUpType.SHIELD, blocked)
-        self.assertNotIn(PowerUpType.SPEED_BOOST, blocked)
+        self.assertIn(PowerUpType.SHIELD, blocked)
+        self.assertIn(PowerUpType.SPEED_BOOST, blocked)
     
     def test_collection_detection(self):
         """Player collision with a power-up marks it collected and returns it."""

@@ -83,20 +83,24 @@ A power-up spawn attempt SHALL only occur when the destroyed ball has `size_leve
 
 ---
 
-### Requirement: Rope exclusion only
-A rope-type power-up (MULTI_ROPE or ANCHOR_ROPE) SHALL NOT be eligible to drop if that exact rope mode is currently active on the player. Timed-effect types (SPEED_BOOST, SHIELD, SLOW_TIME, FREEZE) and BONUS_SCORE SHALL remain eligible to drop regardless of whether they are already active.
+### Requirement: Full power-up duplicate prevention
+A power-up type SHALL NOT be eligible to drop if an instance of that type is already active or uncollected on the field. This applies to all types: rope modes, timed effects, and BONUS_SCORE.
 
 **Acceptance Criteria:**
-- `_get_active_types()` returns only the active rope mode (if any)
-- Timed effects are never in the blocked set
+- `_get_active_types()` returns the union of: the active rope mode (if any), all active timed-effect types, and the type of every uncollected on-field power-up
+- No type present in that set can be rolled for a new drop
 
 #### Scenario: Active MULTI_ROPE excluded
 - **WHEN** MULTI_ROPE is the player's active rope mode
 - **THEN** MULTI_ROPE is excluded from the drop pool for this ball
 
-#### Scenario: Active timed effect not excluded
+#### Scenario: Active timed effect excluded
 - **WHEN** SPEED_BOOST is already active on the player
-- **THEN** SPEED_BOOST remains eligible and collects normally (timer refreshes)
+- **THEN** SPEED_BOOST is excluded from the drop pool for this ball
+
+#### Scenario: On-field uncollected power-up excluded
+- **WHEN** a SHIELD power-up is lying on the field and has not been collected
+- **THEN** SHIELD is excluded from the drop pool for this ball
 
 #### Scenario: Inactive rope type eligible
 - **WHEN** ANCHOR_ROPE is not the active rope mode

@@ -44,8 +44,27 @@ CONFIG = {
     
     # Game Messages
     "GAME_OVER_MESSAGE": "GAME OVER",
+    "GAME_OVER_SCORE_LABEL": "Score: ",
+    "GAME_OVER_NEW_HIGH_MESSAGE": "NEW HIGH SCORE!",
+    "GAME_OVER_BEST_LABEL": "Best: ",
     "LEVEL_COMPLETE_MESSAGE": "LEVEL COMPLETE!",
     "GAME_TITLE": "Pang - Phase 5",
+
+    # Game Over Screen Layout
+    "GAME_OVER_TITLE_OFFSET_Y": -60,   # pixels from center for GAME OVER title
+    "GAME_OVER_SCORE_OFFSET_Y": 0,     # pixels from center for score line
+    "GAME_OVER_HIGH_OFFSET_Y": 50,     # pixels from center for high score line
+    # Game Over Screen Font Sizes
+    "GAME_OVER_TITLE_SIZE": 48,
+    "GAME_OVER_SCORE_SIZE": 32,
+    "GAME_OVER_NEW_HIGH_SIZE": 28,
+    "GAME_OVER_BEST_SIZE": 24,
+
+    # Game Over Screen Colors
+    "GAME_OVER_TITLE_COLOR": "red",
+    "GAME_OVER_SCORE_COLOR": "white",
+    "GAME_OVER_NEW_HIGH_COLOR": (255, 215, 0),   # gold
+    "GAME_OVER_BEST_COLOR": (180, 180, 180),      # light grey
     
     # Phase 3 - Rope Mechanics
     "ROPE_SPEED": 800,  # pixels/s (upward velocity)

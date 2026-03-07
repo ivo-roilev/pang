@@ -62,9 +62,9 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Related:** ScoreManager, UIRenderer, game loop integration.
 
 ### Power-Up Duplicate Prevention
-**Definition:** System in PowerUpManager that prevents a rope-mode power-up from dropping while that same rope mode is already active on the player.
-**Context:** Part of power-up spawning system. Only rope-type effects (MULTI_ROPE, ANCHOR_ROPE) are excluded — timed effects can always re-drop (their timer simply refreshes on collection).
-**Implementation:** `_get_active_types()` returns the current active rope mode (if any). `_roll_all_types()` skips any type present in that set before rolling.
+**Definition:** System in PowerUpManager that prevents any power-up type from dropping while an instance of that type is already active or uncollected on the field.
+**Context:** Part of power-up spawning system. All three categories are blocked: the active rope mode (MULTI_ROPE or ANCHOR_ROPE), all active timed effects (SPEED_BOOST, SHIELD, SLOW_TIME, FREEZE), and any uncollected on-field power-up of the same type.
+**Implementation:** `_get_active_types()` returns the union of: the active rope mode (if any), all keys of `timed_effects`, and the `type` of every uncollected `power_up` in the `power_ups` list. `_roll_all_types()` skips any type present in that set before rolling.
 **Related:** PowerUpManager, _get_active_types(), _roll_all_types().
 
 ### Player

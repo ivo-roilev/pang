@@ -36,7 +36,7 @@ The rectangular play area bounded by walls, ceiling, and ground. See [PLAYER_GUI
 Celebratory particle bursts displayed during level completion. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
 ### Game Over
-The state when the player touches a ball and loses. Press any key three times within 2 seconds to restart. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+The state when the player touches a ball and loses. The game over screen shows the final score and either "NEW HIGH SCORE!" (if the overall best was beaten) or the previous best ("Best: N"). Press any key three times within 2 seconds to restart. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
 ### Gravity
 The downward force applied continuously to balls, causing them to accelerate toward the ground. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
@@ -84,7 +84,7 @@ Previously used to weight power-up spawn selection. **Removed in the power-up-dr
 The weapon fired upward by the player to destroy and split balls. Only one rope can be active at a time by default. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
 ### Score
-Points earned for destroying balls, collecting power-ups, and completing levels. Simple scoring without combo multipliers. High scores are tracked per level and overall. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
+Points earned for destroying balls, collecting power-ups, and completing levels. Simple scoring without combo multipliers. The current score is shown as a plain number in the top-right corner during play. High scores are tracked per level and overall; the overall high score is shown on the game over screen. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.
 
 ### Score Popup
 Visual feedback showing points earned, with size and duration scaled to the score value. White for balls, gold for power-ups, special gold for bonus scores. See [PLAYER_GUIDE.md](PLAYER_GUIDE.md) for details.

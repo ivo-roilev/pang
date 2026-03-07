@@ -257,18 +257,24 @@ class PowerUpManager:
     def _get_active_types(self) -> set:
         """Return the set of power-up types that are blocked from dropping.
 
-        Only the currently active rope mode is excluded.  Timed effects can
-        drop freely (collecting one while it is already active simply refreshes
-        the timer).
+        A type is blocked if it is currently active as an effect on the player
+        OR if an uncollected power-up of that type is already on the field.
+        This prevents duplicate drops of any type while one is already present.
 
         Returns:
             Set of PowerUpType values that should not be rolled this pop
         """
-        active = set()
-        # Only block the active rope mode — no other exclusions
+        blocked = set()
+        # Block the active rope mode
         if self.rope_effect is not None:
-            active.add(self.rope_effect)
-        return active
+            blocked.add(self.rope_effect)
+        # Block all currently active timed effects
+        blocked.update(self.timed_effects.keys())
+        # Block any type already on the field (dropped but uncollected)
+        for pu in self.power_ups:
+            if not pu.collected:
+                blocked.add(pu.type)
+        return blocked
 
     def _roll_all_types(self) -> Optional[PowerUpType]:
         """Roll independently for every unlocked type; return the single winner.

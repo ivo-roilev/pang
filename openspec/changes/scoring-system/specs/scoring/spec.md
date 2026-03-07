@@ -31,19 +31,16 @@ The system SHALL save and load high scores.
 - **THEN** the system loads existing high scores from storage
 
 ### Requirement: Real-time score display
-The system SHALL display current score and combo multiplier during gameplay.
+The system SHALL display the current score as a plain number in the top-right corner during gameplay. No combo multiplier or high-score indicator is shown during play.
 
 #### Scenario: Score update
 - **WHEN** player earns points
 - **THEN** the system updates the score display immediately
 
-#### Scenario: Combo active
-- **WHEN** combo multiplier is greater than 1x
-- **THEN** the system displays the combo multiplier prominently
-
-#### Scenario: High score display
-- **WHEN** player has achieved a high score on current level
-- **THEN** the system displays "HIGH SCORE" indicator
+#### Scenario: Game over score comparison
+- **WHEN** the game ends (player touches a ball)
+- **THEN** the game over screen shows the final score
+- **AND** displays "NEW HIGH SCORE!" if the overall best was beaten, or "Best: N" with the previous best otherwise
 
 ### Requirement: Size-Based Scoring Complexity
 Different ball sizes SHALL require different numbers of rope hits to eliminate completely, creating strategic depth.

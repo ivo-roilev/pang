@@ -360,47 +360,16 @@ class UIRenderer:
         )
 
     def render_score_hud(self, renderer, score_manager, level_manager) -> None:
-        """Render the score HUD overlay showing current score and high scores.
-        
-        Args:
-            renderer: The renderer instance
-            score_manager: The ScoreManager instance
-            level_manager: The LevelManager instance
-        """
-        # Score display position (top left)
-        score_x = 20
+        """Render current score as a plain number in the top-right corner."""
+        from config import CONFIG
+        score_x = CONFIG["FIELD_WIDTH"] - 60
         score_y = 30
-        line_height = 25
-        
-        # Current score
         renderer.draw_text(
-            f"Score: {score_manager.current_score}",
+            str(score_manager.current_score),
             score_x, score_y,
             color="white",
             size=24
         )
-        
-        # Level high score (if exists)
-        current_level = level_manager.get_current_level()
-        level_high_score = score_manager.get_level_high_score(current_level)
-        if level_high_score > 0:
-            high_score_y = score_y + line_height
-            renderer.draw_text(
-                f"Level Best: {level_high_score}",
-                score_x, high_score_y,
-                color="magenta",
-                size=18
-            )
-        
-        # Overall high score
-        if score_manager.overall_high_score > 0:
-            overall_high_y = score_y + (line_height * 2)
-            renderer.draw_text(
-                f"Best: {score_manager.overall_high_score}",
-                score_x, overall_high_y,
-                color="magenta",
-                size=18
-            )
 
     def render_score_popups(self, renderer, score_manager) -> None:
         """Render score popups with floating animation."""

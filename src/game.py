@@ -61,6 +61,10 @@ class Game:
         
         # Statistics screen toggle
         self.show_statistics_screen = False
+        
+        # Game over scoring info (set when transitioning to game_over state)
+        self._game_over_score = 0
+        self._game_over_is_new_high = False
 
     def init(self):
         """Initialize game systems."""
@@ -380,6 +384,9 @@ class Game:
                         self.rope_active = False
                         self.power_up_manager.clear_all_power_ups()
                         PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+                        # Capture final score and check high score before state change
+                        self._game_over_score = self.score_manager.current_score
+                        self._game_over_is_new_high = self.score_manager.check_overall_high_score()
                         self.state = "game_over"
                         break
             
@@ -518,13 +525,34 @@ class Game:
         elif self.state == "level_complete_pause":
             self.render_level_complete()
         elif self.state == "game_over":
+            cx = CONFIG["FIELD_WIDTH"] // 2
+            cy = CONFIG["FIELD_HEIGHT"] // 2
             self.renderer.draw_text(
                 CONFIG["GAME_OVER_MESSAGE"],
-                CONFIG["FIELD_WIDTH"] // 2,
-                CONFIG["FIELD_HEIGHT"] // 2,
-                color="red",
-                size=48
+                cx, cy + CONFIG["GAME_OVER_TITLE_OFFSET_Y"],
+                color=CONFIG["GAME_OVER_TITLE_COLOR"],
+                size=CONFIG["GAME_OVER_TITLE_SIZE"]
             )
+            self.renderer.draw_text(
+                CONFIG["GAME_OVER_SCORE_LABEL"] + str(self._game_over_score),
+                cx, cy + CONFIG["GAME_OVER_SCORE_OFFSET_Y"],
+                color=CONFIG["GAME_OVER_SCORE_COLOR"],
+                size=CONFIG["GAME_OVER_SCORE_SIZE"]
+            )
+            if self._game_over_is_new_high:
+                self.renderer.draw_text(
+                    CONFIG["GAME_OVER_NEW_HIGH_MESSAGE"],
+                    cx, cy + CONFIG["GAME_OVER_HIGH_OFFSET_Y"],
+                    color=CONFIG["GAME_OVER_NEW_HIGH_COLOR"],
+                    size=CONFIG["GAME_OVER_NEW_HIGH_SIZE"]
+                )
+            else:
+                self.renderer.draw_text(
+                    CONFIG["GAME_OVER_BEST_LABEL"] + str(self.score_manager.overall_high_score),
+                    cx, cy + CONFIG["GAME_OVER_HIGH_OFFSET_Y"],
+                    color=CONFIG["GAME_OVER_BEST_COLOR"],
+                    size=CONFIG["GAME_OVER_BEST_SIZE"]
+                )
         
         # Performance monitoring overlay (F3 to toggle)
         if self.show_debug_overlay:

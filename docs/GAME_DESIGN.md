@@ -21,7 +21,7 @@ Six power-up types unlock progressively through levels:
 - **Freeze** (level 13): Balls stop completely for 3 seconds
 - **Shield** (level 15): Single-use invincibility — absorbs one ball hit, then the player flashes 3 times as a grace period before becoming mortal again. The shield is consumed on impact even if the timer has not expired.
 
-Each unlocked type rolls independently on every splitting-ball destruction using its own probability (`spawn_weight`). No drops occur on levels 1–2; density grows as more types unlock. Active rope modes (Multi-Rope, Anchor Rope) are excluded from the drop pool while in use. Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
+Each unlocked type rolls independently on every splitting-ball destruction using its own probability (`spawn_weight`). No drops occur on levels 1–2; density grows as more types unlock. Any type already active as an effect or uncollected on the field is excluded from the drop pool — this covers active rope modes, active timed effects, and on-field uncollected power-ups of the same type. Timed effect durations: Speed Boost lasts 5 seconds, Shield has a 5-second window but is consumed on first hit, Slow Time lasts 10 seconds, Freeze lasts 3 seconds. Rope effects have no timer. Each timed effect flickers independently in its last 1.5 seconds.
 
 ---
 
@@ -119,7 +119,7 @@ Each unlocked type rolls independently on every splitting-ball destruction using
 - Multi-Rope and Anchor Rope are permanent until replaced by another power-up or the level ends
 - **Rope slot rules:** Multi-Rope and Anchor Rope are mutually exclusive modes with different slot behaviours. Multi-Rope raises the rope limit to 3; all ropes behave like the standard rope — they extend upward and disappear when they hit the ceiling. Anchor Rope keeps the single-rope limit; fired ropes stick to the ceiling instead of disappearing and hold their slot until a ball destroys them, preventing the player from firing again until then.
 - **Independent drop rolls:** Each unlocked type rolls its own independent probability (`spawn_weight`) on every splitting-ball destruction. No drops on levels 1–2; density grows naturally as more types unlock. Smallest balls (size_level 1) never drop power-ups.
-- **Rope exclusion:** An active rope mode (Multi-Rope or Anchor Rope) is excluded from the drop pool for that ball; timed effects are always eligible.
+- **Full duplicate prevention:** Any type already active as an effect or uncollected on the field is excluded from the drop pool for that ball — this covers active rope modes, active timed effects, and on-field uncollected power-ups of the same type.
 - **Score popups:** Dynamic text size and duration based on score value (0.5s-1.2s), no plus symbols, clear on level end
 - **Scoring System:** Simple point-based scoring without combo multipliers. Points awarded for ball destruction (based on size), level completion (1000 pts bonus), and BONUS_SCORE power-up collection (1000 pts). All other power-up types grant no score. High score tracking for individual levels and overall best performance.
 - **Bonus Score Power-ups:** Special gold star-shaped power-ups that award 1000 points instantly upon collection. Unlocks at level 3.
