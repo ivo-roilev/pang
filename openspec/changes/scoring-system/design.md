@@ -77,6 +77,8 @@ Current state:
 - Entity approach allows easy management of multiple simultaneous popups
 - Simple physics (gravity, velocity) creates natural floating effect
 - Easy to extend with different colors, sizes, and behaviors
+- **Dynamic duration scaling:** Larger scores display longer (1.2s max), smaller scores disappear quickly (0.5s min)
+- **Clean text display:** No plus symbols, just the score value for minimal visual clutter
 
 **Alternatives considered:**
 - UI overlay with fixed positions → Less dynamic, doesn't follow game objects
@@ -117,9 +119,28 @@ Current state:
 - No need to modify game loop or collision detection
 - Clean separation of concerns
 
+### Power-Up Duplicate Prevention System
+**Decision**: Implement smart re-rolling for different power-up types when duplicates would spawn
+**Rationale**:
+- **Prevents player frustration:** No more blocked power-up spawns when same type is active
+- **Maintains game flow:** Always drops a power-up when possible types exist
+- **Strategic depth:** Players can plan around existing power-ups instead of being blocked
+- **Fair distribution:** Weighted random selection maintains balance across different types
+
+**Implementation:**
+```python
+# If duplicate would be spawned:
+for attempt in range(3):
+    new_type = self._select_power_up_type()
+    if new_type not in self._get_active_types():
+        return new_type  # Use this different type
+return None  # No alternatives available
+```
+
 **Alternatives considered:**
-- New event system → Duplicate functionality, more complexity
-- Direct integration in game entities → Scattered logic, hard to maintain
+- Hard blocking of duplicates → Player frustration, unfair gameplay
+- Always allow duplicates → Power-up stacking breaks game balance
+- Complex priority systems → Over-engineering for current needs
 
 ## Risks / Trade-offs
 

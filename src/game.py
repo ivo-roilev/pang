@@ -280,6 +280,9 @@ class Game:
         # Phase 7: Update power-up manager
         self.power_up_manager.update(delta_time)
         
+        # Update score popups
+        self.score_manager.update_popups(delta_time)
+        
         # Update input handler for all states (needed for skip input during countdowns)
         self.input_handler.update()
         
@@ -507,11 +510,12 @@ class Game:
         self.state = "level_complete_pause"
         self.level_complete_start_time = time.time()
         
-        # Clear ropes, power-ups, and effects so they don't linger visually
+        # Clear ropes, power-ups, effects, and score popups so they don't linger visually
         self.ropes.clear()
         self.rope_active = False
         self.power_up_manager.clear_all_power_ups()
         PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+        self.score_manager.score_popups.clear()  # Clear lingering score popups
         
         # Phase 6: Spawn initial firework bursts for immediate celebration
         for _ in range(5):  # 5 initial burst points

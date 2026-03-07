@@ -44,3 +44,18 @@ The system SHALL display current score and combo multiplier during gameplay.
 #### Scenario: High score display
 - **WHEN** player has achieved a high score on current level
 - **THEN** the system displays "HIGH SCORE" indicator
+
+### Requirement: Size-Based Scoring Complexity
+Different ball sizes SHALL require different numbers of rope hits to eliminate completely, creating strategic depth.
+
+#### Scenario: Hit count calculation
+- **WHEN** player aims to eliminate balls
+- **THEN** Level 1 ball requires 1 hit, Level 2 requires 2 hits, Level 3 requires 3 hits, Level 4+ requires 4+ hits (one hit per size tier in the chain)
+
+#### Scenario: Strategic decision making
+- **WHEN** multiple ball sizes are present
+- **THEN** players can prioritize targets based on hit count requirements (larger balls cost more hits to fully eliminate)
+
+#### Scenario: Progressive difficulty
+- **WHEN** levels progress
+- **THEN** ball size combinations create varying strategic challenges where larger balls represent greater scoring investment

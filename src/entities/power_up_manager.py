@@ -107,10 +107,22 @@ class PowerUpManager:
             if power_up_type is None:
                 return None
         
-        # Per-type uniqueness guard: skip if this type is already in play
+        # Per-type uniqueness guard: re-roll if this type is already in play
         # (covers both the debug path and any edge cases in the normal path).
         if power_up_type in self._get_active_types():
-            return None
+            # Try to re-roll for a different power-up type
+            max_attempts = 3  # Prevent infinite loops
+            for attempt in range(max_attempts):
+                new_type = self._select_power_up_type()
+                if new_type is None:
+                    return None  # No other types available
+                if new_type not in self._get_active_types():
+                    # Found a different type, use it
+                    power_up_type = new_type
+                    break
+            else:
+                # All attempts exhausted, no suitable power-up found
+                return None
         
         # Add random horizontal offset to avoid stacking on the same spot
         offset_x = random.uniform(-CONFIG["POWER_UP_SPAWN_OFFSET"], CONFIG["POWER_UP_SPAWN_OFFSET"])

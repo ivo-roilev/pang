@@ -46,6 +46,19 @@ The project prioritizes learning over speed. Means: ask questions before decidin
 **Example:** "The Ball entity has position, velocity, and radius."  
 **See Also:** [Game Object Pattern](#), [Component Pattern](#)
 
+### ScorePopup
+**Definition:** Visual feedback entity that displays points gained from gameplay actions with floating animation and dynamic duration based on score value.
+**Context:** Part of scoring system, provides immediate visual feedback for ball destruction and power-up collection.
+**Attributes:** position (x, y), points (int), text_size (int), lifetime (float), age (float), velocity_y (float).
+**Methods:** update(delta_time), get_alpha(), get_render_position().
+**Related:** ScoreManager, UIRenderer, game loop integration.
+
+### Power-Up Duplicate Prevention
+**Definition:** System in PowerUpManager that prevents spawning duplicate power-up types by re-rolling for different available types.
+**Context:** Part of power-up spawning system, ensures fair power-up distribution and prevents player frustration.
+**Implementation:** Maximum 3 attempts to find different power-up type before giving up.
+**Related:** PowerUpManager, _get_active_types(), _select_power_up_type().
+
 ### Player
 **Definition:** The controllable character that the user manipulates via keyboard input.  
 **Context:** Player character position on ground, moves left/right only.  

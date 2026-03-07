@@ -67,10 +67,15 @@ The power-up manager SHALL enforce that at most one power-up effect is active. C
 - **THEN** the current effect is cleanly removed (state restored)
 - **AND** the new effect is activated with its full duration
 
-#### Scenario: Player can strategically avoid unwanted power-ups
-- **WHEN** a power-up is falling and the player does not move into it
-- **THEN** the power-up continues falling and eventually despawns
-- **AND** the player retains their current active effect (if any)
+#### Scenario: Ball destruction attempts to spawn duplicate power-up
+- **WHEN** a power-up spawn is attempted AND the same type is already active (on field or as effect)
+- **THEN** the manager SHALL re-roll up to 3 times to select a different available power-up type
+- **AND** if no different type is available after 3 attempts, the spawn SHALL be skipped
+
+#### Scenario: Power-up spawn succeeds with different type
+- **WHEN** a power-up spawn is attempted AND the same type is already active
+- **THEN** the manager SHALL successfully select and spawn a different available power-up type
+- **AND** the newly spawned power-up SHALL be added to the game world
 
 ---
 

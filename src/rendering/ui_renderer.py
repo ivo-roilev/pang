@@ -248,21 +248,19 @@ class UIRenderer:
             if alpha > 0:  # Only render if visible
                 color = popup.color[:3]  # Remove alpha channel for pygame font rendering
                 
-                # Create text string
-                text = f"+{int(popup.points)}"
-                if score_manager.combo_multiplier > 1:
-                    text += f" x{score_manager.combo_multiplier}"
+                # Show only the score value (no plus sign)
+                text = f"{int(popup.points)}"
                 
                 # Ensure text is a proper string for pygame
                 text = str(text)
                 
-                # Render text with shadow for better visibility
+                # Render text with shadow for better visibility using dynamic text size
                 shadow_color = (0, 0, 0)  # Black shadow
                 renderer.draw_text(
                     text, popup.x + 1, popup.y + 1, 
-                    color=shadow_color, size=20
+                    color=shadow_color, size=popup.text_size
                 )
                 renderer.draw_text(
                     text, popup.x, popup.y, 
-                    color=color, size=20
+                    color=color, size=popup.text_size
                 )

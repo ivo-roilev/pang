@@ -47,8 +47,14 @@ A visual effect where the screen shakes briefly when the player dies. Makes the 
 ### Particle (Phase 6)
 Small visual elements that appear for a short time and then disappear. Used for effects like ball pops (burst of colored particles) and confetti (falling celebration particles). Particles are purely visual and don't affect gameplay.
 
+### Power-Up Duplicate Prevention
+A system in the power-up manager that prevents spawning duplicate power-up types by re-rolling for different available types when a duplicate would be spawned. Maximum 3 attempts are made to find a different power-up type before giving up.
+
 ### Pop Effect / Ball Pop (Phase 6)
 When a ball is destroyed by a rope, it creates a burst of small particles that fly outward in all directions and quickly fade away. The particles match the ball's color.
+
+### Score Popup
+Visual feedback element that displays points gained from gameplay actions. Features dynamic text size and duration based on score value (larger scores display longer), clean text display without plus symbols, and automatic cleanup on level transitions.
 
 ### Fireworks (Phase 6)
 Explosive particle effects that burst across the screen during level completion celebrations. Creates a festive, celebratory atmosphere with bright colors and realistic explosion patterns.

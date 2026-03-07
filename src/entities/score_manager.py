@@ -17,11 +17,37 @@ class ScorePopup:
         self.y = y
         self.points = points
         self.color = color
-        self.lifetime = CONFIG["SCORE_POPUP_LIFETIME"]
+        
+        # Dynamic text size and duration based on score value
+        self.text_size = self._calculate_text_size(points)
+        self.lifetime = self._calculate_lifetime(points)
+        
         self.age = 0.0
         self.velocity_y = CONFIG["SCORE_POPUP_VELOCITY"]
         self.initial_y = y
         self.gravity = 200  # pixels/s² downward acceleration
+        
+    def _calculate_text_size(self, points: int) -> int:
+        """Calculate text size based on score value."""
+        if points >= 1000:
+            return 32  # Large text for big scores
+        elif points >= 500:
+            return 28  # Medium-large text
+        elif points >= 200:
+            return 24  # Medium text
+        else:
+            return 20  # Default small text
+    
+    def _calculate_lifetime(self, points: int) -> float:
+        """Calculate display duration based on score value."""
+        if points >= 1000:
+            return 1.2  # Longer for big scores
+        elif points >= 500:
+            return 1.0  # Medium-long
+        elif points >= 200:
+            return 0.8  # Medium
+        else:
+            return 0.5  # Quick for small scores
         
     def update(self, delta_time: float) -> bool:
         """Update popup animation. Returns False when expired."""
@@ -71,7 +97,7 @@ class ScoreManager:
     
     def add_score(self, points: int, x: float = None, y: float = None, color: Tuple[int, int, int] = CONFIG["SCORE_POPUP_COLOR"]) -> int:
         """Add points to current score with combo multiplier."""
-        # Apply combo multiplier
+        # Apply combo multiplier to score calculation
         final_points = points * self.combo_multiplier
         
         # Update scores
@@ -80,10 +106,9 @@ class ScoreManager:
         
         # Create visual popup if position provided
         if x is not None and y is not None:
-            popup_text = f"+{final_points}"
-            if self.combo_multiplier > 1:
-                popup_text += f" x{self.combo_multiplier}"
-            self.score_popups.append(ScorePopup(x, y, final_points, color))
+            # Show only the base points (not total with multiplier)
+            popup_text = f"+{points}"
+            self.score_popups.append(ScorePopup(x, y, points, color))
         
         # Update combo timer
         self.combo_timer = self.combo_window

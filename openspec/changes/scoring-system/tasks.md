@@ -58,6 +58,12 @@
 - [x] 9.1 Add score popup configuration to src/config.py — popup lifetime, velocity, colors, and limits
 - [x] 9.2 Add BONUS_SCORE power-up type to power-up configuration — unlock level, rarity, color, and shape
 - [x] 9.3 Add bonus score values and spawn weights to scoring configuration
+- [x] 10.1 Implement score popup system with dynamic text size and duration based on score value
+- [x] 10.2 Implement popup fade-out calculation — alpha transparency based on age
+- [x] 10.3 Add popup list management to ScoreManager — creation, cleanup, and active popup tracking
+- [x] 10.4 Implement popup update logic — position updates, gravity effects, and lifetime management
+- [x] 10.5 Implement clean text display without plus symbols
+- [x] 10.6 Add popup clearing on level completion and game restart
 
 ## 10. Score Popup Implementation
 
@@ -70,8 +76,9 @@
 
 - [x] 11.1 Add BONUS_SCORE to PowerUpType enum in src/entities/power_up.py
 - [x] 11.2 Implement instant bonus score effect in src/entities/power_up_effects.py — apply_bonus_score method
-- [ ] 11.3 Update PowerUpManager to handle bonus score spawning and collection
-- [ ] 11.4 Ensure bonus score power-ups don't replace active effects or interfere with power-up timing
+- [x] 11.3 Update PowerUpManager to handle bonus score spawning and collection
+- [x] 11.4 Ensure bonus score power-ups don't replace active effects or interfere with power-up timing
+- [x] 11.5 Implement power-up duplicate prevention with smart re-rolling system
 
 ## 12. Scoring Event Integration
 

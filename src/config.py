@@ -175,11 +175,11 @@ CONFIG = {
     # Debug: Force a specific power-up to drop on every ball pop.
     # Set to a power-up type name (e.g. "MULTI_ROPE", "ANCHOR_ROPE") for 100% forced drops,
     # or None for normal spawn-chance / weighted-random behavior.
-    # "DEBUG_FORCE_POWER_UP": "MULTI_ROPE",  # Force "MULTI_ROPE" to drop on every ball pop for testing; set to None for normal behavior
+    # "DEBUG_FORCE_POWER_UP": "ANCHOR_ROPE",  # Force "MULTI_ROPE" to drop on every ball pop for testing; set to None for normal behavior
 
     # Debug: Start the game directly at this level number, skipping the welcome screen.
     # Set to None for normal startup at level 1.
-    # "DEBUG_START_LEVEL": 5,
+    "DEBUG_START_LEVEL": 5,
     
     # Scoring System Configuration
     "BALL_BASE_SCORES": {
