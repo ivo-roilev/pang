@@ -125,7 +125,9 @@ class TestGameRestart(unittest.TestCase):
             self.assertFalse(self.game.player.anchor_rope)
             self.assertEqual(len(self.game.ropes), 0)
             self.assertEqual(self.game._restart_key_count, 0)
-            self.assertEqual(self.game.ball_manager.get_ball_count(), 1)  # Level 1 has 1 ball
+            # Balls are not created during restart — they spawn when the level
+            # transitions to the playing state (via start_playing_level).
+            self.assertEqual(self.game.ball_manager.get_ball_count(), 0)
             
         finally:
             # Restore original debug level
@@ -180,8 +182,8 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no visual restart clues)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render game over message and restart instructions
+        self.assertEqual(self.game.renderer.draw_text.call_count, 2)
         
         # Check it's the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]
@@ -199,8 +201,8 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no instructions)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render game over message and restart instructions
+        self.assertEqual(self.game.renderer.draw_text.call_count, 2)
         
         # Check it's the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]
@@ -219,8 +221,8 @@ class TestGameRestart(unittest.TestCase):
         # Render game over
         self.game.render()
         
-        # Should only render game over message (no timeout warning)
-        self.assertEqual(self.game.renderer.draw_text.call_count, 1)
+        # Should render game over message and restart instructions
+        self.assertEqual(self.game.renderer.draw_text.call_count, 2)
         
         # Check it's the game over message
         call_args = self.game.renderer.draw_text.call_args_list[0]

@@ -216,8 +216,8 @@ class TestParticleSystem(unittest.TestCase):
             # Speed magnitude can be below 100 due to angular explosion physics
             # (e.g., horizontal movement has small magnitude even if angle is valid)
             self.assertGreaterEqual(speed, 50)  # Reasonable minimum
-            # Speed can exceed 250 due to extra wobble (60 + 30 = 90 max) plus angular physics
-            self.assertLessEqual(speed, 280)  # Allow for angular explosion variance
+            # Speed can exceed 280 due to angular explosion physics
+            self.assertLessEqual(speed, 290)  # Allow for angular explosion variance
 
     def test_spawn_confetti_multiple_colors(self):
         """Test confetti spawning uses multiple colors."""

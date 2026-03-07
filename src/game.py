@@ -57,7 +57,7 @@ class Game:
         
         # Game restart tracking
         self._restart_key_count = 0
-        self._restart_last_key_time = 0
+        self._restart_last_key_time = 0.0
 
     def init(self):
         """Initialize game systems."""
@@ -639,20 +639,14 @@ class Game:
         PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
     
     def update_game_over(self):
-        """Update game over state and handle restart input."""
+        """Update game over state and handle restart input.
+        
+        The player must press any key 3 times (within 2 seconds) to restart.
+        This prevents accidental restarts from lingering key presses.
+        """
         current_time = time.time()
         
-        # Check for 'R' key for immediate restart (alternative to 3-key sequence)
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_r]:
-            print(f"DEBUG: Immediate restart with 'R' key")
-            self.restart_game()
-            return
-        
-        # Debug: Print game over state info
-        print(f"DEBUG: Game over update - state: {self.state}, key_count: {self._restart_key_count}, any_key: {self.input_handler.is_any_key_pressed()}")
-        
-        # Check for key press
+        # Check for any key press (3-key sequence)
         if self.input_handler.is_any_key_pressed():
             # Reset counter if too much time has passed (2 seconds timeout)
             if current_time - self._restart_last_key_time > 2.0:
@@ -660,11 +654,9 @@ class Game:
             
             self._restart_key_count += 1
             self._restart_last_key_time = current_time
-            print(f"DEBUG: Key pressed! Count: {self._restart_key_count}")
             
             # Check if 3 keys have been pressed
             if self._restart_key_count >= 3:
-                print(f"DEBUG: Restarting game! 3 keys pressed")
                 self.restart_game()
         else:
             # Reset counter if timeout expires
@@ -672,56 +664,66 @@ class Game:
                 self._restart_key_count = 0
     
     def restart_game(self):
-        """Completely restart the game to initial state."""
-        # Reset level manager to level 1
-        self.level_manager.reset()
+        """Completely restart the game to initial state.
         
-        # Clear all balls and create level 1 balls
-        self.ball_manager.clear_all()
-        self.level_manager.create_balls_for_level(
-            level=1,
-            ball_manager=self.ball_manager
+        Reinitializes all game objects from scratch so the game behaves
+        exactly as if it had just launched. The renderer and pygame
+        subsystem are kept — everything else is recreated.
+        """
+        # Recreate input handler (clears any stuck key states)
+        self.input_handler = InputHandler()
+        
+        # Recreate field (stateless, but keeps things consistent)
+        self.field = Field(
+            CONFIG["FIELD_WIDTH"],
+            CONFIG["FIELD_HEIGHT"],
+            CONFIG["WALL_THICKNESS"]
         )
         
-        # Clear all power-ups and effects
-        self.power_up_manager.clear_all_power_ups()
-        PowerUpEffects.remove_all_effects(self.player, self.ball_manager.get_all_balls())
+        # Recreate player at starting position
+        self.player = Player(
+            x=CONFIG["FIELD_WIDTH"] // 2 - CONFIG["PLAYER_WIDTH"] // 2,
+            y=self.field.get_ground_y() - CONFIG["PLAYER_HEIGHT"],
+            width=CONFIG["PLAYER_WIDTH"],
+            height=CONFIG["PLAYER_HEIGHT"]
+        )
         
-        # Reset power-up manager to level 1
-        self.power_up_manager.set_level(1)
+        # Recreate level and ball managers
+        self.level_manager = LevelManager()
+        self.ball_manager = BallManager()
         
-        # Reset player position and state
-        self.player.position["x"] = CONFIG["FIELD_WIDTH"] // 2 - CONFIG["PLAYER_WIDTH"] // 2
-        self.player.position["y"] = self.field.get_ground_y() - CONFIG["PLAYER_HEIGHT"]
-        self.player.velocity["x"] = 0
-        self.player.velocity["y"] = 0
+        # Recreate visual effects systems
+        self.camera = Camera()
+        self.particle_system = ParticleSystem(max_particles=CONFIG["MAX_PARTICLES"])
         
-        # Reset player power-up states
-        self.player.speed_multiplier = 1.0
-        self.player.is_invincible = False
-        self.player.max_ropes = 1
-        self.player.anchor_rope = False
+        # Recreate power-up and UI systems
+        self.power_up_manager = PowerUpManager()
+        self.ui_renderer = UIRenderer()
+        
+        # Recreate score manager
+        from entities.score_manager import ScoreManager
+        self.score_manager = ScoreManager()
         
         # Clear all ropes
-        self.ropes.clear()
+        self.ropes = []
         self.rope_active = False
         
-        # Reset visual effects
-        self.camera._shake_intensity = 0.0
-        self.camera._shake_duration = 0.0
-        self.camera._shake_elapsed = 0.0
-        self.camera._current_offset_x = 0.0
-        self.camera._current_offset_y = 0.0
-        self.particle_system.particles.clear()
+        # Reset countdown / welcome timers
+        self.welcome_start_time = 0
+        self.countdown_start_time = 0
+        self.current_message_index = 0
+        self.level_complete_start_time = 0
         
         # Reset restart tracking
         self._restart_key_count = 0
-        self._restart_last_key_time = 0
+        self._restart_last_key_time = 0.0
         
-        # Reset input handler to clear any stuck key states
-        self.input_handler = InputHandler()
+        # Reset debug overlay state
+        self.show_debug_overlay = False
+        self._frame_times = []
         
-        # Return to initial welcome state
+        # Re-enter the initial welcome flow (handles DEBUG_START_LEVEL too)
+        self.state = "initial_welcome"
         self.start_initial_welcome()
     
     def render_initial_welcome(self):
