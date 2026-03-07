@@ -63,8 +63,8 @@
 
 ### 7. Fix TECHNOLOGY_DECISION.md
 
-- [ ] 7.1 In the "How Porting Works" section, clearly label Python files as "(current)" and JS/Rust files as "(target)" in the directory tree examples
-- [ ] 7.2 Fix the `Game.js` reference in the Python directory tree to `game.py`
+- [x] 7.1 In the "How Porting Works" section, clearly label Python files as "(current)" and JS/Rust files as "(target)" in the directory tree examples
+- [x] 7.2 Fix the `Game.js` reference in the Python directory tree to `game.py`
 
 ### 8. Fix copilot-instructions.md
 

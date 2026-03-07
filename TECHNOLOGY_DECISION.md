@@ -242,16 +242,16 @@ class PygameRenderer(Renderer):  # Phase 1 implementation
 
 **How Porting Works (Example: Phase X → Web)**
 ```
-Phase 1 (Python):
+Phase 1 — Python + Pygame (current):
   game/
-    ├─ Game.js          # Game loop (language-independent logic)
+    ├─ game.py          # Game loop (language-independent logic)
     ├─ entities/        # Player, Ball, etc. (pure logic)
     ├─ physics/         # Collision, etc. (math, no rendering)
     └─ rendering/
        ├─ Renderer.py   # Abstract interface
        └─ PygameRenderer.py  # Pygame implementation
 
-Phase X (JavaScript):
+Phase X — JavaScript + Canvas (target, example):
   game/
     ├─ game.js          # Same game loop (ported)
     ├─ entities/        # Same entities (ported)
