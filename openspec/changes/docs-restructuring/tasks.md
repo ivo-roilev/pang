@@ -8,12 +8,12 @@
 
 ### 1. Remove CONTRADICTION_ANALYSIS.md
 
-- [ ] 1.1 Read `CONTRADICTION_ANALYSIS.md` fully — identify all 3 findings and prevention strategies
-- [ ] 1.2 Read `DECISIONS.md` — locate the "Change Log" section at the bottom
-- [ ] 1.3 Add a new change log entry to DECISIONS.md capturing all 3 findings (player-ball collision algorithm, ceiling behavior terminology, ball rendering consistency), their resolutions, and prevention measures adopted
-- [ ] 1.4 Verify copilot-instructions.md says "circle-rectangle collision" for player-ball collision (not "AABB") — fix if needed
-- [ ] 1.5 Delete `CONTRADICTION_ANALYSIS.md`
-- [ ] 1.6 Search all `.md` files for references to `CONTRADICTION_ANALYSIS.md` — update any found to point to DECISIONS.md
+- [x] 1.1 Read `CONTRADICTION_ANALYSIS.md` fully — identify all 3 findings and prevention strategies
+- [x] 1.2 Read `DECISIONS.md` — locate the "Change Log" section at the bottom
+- [x] 1.3 Add a new change log entry to DECISIONS.md capturing all 3 findings (player-ball collision algorithm, ceiling behavior terminology, ball rendering consistency), their resolutions, and prevention measures adopted
+- [x] 1.4 Verify copilot-instructions.md says "circle-rectangle collision" for player-ball collision (not "AABB") — fix if needed
+- [x] 1.5 Delete `CONTRADICTION_ANALYSIS.md`
+- [x] 1.6 Search all `.md` files for references to `CONTRADICTION_ANALYSIS.md` — update any found to point to DECISIONS.md
 
 ### 2. Remove multi-tier-balls Spec
 
